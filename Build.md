@@ -12,7 +12,7 @@ The output is written into `build\1.3.15`.  As soon as this has been run once, y
 
 ant -Dversion=1.3.15-RC1 -Dforce=true
 
-## Building Documentation
+### Building Documentation
 
 Should you need to, you can build the documentation like this:
 
