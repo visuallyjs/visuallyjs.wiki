@@ -36,3 +36,59 @@ jsPlumb 1.4.0 runs on everything from IE6 up.  There are some caveats, though, b
   - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
 <pre>&lt;script type="text/javascript" src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;</pre>
+
+#### Initializing jsPlumb
+
+You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  With YUI, though, the asynchronous nature of the script loading process means that you are not guaranteed that jsPlumb is ready as soon as the DOM is.  To handle this, you should bind to the "ready" event on jsPlumb (or the instance of jsPlumb you are working with):			
+			<pre>jsPlumb.bind("ready", function() {
+...			
+// your jsPlumb related init code goes here
+...
+});</pre>
+	
+There's a helper method that can save you a few precious characters:
+<pre>jsPlumb.ready(function() {
+...			
+// your jsPlumb related init code goes here
+...
+});</pre>
+		
+For jQuery and MooTools you do not actually need to do this; by the time the DOM ready event is fired in each of those libraries you can be sure all the JS we need has been loaded.  But in terms of explicitly calling out that you are waiting for jsPlumb, it seems like a good practice to bind to the "ready" event.
+
+If you bind to the "ready" event after jsPlumb has already been initialized, your callback will be executed immediately.
+
+#### Multiple jsPlumb instances
+jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the **getInstance** method, for example:
+<pre>
+var firstInstance = jsPlumb.getInstance();
+</pre>
+The variable 'firstInstance' can now be treated exactly as you would treat the 'jsPlumb' variable - you can set defaults, call the connect method, whatever:
+<pre>
+firstInstance.importDefaults({
+  Connector : [ "Bezier", { curviness: 150 } ],
+  Anchors : [ "TopCenter", "BottomCenter" ]
+});
+
+firstInstance.connect({source:"element1", target:"element2", scope:"someScope" });
+</pre>
+
+**getInstance** optionally takes an object that provides the defaults:
+<pre>
+var secondInstance = jsPlumb.getInstance({
+	PaintStyle:{ 
+      lineWidth:6, 
+      strokeStyle:"#567567", 
+      outlineColor:"black", 
+      outlineWidth:1 
+  },
+	Connector:[ "Bezier", { curviness: 30 } ],
+	Endpoint:[ "Dot", { radius:5 } ],
+	EndpointStyle : { fillStyle: "#567567"  },
+	Anchor : [ 0.5, 0.5, 1, 1 ]
+});
+
+secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
+</pre>
+
+
+
