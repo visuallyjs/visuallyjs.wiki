@@ -75,16 +75,16 @@ firstInstance.connect({source:"element1", target:"element2", scope:"someScope" }
 **getInstance** optionally takes an object that provides the defaults:
 <pre>
 var secondInstance = jsPlumb.getInstance({
-	PaintStyle:{ 
-      lineWidth:6, 
-      strokeStyle:"#567567", 
-      outlineColor:"black", 
-      outlineWidth:1 
+  PaintStyle:{ 
+    lineWidth:6, 
+    strokeStyle:"#567567", 
+    outlineColor:"black", 
+    outlineWidth:1 
   },
-	Connector:[ "Bezier", { curviness: 30 } ],
-	Endpoint:[ "Dot", { radius:5 } ],
-	EndpointStyle : { fillStyle: "#567567"  },
-	Anchor : [ 0.5, 0.5, 1, 1 ]
+  Connector:[ "Bezier", { curviness: 30 } ],
+  Endpoint:[ "Dot", { radius:5 } ],
+  EndpointStyle : { fillStyle: "#567567"  },
+  Anchor : [ 0.5, 0.5, 1, 1 ]
 });
 
 secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
