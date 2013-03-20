@@ -17,13 +17,16 @@ jsPlumb has nine default anchor locations you can use to specify where the Conne
 - Left (also aliased as LeftMiddle)
 - TopLeft	
 			
-Each of these string representations is just a wrapper around the underlying array-based syntax  [x, y, dx, dy], where x and y are coordinates in the interval [0,1] specifying the position of the anchor, and dx and dy are coordinates in the interval [-1, 1] specifying the orientation of the curve incident to the anchor. For example, [0, 0.5, -1, 0] defines a "LeftCenter" anchor with a connector curve that emanates leftward from the anchor. Similarly, [0.5, 0, 0, -1] defines a "CenterTop" anchor with a connector curve emanating upwards.	
+Each of these string representations is just a wrapper around the underlying array-based syntax  `[x, y, dx, dy]`, where `x` and `y `are coordinates in the interval `[0,1]` specifying the position of the anchor, and `dx` and `dy` are coordinates in the interval `[-1, 1]` specifying the orientation of the curve incident to the anchor. For example, `[0, 0.5, -1, 0]` defines a `LeftCenter` anchor with a connector curve that emanates leftward from the anchor. Similarly, `[0.5, 0, 0, -1]` defines a `CenterTop` anchor with a connector curve emanating upwards.	
 <pre>jsPlumb.connect({...., anchor:"BottomCenter", ... }); </pre>
 is identical to:
-<pre>jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1 ], ... });</pre>
+<pre>jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1 ], ... });
+</pre>
+
 ##### Anchor Offsets
 In addition to supplying the location and orientation of an anchor, you can optionally supply two more parameters that define an offset in pixels from the given location.  Here's the anchor specified above, but with a 50 pixel offset below the element in the y axis:	
-<pre>jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1, 0, 50 ], ... }); </pre>
+<pre>jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1, 0, 50 ], ... }); 
+</pre>
 
 #### Dynamic Anchors
 These are Anchors that can be positioned in one of a number of locations, choosing the one that is most appropriate each time something moves or is painted in the UI.
@@ -32,52 +35,60 @@ There is no special syntax for creating a DynamicAnchor; you just provide an arr
 <pre>var dynamicAnchors = [ [ 0.2, 0, 0, -1 ],  [ 1, 0.2, 1, 0 ], 
 			   [ 0.8, 1, 0, 1 ], [ 0, 0.8, -1, 0 ] ];
 
-jsPlumb.connect({...., anchor:dynamicAnchors, ... });</pre>
+jsPlumb.connect({...., anchor:dynamicAnchors, ... });
+</pre>
 
 ##### Default Dynamic Anchor
-jsPlumb provides a dynamic anchor called "AutoDefault" that chooses from TopCenter, RightMiddle, BottomCenter and LeftMiddle:
-<pre>jsPlumb.connect({...., anchor:"AutoDefault", ... });</pre>
+jsPlumb provides a dynamic anchor called `AutoDefault` that chooses from `Top`, `Right`, `Bottom` and `Left`:
+<pre>jsPlumb.connect({...., anchor:"AutoDefault", ... });
+</pre>
 
 ##### Location Selection
-The algorithm that decides which location to choose just calculates which location is closest to the center of the 
-other element in the Connection.  It is possible that future versions of jsPlumb could support more sophisticated choice algorithms, if the need arose.
+The algorithm that decides which location to choose just calculates which location is closest to the center of the other element in the Connection.  It is possible that future versions of jsPlumb could support more sophisticated choice algorithms, if the need arose.
+
 ##### Draggable Connections
 Dynamic Anchors and Draggable Connections can interoperate: jsPlumb locks the position of a dynamic anchor when you start to drag a connection from it, and unlocks it once the connection is either established or abandoned. At that point you may see the position of the dynamic anchor change, as jsPlumb optimises the connection.  
 
 You can see this behaviour in the <a href="../jquery/draggableConnectorsDemo.html" target="_blank">draggable connections</a> demonstration, when you drag a connection from the blue endpoint on window 1 to the blue endpoint on window 3 - the connection is established and then window 1's blue endpoint jumps down to a location that is closer to window 3.
 
 #### Perimeter Anchors
-These are a form of Dynamic anchor in which the anchor locations are chosen from the perimeter of some given shape. jsPlumb
+These are a form of Dynamic Anchor in which the anchor locations are chosen from the perimeter of some given shape. jsPlumb
 supports six shapes:
 
-- Circle
-- Ellipse
-- Triangle
-- Diamond
-- Rectangle
-- Square
+- `Circle`
+- `Ellipse`
+- `Triangle`
+- `Diamond`
+- `Rectangle`
+- `Square`
 
-'Rectangle' and 'Square', are not, strictly speaking, necessary, since rectangular shapes are the norm in a web page. But they
+`Rectangle` and `Square`, are not, strictly speaking, necessary, since rectangular shapes are the norm in a web page. But they
 are included for completeness.
-<pre>jsPlumb.addEndpoint("someElement", {
+<pre>
+jsPlumb.addEndpoint("someElement", {
 	endpoint:"Dot",
 	anchor:[ "Perimeter", { shape:"Circle" } ]
-});</pre>
+});
+</pre>
 
-In this example our anchor will travel around the path inscribed by a circle whose diameter is the width and height of the
-underlying element. Note that the 'Circle' shape is therefore identical to 'Ellipse', since it is assumed the underlying element will have equal width and height, and if it does not, you will get an ellipse. 'Rectangle' and 'Square' have the same relationship.
+In this example our anchor will travel around the path inscribed by a circle whose diameter is the width and height of the underlying element. 
+
+Note that the `Circle` shape is therefore identical to `Ellipse`, since it is assumed the underlying element will have equal width and height, and if it does not, you will get an ellipse. `Rectangle` and `Square` have the same relationship.
 
 By default, jsPlumb approximates the perimeter with 60 anchor locations.  You can change this, though:
-<pre>jsPlumb.addEndpoint("someDiv", {
+
+<pre>
+jsPlumb.addEndpoint("someDiv", {
 	endpoint:"Dot",
 	anchor:[ "Perimeter", { shape:"Square", anchorCount:150 }]
-});</pre>		
+});
+</pre>		
+
 Obviously, the more points the smoother the operation. But also the more work your browser has to do.
 
-'Triangle' and 'Diamond' both assume that there is a point at the top center of the shape. This may or may not turn out to be acceptable for all applications, in which case it might be possible to add support for a 'rotation' argument to the anchor constructor.
-
-Here's a triangle and diamond example, just for kicks:
-<pre>jsPlumb.connect({
+Here's a triangle and diamond example, just for completeness:
+<pre>
+jsPlumb.connect({
 	source:"someDiv",
 	target:"someOtherDiv",
 	endpoint:"Dot",
@@ -85,11 +96,13 @@ Here's a triangle and diamond example, just for kicks:
 		[ "Perimeter", { shape:"Triangle" } ],
 		[ "Perimeter", { shape:"Diamond" } ]
 	]
-});</pre>		
+});
+</pre>		
 
 ##### Perimeter Anchor Rotation
-You can supply a 'rotation' value to a Perimeter anchor - an example can be seen in <a href="../jquery/perimeterAnchorsDemo.html" target="_blank">this demo</a>. Here's how you would use it:
-<pre>jsPlumb.connect({
+You can supply a `rotation` value to a Perimeter anchor - an example can be seen in <a href="../jquery/perimeterAnchorsDemo.html" target="_blank">this demo</a>. Here's how you would use it:
+<pre>
+jsPlumb.connect({
 	source:"someDiv",
 	target:"someOtherDiv",
 	endpoint:"Dot",
@@ -97,34 +110,46 @@ You can supply a 'rotation' value to a Perimeter anchor - an example can be seen
 		[ "Perimeter", { shape:"Triangle", rotation:25 } ],
 		[ "Perimeter", { shape:"Triangle", rotation:-335 } ]
 	]
-});  </pre>
+});  
+</pre>
 
 Note that the value must be supplied **in degrees**, not radians, and the number may be either positive or negative. In the example above, both triangles are of course rotated by the same amount.
 
 #### Continuous Anchors	
 As discussed above, these are anchors whose positions are calculated by jsPlumb according to the orientation between elements in a Connection, and also how many other Continuous anchors happen to be sharing the element.  You specify that you want to use Continuous anchors using the string syntax you would use to specify one of the default Static Anchors, for example:
-<pre>jsPlumb.connect({
+
+<pre>
+jsPlumb.connect({
 	source:someDiv,
 	target:someOtherDiv,
 	anchor:"Continuous"
-});</pre>
+});
+</pre>
 
 Note in this example I specified only "anchor", rather than "anchors" - jsPlumb will use the same spec for both anchors.  But I could have said this:
-<pre>jsPlumb.connect({
+
+<pre>
+jsPlumb.connect({
 	source:someDiv,
 	target:someOtherDiv,
 	anchors:["BottomCenter", "Continuous"]
-});</pre>
-...which would have resulted in the source element having a Static Anchor at BottomCenter.  In practise, though, it seems the Continuous Anchors work best if both elements in a Connection are using them.
+});
+</pre>
+
+...which would have resulted in the source element having a Static Anchor at `BottomCenter`.  In practise, though, it seems the Continuous Anchors work best if both elements in a Connection are using them.
 
 Note also that Continuous Anchors can be specified on `addEndpoint` calls:
-<pre>jsPlumb.addEndpoint(someDiv, {
+<pre>
+jsPlumb.addEndpoint(someDiv, {
 	anchor:"Continuous",
 	paintStyle:{ fillStyle:"red" }
-});</pre>
+});
+</pre>
 
-...and in `makeSource/makeTarget`:
-<pre>jsPlumb.makeSource(someDiv, {
+...and in `makeSource` / `makeTarget`:
+
+<pre>
+jsPlumb.makeSource(someDiv, {
 	anchor:"Continuous",
 	paintStyle:{ fillStyle:"red" }
 });
@@ -133,7 +158,9 @@ jsPlumb.makeTarget(someDiv, {
 	anchor:"Continuous",
 	paintStyle:{ fillStyle:"red" }
 });</pre>	 
+
 ... and in the jsPlumb defaults:
+
 <pre>
 jsPlumb.Defaults.Anchor = "Continuous";
 </pre>  
@@ -142,11 +169,13 @@ jsPlumb.Defaults.Anchor = "Continuous";
 By default, a Continuous anchor will choose points from all four faces of the element on which it resides.  You can control this behaviour, though, with the `faces` parameter on the anchor spec:
 <pre>jsPlumb.makeSource(someDiv, {
     anchor:["Continuous", { faces:["top", "left"] } ]
-});</pre>
+});
+</pre>
+
 Allowed values are:
 - top
 - left
 - right
 - bottom
 
-If you provide an empty array for the 'faces' parameter, jsPlumb will default to using all four faces.        
+If you provide an empty array for the `faces` parameter, jsPlumb will default to using all four faces.        
