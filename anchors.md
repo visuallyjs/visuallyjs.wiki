@@ -1,6 +1,6 @@
 ## Anchors
 	
-An Anchor models the notion of where on an element a Connector should connect.  There are four main types of Anchors:
+An `Anchor` models the notion of where on an element a `Connector` should connect - it defines the location of an `Endpoint`.  There are four main types of Anchors:
 - **Static** - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
 - **Dynamic** - these are lists of Static anchors from which jsPlumb picks the most appropriate one each time a Connection is painted.  The algorithm used to determine the most appropriate anchor picks the one that is closest to the center of the other element in				the Connection. A future version of jsPlumb might support a pluggable algorithm to make this decision.
 - **Perimeter** anchors - these are anchors that follow the perimeter of some given shape. They are, in essence, Dynamic Anchors whose locations are chosen from the perimeter of the underlying shape.
