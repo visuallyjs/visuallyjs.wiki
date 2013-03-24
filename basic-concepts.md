@@ -4,11 +4,15 @@ jsPlumb is all about connecting things together, so the core abstraction in jsPl
 			
 - **Anchor** - a location, relative to an element's origin, at which an Endpoint can exist. You do not create these yourself; you supply hints to the various jsPlumb functions, which create them as needed.  They have no visual representation; they are a logical position only. Anchors can be referenced by name, for the Anchors that jsPlumb ships with, or a four element array describing `[ x, y, x orientation, y orientation ]`.
 
-See the <a href="#anchors">anchors</a> section for more detail.<br/><br/></li>
+See the [Anchors](anchors) page for more detail.
 				
 - **Endpoint** - the visual representation of one end of a Connection.  You can create and attach these to elements yourself, which you are required to do to support drag and drop, or have jsPlumb create them when creating a Connection programmatically using `jsPlumb.connect(...)`.  You can also join two Endpoints programmatically, by passing them as arguments to `jsPlumb.connect(...)`.
 
+See the [Endpoints](endpoints) page for more detail.
+
 - **Connector** - the visual representation of the line connecting two elements in the page.  jsPlumb has four types of these available as defaults - a Bezier curve, a straight line, 'flowchart' connectors and 'state machine' connectors. You do not interact with Connectors; you just specify definitions of them when you need to - see <a href="#definitions">Connector, Endpoint &amp; Overlay Definitions</a> <br/><br/></li>
+                                                                                                                                                                                                                                                                                                                                         See the [Connectors](connectors) page for more detail.
+                                                                                                                                                                                                                                                                                                                                  
 				
 - **Overlay** - a UI component that is used to decorate a Connector, such as a Label, Arrow, etc.
 
