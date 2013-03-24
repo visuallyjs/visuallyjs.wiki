@@ -1,0 +1,232 @@
+### Overlays
+Overlays are UI elements that are painted onto Connections, such as Labels or Arrows.
+
+jsPlumb comes with five types of Overlays:
+- **Arrow** - a configurable arrow that is painted at some point along the connector.  You can control the length and width of the Arrow, the 'foldback' point - a point the tail points fold back into, and the direction (allowed values are 1 and -1; 1 is the default and means point in the direction of the connection)
+- **Label** - a configurable label that is painted at some point along the connector.
+- **PlainArrow** - an Arrow shaped as a triangle, with no foldback.
+- **Diamond - as the name suggests, a diamond.
+- **Custom** - allows you to create the Overlay yourself - your Overlay may be any DOM element you like.
+
+`PlainArrow` and `Diamond` are actually just configured instances of the generic `Arrow` overlay (see examples). 
+			
+All Overlays support these two methods for getting/setting their location (location is either a number between 0 and 1 inclusive, indicating some point along the path inscribed by the associated Connector, or an absolute number of pixels, where negative values mean distance from the target of the connection):
+
+- **getLocation** - returns the current location
+- **setLocation** - sets the current location; valid values are decimals in the range 0-1 inclusive, or an integer less than 0 (to express distance from the target), or an integer greater than 1 (to express distance from the source)
+			
+You can specify one or more overlays when making a call to jsPlumb.connect, jsPlumb.addEndpoint or jsPlumb.makeSource (but not jsPlumb.makeTarget; overlays are always derived from what the source of a Connection defines)  The three cases are discussed below:
+
+1. Specifying one or more overlays on a jsPlumb.connect call. In this example we'll create an Arrow with the default options for an Arrow, and a label with the text "foo":
+<pre>
+jsPlumb.connect({
+	...
+	overlays:[ 
+		"Arrow", 
+		[ "Label", { label:"foo", location:0.25, id:"myLabel" } ]
+	],
+	...
+});			
+</pre>
+This connection will have an arrow located halfway along it, and the label "foo" one quarter of the way along.  Notice the **id**
+parameter; it can be used later if you wish to remove the Overlay or change its visibility (see below).
+
+Another example, this time with an absolute location of 50 pixels from the source:
+<pre>
+jsPlumb.connect({
+	...
+	overlays:[ 
+		"Arrow", 
+		[ "Label", { label:"foo", location:50, id:"myLabel" } ]
+	],
+	...
+});			
+</pre>
+			
+2. Specifying one or more overlays on a `jsPlumb.addEndpoint` call.  Note in this example that we use the parameter `connectorOverlays` and not `overlays` as in the last example.  This is because `overlays` would refer to Endpoint Overlays:
+<pre>
+jsPlumb.addEndpoint("someDiv", {
+	...
+	connectorOverlays:[ 
+		[ "Arrow", { width:10, length:30, location:1, id:"arrow" } ], 
+		[ "Label", { label:"foo", id:"label" } ]
+	],
+	...
+});
+</pre>
+This connection will have a 10x30 Arrow located right at the head of the connection, and the label "foo" located at the halfway point. Again, note the **id** parameter passed in to each Overlay spec.
+			
+3. Specifying one or more overlays on a `jsPlumb.makeSource` call.  Note in this example that we again use the parameter `connectorOverlays` and not `overlays`.  The `endpoint` parameter to `jsPlumb.makeSource` supports everything you might pass to the second argument of a `jsPlumb.addEndpoint` call:
+<pre>
+jsPlumb.makeSource("someDiv", {
+	...
+	endpoint:{
+		connectorOverlays:[ 
+			[ "Arrow", { width:10, length:30, location:1, id:"arrow" } ], 
+			[ "Label", { label:"foo", id:"label" } ]
+		]
+	}
+	...
+});
+</pre>
+
+This connection will have a 10x30 Arrow located right at the head of the connection, and the label "foo" located at the halfway point. 
+
+#### Overlay Types
+
+- **Arrow** Draws an arrow, using four points: the head and two tail points, and a 'foldback' point, which permits the tail of the arrow to be indented. Available constructor arguments for this Overlay are:
+    - **width** - width of the tail of the arrow
+    - **length** - distance from the tail of the arrow to the head
+    - **location** - where, either as a proportional value from 0 to 1 inclusive, or as an absolute value (negative values mean distance from target; positive values greater than 1 mean distance from source) the Arrow should appear on the Connector
+    - **direction** - which way to point. Allowed values are 1 (the default, meaning forwards) and -1, meaning backwards 
+    - **foldback** - how far along the axis of the arrow the tail points foldback in to. Default is 0.623.
+    - **paintStyle** - a style object in the form used for paintStyle values for Endpoints and Connectors. 
+
+- **PlainArrow** This is just a specialized instance of Arrow in which jsPlumb hardcodes 'foldback' to 1, meaning the tail of the Arrow is a flat edge.  All of the constructor parameters from Arrow apply for PlainArrow.
+
+- **Diamond** This is a specialized instance of Arrow in which jsPlumb hardcodes 'foldback' to 2, meaning the Arrow turns into a Diamond.  All of the constructor parameters from Arrow apply for Diamond.
+
+- **Label** Provides a text label to decorate Connectors with.  The available constructor arguments are:		
+    - **label** - The text to display.  You can provide a function here instead of plain text: it is passed the Connection as an argument, and it should return a String.
+    - **cssClass** - Optional css class to use for the Label.  This is now preferred over using the `labelStyle` parameter.
+    - **labelStyle** - (deprecated, use cssClass instead) Optional arguments for the label's appearance.  Valid entries in this JS object are:
+        - font - a font string in a format suitable for the Canvas element
+        - fillStyle - the color to fill the label's background with. Optional.
+        - color - the color of the label's text. Optional.
+        - padding - optional padding for the label. This is expressed as a proportion of the width of the label, not in pixels or ems.
+        - borderWidth - optional width in pixels for the label's border. Defaults to 0.
+        - borderStyle - optional. The color to paint the border, if there is one.
+    - **location** - As for Arrow Overlay.  Where, either proportionally from 0 to 1 inclusive, or as an absolute offset from either source or target, the label should appear.
+
+The Label overlay offers two methods - `getLabel` and `setLabel` - for accessing/manipulating its content dynamically:
+<pre>
+var c = jsPlumb.connect({
+	source:"d1", 
+	target:"d2", 
+	overlays:[
+		[ "Label", {label:"FOO", id:"label"}]
+	]	
+});					
+
+...
+
+var label = c.getOverlay("label");
+console.log("Label is currently", label.getLabel());
+label.setLabel("BAR");
+console.log("Label is now", label.getLabel());
+</pre>
+In this example you can see that the Label Overlay is assigned an id of "label" in the connect call, and then retrieved using that id in the call to Connection's getOverlay method.
+
+Both Connections and Endpoints support Label Overlays, and because changing labels is quite a common operation, **setLabel** and **getLabel** methods have been added to these objects:
+<pre>
+var conn = jsPlumb.connect({
+	source:"d1", 
+	target:"d2",
+	label:"FOO"
+});					
+
+...
+
+console.log("Label is currently", conn.getLabel());
+conn.setLabel("BAR");
+console.log("Label is now", conn.getLabel());
+</pre>
+These methods support passing in a Function instead of a String, and jsPlumb will create a label overlay for you if one does not yet exist when you call setLabel:
+<pre>
+var conn = jsPlumb.connect({
+	source:"d1", 
+	target:"d2"
+});					
+
+...
+
+conn.setLabel(function(c) {
+	var s = new Date();
+	return s.getTime() + "milliseconds have elapsed since 01/01/1970";
+});
+console.log("Label is now", conn.getLabel());
+</pre>
+
+- **Custom** The Custom Overlay allows you to create your own Overlays, which jsPlumb will position for you.  You need to implement one method - `create(component)` -which is passed the component on which the Overlay is located as an argument, and which returns either a DOM element or a valid selector from the underlying library:
+<pre>
+var conn = jsPlumb.connect({
+        source:"d1",
+        target:"d2",
+        paintStyle:{
+            strokeStyle:"red",
+            lineWidth:3
+        },
+        overlays:[
+            ["Custom", {
+                create:function(component) {
+                    return $("<select id='myDropDown'><option value='foo'>foo</option><option value='bar'>bar</option></select>");                
+                },
+                location:0.7,
+                id:"customOverlay"
+            }]
+        ]
+    });
+</pre>
+Here we have created a select box with a couple of values, assigned to it the id of 'customOverlay' and placed it at location 0.7. Note that the 'id' we assigned is distinct from the element's id. You can use the id you provided to later retrieve this Overlay using the `getOverlay(id)` method on a Connection or an Endpoint.
+					
+#### Hiding/Showing Overlays
+You can control the visibility of Overlays using the `setVisible` method of Overlays themselves, or with `showOverlay(id)` or `hideOverlay(id)` on a Connection.
+
+Remember the **id** parameter that we specified in the examples above?  This can be used to retrieve the Overlay from a Connection:
+<pre>
+var connection = jsPlumb.connect({
+	...
+	overlays:[ 
+		"Arrow", 
+		[ "Label", { label:"foo", location:0.25, id:"myLabel" } ]
+	],
+	...
+});		
+
+// time passes
+
+var overlay = connection.getOverlay("myLabel");
+// now you can hide this Overlay:
+overlay.setVisible(false);
+// there are also hide/show methods:
+overlay.show();
+overlay.hide();
+</pre>					
+					</div>
+					<p>However, Connection and Endpoint also have two convenience methods you could use instead:</p>
+					<div class="code">
+<pre>var connection = jsPlumb.connect({
+	...
+	overlays:[ 
+		"Arrow", 
+		[ "Label", { label:"foo", location:-30 }, id:"myLabel" ]
+	],
+	...
+});		
+
+// time passes
+
+connection.hideOverlay("myLabel");
+
+// more time passes
+
+connection.showOverlay("myLabel");
+
+</pre>					
+					
+#### Removing Overlays
+Connection and Endpoint also have a `removeOverlay` method, that does what you might expect:
+<pre>
+var connection = jsPlumb.connect({
+	...
+	overlays:[ 
+		"Arrow", 
+		[ "Label", { label:"foo", location:0.25 }, id:"myLabel" ]
+	],
+	...
+});		
+
+// time passes
+
+connection.removeOverlay("myLabel");
+</pre>					
