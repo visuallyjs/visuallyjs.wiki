@@ -2,7 +2,7 @@
 
 The easiest way to set a look and feel for your plumbing is to override the defaults that jsPlumb uses. If you do not do this you are forced to provide your overridden values on every call.  Every argument to the connect and addEndpoint methods has an associated default value in jsPlumb.
 
-The defaults that ship with jsPlumb are stored in <em>jsPlumb.Defaults</em>, which is a Javascript object.  Valid entries, and their initial values, are:
+The defaults that ship with jsPlumb are stored in `jsPlumb.Defaults`, which is a Javascript object.  Valid entries, and their initial values, are:
 <pre>
 Anchor : "BottomCenter",
 Anchors : [ null, null ],
@@ -27,10 +27,10 @@ RenderMode : "svg",
 Scope : "_jsPlumb_DefaultScope"
 </pre>
 
-Note that in EndpointStyle, the default fillStyle is 'null'.  This instructs jsPlumb to use the `strokeStyle` from the attached connector to fill the endpoint.
+Note that in EndpointStyle, the default `fillStyle` is **null**.  This instructs jsPlumb to use the `strokeStyle` from the attached Connector to fill the Endpoint.
 
 Note also that you can specify either or both (or neither) of `EndpointStyle` and `EndpointStyles`.  This allows you to specify a different
-end point for each end of a connection.  `Endpoint` and `Endpoints` use the same concept.  jsPlumb will look first in the
+style for each Endpoint in a Connection.  `Endpoint` and `Endpoints` use the same concept.  jsPlumb will look first in the
 individual endpoint/endpoint style arrays, and then fall back to the single default version.
 
 You can override these defaults by including this in a script somewhere:
@@ -55,7 +55,7 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 - the source endpoint is blue; the target endpoint is green
 
 #### jsPlumb.importDefaults
-There is a helper method called **importDefaults** that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using importDefaults:
+There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using importDefaults:
 <pre>
 jsPlumb.importDefaults({
 	PaintStyle : {
@@ -73,7 +73,7 @@ jsPlumb.importDefaults({
 When you create a new instance of jsPlumb via `jsPlumb.getInstance` you can provide defaults for that instance as a constructor parameter - here's how we'd create a new instance using the same default values as the example above:
 
 <pre>
-jsPlumb.importDefaults({
+jsPlumb.getInstance({
 	PaintStyle : {
 		lineWidth:13,
 		strokeStyle: 'rgba(200,0,0,100)'
