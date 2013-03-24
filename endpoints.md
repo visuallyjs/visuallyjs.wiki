@@ -1,4 +1,4 @@
-** Endpoints
+Endpoints
 
 An `Endpoint` models the appearance and behaviour of one end of a `Connection`; it delegates its location to an underlying `Anchor`. There are several different Endpoint types available in jsPlumb, and you can configure an Endpoint to support dragging/dropping of Connections.
 
