@@ -111,4 +111,143 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
                             
 In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class **_jsPlumb_hover**.                
 
+#### Where does jsPlumb add elements?  	
+It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
+		
+Early versions of jsPlumb added everything to the end of the <em>body</em> element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
+
+For this reason, from 1.3.0 onwards, jsPlumb's default behaviour is to attach Endpoint elements to the parent of the element the Endpoint is attached to (**not** the actual element the Endpoint is attached to), and to attach Connector elements to the parent of the source Endpoint in the Connection. This results in all the elements of the Connection being siblings inside the same parent node, which jsPlumb requires, for various reasons arising from the trade off between doing lots of maths and the performance of the whole thing.
+
+In general, the default behaviour means that you cannot do things like this:
+<pre>
+&lt;body&gt;
+	&lt;div id="container0"&gt;
+		&lt;div id="node0"&gt;&lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div id="container1"&gt;
+		&lt;div id="node1"&gt;&lt;/div&gt;
+	&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script type="text/javascript"&gt;
+
+	var e0 = jsPlumb.addEndpoint("node0"),
+	e1 = jsPlumb.addEndpoint("node1");
+
+	jsPlumb.connect({ source:e0, target:e1 });
+&lt;/script&gt;
+</pre>		
+
+...because the elements created for 'e0' and 'e1' would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the 'container' divs (and then quite possibly throw away the 'node' divs):  		
+<pre>
+&lt;body&gt;
+	&lt;div id="container0"&gt;
+	&lt;/div&gt;
+	&lt;div id="container1"&gt;
+	&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script type="text/javascript"&gt;
+
+	var e0 = jsPlumb.addEndpoint("container0"),
+	e1 = jsPlumb.addEndpoint("container1");
+
+	jsPlumb.connect({ source:e0, target:e1 });
+&lt;/script&gt;
+</pre>				
+now 'e0' and 'e1' have the same parent - the <em>body</em> element. 
+	
+Remember that you can use the `anchor` parameter to an `addEndpoint` call to specify where on an element you want an Endpoint to appear.  Used in conjunction with CSS classes (discussed below), you can have an Endpoint on top of some element wherever you like. 				
+
+**Note regarding the drawEndpoints option on jsPlumb.connect**: with the default behaviour, jsPlumb uses the offsetParent of the source endpoint in a connection to make final adjustments to the position of a connector. When drawEndpoints is set to false, there is no offsetParent of the source endpoint because it is not visible.  If your connection lies inside some container other than the document body, the connector will not be able to take that container's offset into account, and will most likely not be in the right place.  You should either use the `Blank` endpoint when you don't want to see one, or instruct jsPlumb to attach everything to the document body (see below). 
+	
+#### Overriding the default behaviour
+From version 1.3.3, the `Container` concept was reintroduced into jsPlumb, because there are use cases in which the default behaviour makes it difficult or impossible to build the UI you want. You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
+
+Some examples:
+		
+- Set a container to use as the default container, using a jQuery selector (you can supply MooTools/YUI selectors if that's the library you're using), and then add an Endpoint.  The canvas (or SVG/VML element) created will be a child of the document body:
+<pre>
+jsPlumb.Defaults.Container = $("body");
+...
+jsPlumb.addEndpoint(someDiv, { endpoint options });
+</pre>			
+		
+- Set a container to use as the default container, using an element id, and then connect two elements.  The elements created in this example will be children of the element with id "containerId":
+<pre>
+jsPlumb.Defaults.Container = "containerId";
+...
+jsPlumb.connect({ source:someDiv, target:someOtherDiv });
+</pre>				
+		
+- Pass a container to use into a `jsPlumb.connect` call, using a selector.  The elements created in this example will be children of the element with id "containerId":	
+<pre>
+jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId") });
+</pre>				
+
+- Pass a container to use into a `jsPlumb.addEndpoint` call, using an element id. The element created in this example will be a child of the element with id "containerId":		
+<pre>
+jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
+</pre>
+
+#### Element Dragging
+A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable(...)`:
+<pre>
+jsPlumb.draggable("elementId");
+</pre>
+You can also pass a selector from your library in to this method:
+<pre>
+jsPlumb.draggable($(".someClass"));
+</pre>
+This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library.  A common requirement when using jQuery, for instance, is to set the containment of elements that you are making draggable.  Here's how you would tell jsPlumb to initialise some set of elements to be draggable but only inside their parent:
+<pre>
+jsPlumb.draggable($(".someClass"), {
+	containment:"parent"
+});
+</pre>
+		
+#### Dragging nested elements
+jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
+<pre>
+&lt;div id="container"&gt;
+  &lt;div class="childType1"&gt;&lt;/div&gt;
+  &lt;div class="childType2"&gt;&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+...and then you connect one of those child divs to something, and make "container" draggable:
+<pre>
+jsPlumb.connect({
+	source:$("#container .childType1"),
+	target:"somewhere else"
+});
+
+jsPlumb.draggable("container");
+</pre>
+Now when you drag "container", jsPlumb will have noticed that there are nested elements that have connections, and they will be updated.  Note that the order of operations is not important here: if "container" was already draggable when you connected one of its children to something, you would get the same result.
+
+#### Nested Element offsets
+For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.             
+Consider the example from before, but with a change to the markup after initializing everything:            
+<pre>
+&lt;div id="container"&gt;
+  &lt;div class="header" style="height:20px;background-color:blue;"&gt;header&lt;/div&gt;
+  &lt;div class="childType1"&gt;&lt;/div&gt;
+  &lt;div class="childType2"&gt;&lt;/div&gt;
+&lt;/div&gt;
+</pre>
+...and then you connect one of those child divs to something, and make "container" draggable:
+<pre>
+jsPlumb.connect({
+	source:$("#container .childType1"),
+	target:"somewhere else"
+});
+
+jsPlumb.draggable("container");
+
+...
+
+$("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
+jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
+					// you can also use a selector, eg $("#container")
+</pre>
 
