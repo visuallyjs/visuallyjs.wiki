@@ -37,5 +37,3 @@ In each of these different cases, the parameters you can use to specify the Endp
     - `hoverClass` Optional.  A CSS class to attach to the element the Endpoint creates whenever the mouse is hovering over the element or an attached Connection.
 
 - **Blank** Does not draw anything visible to the user.  As discussed previously, this Endpoint is probably not what you want if you need your users to be able to drag existing Connections - for that, use a Rectangle or Dot Endpoint and assign to it a CSS class that causes it to be transparent.
-
-#### Blank
