@@ -10,13 +10,59 @@ See the [Anchors](anchors) page for more detail.
 
 See the [Endpoints](endpoints) page for more detail.
 
-- **Connector** - the visual representation of the line connecting two elements in the page.  jsPlumb has four types of these available as defaults - a Bezier curve, a straight line, 'flowchart' connectors and 'state machine' connectors. You do not interact with Connectors; you just specify definitions of them when you need to - see <a href="#definitions">Connector, Endpoint &amp; Overlay Definitions</a> <br/><br/></li>
+- **Connector** - the visual representation of the line connecting two elements in the page.  jsPlumb has four types of these available as defaults - a Bezier curve, a straight line, 'flowchart' connectors and 'state machine' connectors. You do not interact with Connectors; you just specify definitions of them when you need to - see below.
                                                                                                                                                                                                                                                                                                                                          See the [Connectors](connectors) page for more detail.
-                                                                                                                                                                                                                                                                                                                                  
-				
+                                                                                                                                                                                                                                                                                                                                  				
 - **Overlay** - a UI component that is used to decorate a Connector, such as a Label, Arrow, etc.
 
 
-One Connection is made up of two Endpoints, a Connector, and zero or more Overlays working together to join two elements.
+One Connection is made up of two Endpoints, a Connector, and zero or more Overlays working together to join two elements. Each Endpoint has an associated Anchor.
 
 jsPlumb's public API exposes only Connection and Endpoint, handling the creation and configuration of everything else internally. But you still need to be across the concepts encapsulated by Anchor, Connector and Overlay.
+
+### Connector, Endpoint, Anchor &amp; Overlay Definitions
+
+Whenever you need to define a Connector, Endpoint, Anchor or Overlay, you must use a "definition" of it, rather than constructing one directly.  This definition can be either a string that nominates the artifact you want to create:
+<pre>jsPlumb.connect({
+	source:"someDiv",
+	target:"someOtherDiv",
+	endpoint:"Rectangle"
+});
+</pre>		
+...or an array consisting of both the artifact's name and the arguments you want to pass to its constructor:		
+<pre>jsPlumb.connect({
+	source:"someDiv",
+	target:"someOtherDiv",
+	endpoint:[ "Rectangle", { cssClass:"myEndpoint", width:30, height:10 } ]
+});
+</pre>		
+There is also a three-argument method that allows you to specify two sets of parameters, which jsPlumb will merge together for you. The idea behind this is that you will often want to define common characteristics somewhere and reuse them across a bunch of different calls:
+<pre>var common = {
+	cssClass	:	"myCssClass",
+	hoverClass	:	"myHoverClass"
+};
+jsPlumb.connect({
+	source:"someDiv",
+	target:"someOtherDiv",
+	endpoint:[ "Rectangle", { width:30, height:10 }, common ]
+});
+</pre>		
+This syntax is supported for all Endpoint, Connector, Anchor and Overlay definitions.  Here's an example using definitions for all four:	
+		<div class="code">
+<pre>var common = {
+	cssClass:"myCssClass"
+};
+jsPlumb.connect({
+	source:"someDiv",
+	target:"someOtherDiv",
+    anchor:[ "Continuous", { faces:["top","bottom"] },
+	endpoint:[ "Dot", { radius:5, hoverClass:"myEndpointHover" }, common ],
+	connector:[ "Bezier", { curviness:100 }, common ],
+	overlays: [
+		[ "Arrow", { foldback:0.2 }, common ],
+		[ "Label", { cssClass:"labelClass" } ]	
+	]
+});
+</pre>
+The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as [key,value] pairs in that object.  See the relevant sections on [Connectors](connectors), [Endpoints](endpoints), [Anchors](anchors) and [Overlays](overlays) for information on supported parameters.
+				
