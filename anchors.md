@@ -1,4 +1,4 @@
-### Anchors
+## Anchors
 	
 An Anchor models the notion of where on an element a Connector should connect.  There are four main types of Anchors:
 - **Static** - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
