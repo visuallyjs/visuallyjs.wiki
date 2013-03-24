@@ -1,21 +1,21 @@
 ### Anchors
 	
 An Anchor models the notion of where on an element a Connector should connect.  There are four main types of Anchors:
-- 'Static' anchors - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
-- 'Dynamic' anchors - these are lists of Static anchors from which jsPlumb picks the most appropriate one each time a Connection is painted.  The algorithm used to determine the most appropriate anchor picks the one that is closest to the center of the other element in				the Connection. A future version of jsPlumb might support a pluggable algorithm to make this decision.
-- 'Perimeter' anchors - these are anchors that follow the perimeter of some given shape. They are, in essence, Dynamic Anchors whose locations are chosen from the perimeter of the underlying shape.
-- 'Continuous' anchors - These anchors are not fixed to any specific location; they are assigned to one of the four faces of an element depending on that element's orientation to the other element in the associated Connection.  Continuous anchors are slightly  more computationally intensive than Static or Dynamic anchors because jsPlumb is required to calculate the position of every Connection during a paint cycle, rather than just Connections belonging to the element in motion.
+- **Static** - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
+- **Dynamic** - these are lists of Static anchors from which jsPlumb picks the most appropriate one each time a Connection is painted.  The algorithm used to determine the most appropriate anchor picks the one that is closest to the center of the other element in				the Connection. A future version of jsPlumb might support a pluggable algorithm to make this decision.
+- **Perimeter** anchors - these are anchors that follow the perimeter of some given shape. They are, in essence, Dynamic Anchors whose locations are chosen from the perimeter of the underlying shape.
+- **Continuous** anchors - These anchors are not fixed to any specific location; they are assigned to one of the four faces of an element depending on that element's orientation to the other element in the associated Connection.  Continuous anchors are slightly  more computationally intensive than Static or Dynamic anchors because jsPlumb is required to calculate the position of every Connection during a paint cycle, rather than just Connections belonging to the element in motion.
 					
 #### Static Anchors
 jsPlumb has nine default anchor locations you can use to specify where the Connectors connect to elements: these are the four corners of an element, the center of the element, and the midpoint of each edge of the element:  			
-- Top (also aliased as TopCenter)
-- TopRight
-- Right (also aliased as RightMiddle)
-- BottomRight
-- Bottom (also aliased as BottomCenter)
-- BottomLeft
-- Left (also aliased as LeftMiddle)
-- TopLeft	
+- `Top` (also aliased as `TopCenter`)
+- `TopRight`
+- `Right` (also aliased as `RightMiddle`)
+- `BottomRight`
+- `Bottom` (also aliased as `BottomCenter`)
+- `BottomLeft`
+- `Left` (also aliased as `LeftMiddle`)
+- `TopLeft`
 			
 Each of these string representations is just a wrapper around the underlying array-based syntax  `[x, y, dx, dy]`, where `x` and `y `are coordinates in the interval `[0,1]` specifying the position of the anchor, and `dx` and `dy` are coordinates in the interval `[-1, 1]` specifying the orientation of the curve incident to the anchor. For example, `[0, 0.5, -1, 0]` defines a `LeftCenter` anchor with a connector curve that emanates leftward from the anchor. Similarly, `[0.5, 0, 0, -1]` defines a `CenterTop` anchor with a connector curve emanating upwards.	
 <pre>jsPlumb.connect({...., anchor:"BottomCenter", ... }); </pre>
@@ -173,9 +173,9 @@ By default, a Continuous anchor will choose points from all four faces of the el
 </pre>
 
 Allowed values are:
-- top
-- left
-- right
-- bottom
+- `top`
+- `left`
+- `right`
+- `bottom`
 
 If you provide an empty array for the `faces` parameter, jsPlumb will default to using all four faces.        
