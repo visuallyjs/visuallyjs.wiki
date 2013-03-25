@@ -16,6 +16,6 @@
 - [Events](events)
 - [Interceptors](interceptors)
 - [Appearance & Paint Styles](paint styles)
-- [Styling via CSS](css_styling)
+- [Styling via CSS](css)
 - [Querying jsPlumb](querying)
 - [Development: which files are which?](development)
