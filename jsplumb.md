@@ -10,4 +10,5 @@
 - [Connectors](connectors)
 - [Endpoints](endpoints)
 - [Overlays](overlays)
-- [Ways of establishing connections](connections)
+- [Connections](connections)
+- [Connection & Endpoint Parameters](parameters)
