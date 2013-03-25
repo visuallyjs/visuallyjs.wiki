@@ -1,4 +1,4 @@
-*** Connection and Endpoint Types
+### Connection and Endpoint Types
 jsPlumb supports the notion of "type" for both Connections and Endpoints. A type is a collection of attributes such as paint style, hover paint style, overlays etc - it is a subset, including most but not all, of the parameters you can set in an Endpoint or Connection definition.  It also covers behavioural attributes such as `isSource` or `maxConnections` on Endpoints.
 
 An Endpoint or Connection can have zero or more types assigned; they are merged as granularly as possible, in the order in which they were assigned. There is a supporting API that works in the same way as the class stuff does in jQuery - hasType, addType, removeType, toggleType, setType, and each of these methods (except hasType) takes a space-separated string so you can add several at once.  Support for these methods has been added to the jsPlumb.select and jsPlumb.selectEndpoint methods, and you can also now specify a 'type' parameter to an Endpoint or Connection at create time.
