@@ -6,12 +6,12 @@ For now, though, you can - and should - still use CSS for one important consider
 
 By default, jsPlumb adds a specific class to each of the three types of elements it creates (These class names are exposed on the jsPlumb object and can be overridden if you need to do so - see the third column in the table) 
 
-			<table width="90%" class="table" style="align:left;font-size:12px;">
-				<tr><th>Component</th><th>CSS Class</th><th>jsPlumb Member</th></tr>
-				<tr><td>Connector</td><td>_jsPlumb_connector</td><td>connectorClass</td></tr>
-				<tr><td>Endpoint</td><td>_jsPlumb_endpoint</td><td>endpointClass</td></tr>
-				<tr><td>Overlay</td><td>_jsPlumb_overlay</td><td>overlayClass</td></tr>
-			</table>
+<table width="90%" class="table" style="align:left;font-size:12px;">
+<tr><th>Component</th><th>CSS Class</th><th>jsPlumb Member</th></tr>
+<tr><td>Connector</td><td>_jsPlumb_connector</td><td>connectorClass</td></tr>
+<tr><td>Endpoint</td><td>_jsPlumb_endpoint</td><td>endpointClass</td></tr>
+<tr><td>Overlay</td><td>_jsPlumb_overlay</td><td>overlayClass</td></tr>
+</table>
 
 In addition to these defaults, each of the main methods you use to configure Endpoints or make Connections in jsPlumb support the following two parameters:
 - **cssClass** - class(es) to set on the display elements
