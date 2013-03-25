@@ -17,3 +17,4 @@
 - [Interceptors](interceptors)
 - [Appearance & Paint Styles](paint styles)
 - [Querying jsPlumb](querying)
+- [Development: which files are which?](development)
