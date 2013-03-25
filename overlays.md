@@ -5,7 +5,7 @@ jsPlumb comes with five types of Overlays:
 - **Arrow** - a configurable arrow that is painted at some point along the connector.  You can control the length and width of the Arrow, the 'foldback' point - a point the tail points fold back into, and the direction (allowed values are 1 and -1; 1 is the default and means point in the direction of the connection)
 - **Label** - a configurable label that is painted at some point along the connector.
 - **PlainArrow** - an Arrow shaped as a triangle, with no foldback.
-- **Diamond - as the name suggests, a diamond.
+- **Diamond** - as the name suggests...a diamond.
 - **Custom** - allows you to create the Overlay yourself - your Overlay may be any DOM element you like.
 
 `PlainArrow` and `Diamond` are actually just configured instances of the generic `Arrow` overlay (see examples). 
@@ -159,7 +159,7 @@ var conn = jsPlumb.connect({
         overlays:[
             ["Custom", {
                 create:function(component) {
-                    return $("<select id='myDropDown'><option value='foo'>foo</option><option value='bar'>bar</option></select>");                
+                    return $("&lt;select id='myDropDown'&gt;&lt;option value='foo'&gt;foo&lt;/option&gt;&lt;option value='bar'&gt;bar&lt;/option&gt;&lt;/select&gt;");                
                 },
                 location:0.7,
                 id:"customOverlay"
