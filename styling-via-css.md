@@ -1,16 +1,8 @@
 ### Styling via CSS
 
-Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, and you should endeavour to do so wherever possible. 
+Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, but due to the fact that the Canvas renderer is completely unaware of CSS, and also that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on version of IE earlier than 9.
 
-However, there are limitations:
-
-- the Canvas renderer is completely unaware of CSS. 
-
-This is perhaps not too much of a problem since the Canvas renderer is not being supported after the release of jsPlumb 1.4.0. 
-
-- VML can only be styled up to a point (see below) 
-
-On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG/VML (you have to use different style rules for each type).
+On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG (and then how you *would* style VML, if it were supported)
 
 #### z-index
 
@@ -78,7 +70,7 @@ svg .path.redLine {
 }
 </pre>
 
-You might be thinking to yourself, why have the `svg .path` prefix to this?  In fact it is perhaps not required: it's there to distinguish SVG styles from VML (which we'll discuss below), but since they do not share the same property values they probably would not clash.
+You might be thinking to yourself, why have the `svg .path` prefix to this?  In fact it is perhaps not required: it's just there to call out the fact that this is a style on an SVG connector.
 
 #### Endpoints
 SVG Endpoints created by jsPlumb consist of an `svg` parent element, inside of which there is some shape, the tag name of which depends on the type of Endpoint:
