@@ -14,3 +14,4 @@
 - [Connection & Endpoint Parameters](parameters)
 - [Connection & Endpoint Types](types)
 - [Interceptors](interceptors)
+- [Appearance & Paint Styles](paint styles)
