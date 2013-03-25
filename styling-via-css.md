@@ -1,8 +1,22 @@
 ### Styling via CSS
 
-In an ideal world, you'd be able to control the appearance of your UI using CSS only, but due to difference between renderers, this is not the case.  The Canvas renderer, for instance, is completely unaware of CSS, and VML can only be styled up to a point with CSS.  SVG behaves best, and perhaps at some stage in the future when all browsers in popular usage support SVG decently, we'll be able to switch over completely to CSS.
+Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, and you should endeavour to do so wherever possible. 
 
-For now, though, you can - and should - still use CSS for one important consideration: z-indices.  Every Connection, Endpoint and Overlay in jsPlumb adds some element to the UI, and you should take care to establish appropriate z-indices for each of these, in conjunction with the nodes in your application. 
+However, there are limitations:
+
+- the Canvas renderer is completely unaware of CSS. 
+
+This is perhaps not too much of a problem since the Canvas renderer is not being supported after the release of jsPlumb 1.4.0. 
+
+- VML can only be styled up to a point (see below) 
+
+On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG/VML (you have to use different style rules for each type).
+
+#### z-index
+
+One thing you can - and should - use CSS for, regardless of the renderer, is z-index. Every Connection, Endpoint and Overlay in jsPlumb adds some element to the UI, and you should take care to establish appropriate z-indices for each of these, in conjunction with the nodes in your application. 
+
+#### Basic CSS classes
 
 By default, jsPlumb adds a specific class to each of the three types of elements it creates (These class names are exposed on the jsPlumb object and can be overridden if you need to do so - see the third column in the table) 
 
@@ -13,7 +27,19 @@ By default, jsPlumb adds a specific class to each of the three types of elements
 <tr><td>Overlay</td><td>_jsPlumb_overlay</td><td>overlayClass</td></tr>
 </table>
 
-In addition to these defaults, each of the main methods you use to configure Endpoints or make Connections in jsPlumb support the following two parameters:
+In a simple UI, you can set appropriate z-index values for these classes. The jsPlumb demo pages, for instance, typically use a class of `.window` for the nodes in each demo page, and the z-index of the UI is controlled with CSS rules like this:
+
+<pre>
+.window { z-index:20; }
+._jsPlumb_connector { z-index:4; }
+._jsPlumb_endpoint { z-index:5; }
+._jsPlumb_overlay { z-index:6; }
+</pre>
+
+#### Custom CSS Classes
+
+In addition to the default CSS classes, each of the main methods you use to configure Endpoints or make Connections in jsPlumb support the following two parameters:
+
 - **cssClass** - class(es) to set on the display elements
 - **hoverClass** - class(es) to set on the display elements when in hover mode
 
@@ -23,3 +49,67 @@ In addition, addEndpoint and makeSource allow you to specify what these classes 
 - **connectorHoverClass** - class(es) to set on the display elements of Connections when in hover mode
 
 These parameters should be supplied as a String; they will be appended as-is to the class member, so feel free to include multiple classes.  jsPlumb won't even know.
+
+#### CSS for SVG elements
+
+##### Connections
+
+SVG connections in jsPlumb consist of a parent `svg` element, inside of which there are one or more `path` elements, depending on whether or not you have specified an `outlineStyle`.  To target the path element for some connection, you need a rule like this:
+
+    svg .path {
+      stroke:'red'
+    }
+    
+Hooking this up to the custom class mechanism, you might do something like this:    
+
+<pre>
+jsPlumb.connect({
+  source:"someElement",
+  target:"someOtherElement",
+  cssClass:"redLine"
+});
+</pre>
+
+CSS:
+<pre>
+svg .path.redLine {
+  stroke:'red';
+  stroke-width:3;
+}
+</pre>
+
+You might be thinking to yourself, why have the `svg .path` prefix to this?  In fact it is perhaps not required: it's there to distinguish SVG styles from VML (which we'll discuss below), but since they do not share the same property values they probably would not clash.
+
+#### Endpoints
+SVG Endpoints created by jsPlumb consist of an `svg` parent element, inside of which there is some shape, the tag name of which depends on the type of Endpoint:
+
+<table>
+  <tr><th>Endpoint Type</th><th>SVG Shape</th></tr>
+  <tr><td>Rectangle</td><td>rect</td></tr>
+  <tr><td>Dot</td><td>circle</td></tr>
+</table>
+
+So you can choose, when writing CSS rules for these, whether or not you specify the shape exactly, or just leave it up to a wildcard:
+
+<pre>
+jsPlumb.addEndpoint("someElement", {
+  cssClass:"aRedEndpoint",
+  endpoint:"Dot"
+});
+</pre>
+CSS:
+<pre>
+.svg circle.aRedEndpoint {
+  fill:"red"
+}
+</pre>
+...or:
+<pre>
+.svg *.aRedEndpoint {
+  fill:"red"
+}
+</pre>
+
+
+#### CSS for VML elements
+VML is, unfortunately, not quite as well supported as SVG for styling via CSS.
