@@ -15,3 +15,4 @@
 - [Connection & Endpoint Types](types)
 - [Interceptors](interceptors)
 - [Appearance & Paint Styles](paint styles)
+- [Querying jsPlumb](querying)
