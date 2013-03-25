@@ -13,6 +13,7 @@
 - [Connections](connections)
 - [Connection & Endpoint Parameters](parameters)
 - [Connection & Endpoint Types](types)
+- [Events](events)
 - [Interceptors](interceptors)
 - [Appearance & Paint Styles](paint styles)
 - [Querying jsPlumb](querying)
