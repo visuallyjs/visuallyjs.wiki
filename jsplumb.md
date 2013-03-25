@@ -12,3 +12,4 @@
 - [Overlays](overlays)
 - [Connections](connections)
 - [Connection & Endpoint Parameters](parameters)
+- [Connection & Endpoint Types](types)
