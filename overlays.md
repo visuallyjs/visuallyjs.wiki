@@ -10,10 +10,10 @@ jsPlumb comes with five types of Overlays:
 
 `PlainArrow` and `Diamond` are actually just configured instances of the generic `Arrow` overlay (see examples). 
 			
-All Overlays support these two methods for getting/setting their location (location is either a number between 0 and 1 inclusive, indicating some point along the path inscribed by the associated Connector, or an absolute number of pixels, where negative values mean distance from the target of the connection):
+All Overlays support these two methods for getting/setting their location:
 
 - **getLocation** - returns the current location
-- **setLocation** - sets the current location; valid values are decimals in the range 0-1 inclusive, or an integer less than 0 (to express distance from the target), or an integer greater than 1 (to express distance from the source)
+- **setLocation** - sets the current location. The concept of location for a Connection is that of either some proportional amount of travel along the path inscribed by the connector (decimals in the range 0-1 inclusive), or an absolute amount of travel along the path (integers less than 0 express distance from the target, and integers greater than 1 express distance from the source). For Endpoints, location is expressed in terms of an [ x, y ] array whose values are either proportional to the width/height of the Endpoint (decimals in the range 0-1 inclusive), or absolute values (decimals greater than 0).
 			
 You can specify one or more overlays when making a call to jsPlumb.connect, jsPlumb.addEndpoint or jsPlumb.makeSource (but not jsPlumb.makeTarget; overlays are always derived from what the source of a Connection defines)  The three cases are discussed below:
 
@@ -47,6 +47,9 @@ jsPlumb.connect({
 <pre>
 jsPlumb.addEndpoint("someDiv", {
 	...
+        overlays:[
+          [ "Label", { label:"foo", id:"label", location[-0.5, -0.5] } ]
+        ]
 	connectorOverlays:[ 
 		[ "Arrow", { width:10, length:30, location:1, id:"arrow" } ], 
 		[ "Label", { label:"foo", id:"label" } ]
@@ -54,13 +57,14 @@ jsPlumb.addEndpoint("someDiv", {
 	...
 });
 </pre>
-This connection will have a 10x30 Arrow located right at the head of the connection, and the label "foo" located at the halfway point. Again, note the **id** parameter passed in to each Overlay spec.
+This connection will have a 10x30 Arrow located right at the head of the connection, and the label "foo" located at the halfway point. The Endpoint itself also has an overlay, located at [ -0.5 * width, -0.5 * height ] relative to the Endpoint's top,left corner.
 			
 3. Specifying one or more overlays on a `jsPlumb.makeSource` call.  Note in this example that we again use the parameter `connectorOverlays` and not `overlays`.  The `endpoint` parameter to `jsPlumb.makeSource` supports everything you might pass to the second argument of a `jsPlumb.addEndpoint` call:
 <pre>
 jsPlumb.makeSource("someDiv", {
 	...
 	endpoint:{
+
 		connectorOverlays:[ 
 			[ "Arrow", { width:10, length:30, location:1, id:"arrow" } ], 
 			[ "Label", { label:"foo", id:"label" } ]
