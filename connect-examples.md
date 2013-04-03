@@ -11,10 +11,10 @@ This connects 'window1' to 'window2' using the jsPlumb defaults - a red Bezier c
 - Connect window1 to window2 with a 15 pixel wide yellow Connector, and a slightly brighter endpoint (remember the default Endpoint is a Dot):
 <pre>
 jsPlumb.connect({
-  source:'window1',
-  target:'window2',
-  paintStyle:{lineWidth:15,strokeStyle:'rgb(243,230,18)'},
-  endpointStyle:{fillStyle:'rgb(243,229,0)'}
+    source:'window1',
+    target:'window2',
+    paintStyle:{lineWidth:15,strokeStyle:'rgb(243,230,18)'},
+    endpointStyle:{fillStyle:'rgb(243,229,0)'}
 });
 </pre>
 - Connect window1 to window2 with a 15 pixel wide yellow Connector, and a slightly brighter endpoint:
