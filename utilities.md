@@ -1,6 +1,6 @@
 This page contains a summary of some common scenarios you may find when using jsPlumb, and what functions jsPlumb offers to help you.
 
-#### Repainting
+#### Repainting an element or elements
 Assuming you use `jsPlumb.draggable` to initialise your draggable elements, you do not typically need to instruct jsPlumb to repaint.  However, there are times when you need to, for instance:
 
 - you have resized an element and you need jsPlumb to recompute the location of Endpoints on that element
@@ -29,5 +29,10 @@ Notice the `ui` argument?  This is an offset in the form:
 
 **Note** this is of course relevant only if you are repainting a single element. If you provide this when you're painting multiple elements, they will all be assumed to be at the given offset!
 
+#### Repainting everything
 
+To repaint everything:
+<pre>
+jsPlumb.repaintEverything();
+</pre>
 
