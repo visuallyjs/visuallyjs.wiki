@@ -17,4 +17,4 @@ The Endpoints *will not* be deleted under the following circumstances:
 
 - you created the Connection using `jsPlumb.connect` and you set `deleteEndpointsOnDetach:false`
 - the Connection was created via the mouse by a user from an Endpoint registered with `addEndpoint`.
-- the Connection was created via the mouse by a user on an element configured via `makeSource` which did had `deleteEndpointsOnDetach:false` set.
+- the Connection was created via the mouse by a user on an element configured via `makeSource` which had `deleteEndpointsOnDetach:false` set.
