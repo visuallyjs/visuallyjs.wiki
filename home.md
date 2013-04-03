@@ -8,7 +8,7 @@ The latest version is 1.3.16.
 
 - [Required imports and basic setup](setup)
 - [Configuring Defaults](defaults)
-- [Basic Concepts](basic)
+- Basic Concepts
     - [Anchors](anchors)
     - [Connectors](connectors)
     - [Endpoints](endpoints)
