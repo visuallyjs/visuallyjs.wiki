@@ -23,4 +23,5 @@ The latest version is 1.3.16.
   - [Styling via CSS](styling via css)
 - [Querying jsPlumb](querying) 
 - [Animation](animation)
+- [Utility Functions](utilities)
 - [Development: which files are which?](development)
