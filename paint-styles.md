@@ -1,10 +1,7 @@
 ### Paint Styles
 
-<pre>
-<strong>Note:</strong> This page refers to the original way of defining the appearance of things in jsPlumb, and the vast majority of what is covered here can now be achieved via CSS - the first version of jsPlumb used Canvas, but Canvas is now deprecated in favour of SVG or VML, depending on the browser.
-</pre>
-
-Defining the appearance of Connectors, Endpoints (and Overlays, but this is deprecated in favour of using CSS classes) is achieved through a 'paintStyle' (or a quite similar name) object passed as a parameter to one of `jsPlumb.connect`, `jsPlumb.addEndpoint`, `jsPlumb.makeSource` or `jsPlumb.makeTarget`. Depending on the method you are calling, the parameter names vary.
+Defining the appearance of Connectors, Endpoints is achieved through a `paintStyle` (or a quite similar name) object passed as a parameter to one of `jsPlumb.connect`, `jsPlumb.addEndpoint`, `jsPlumb.makeSource` or `jsPlumb.makeTarget`.
+Depending on the method you are calling, the parameter names vary.
 
 ##### Connector Paint Styles
 These are specified in a `paintStyle` parameter on a call to `jsPlumb.connect`:
