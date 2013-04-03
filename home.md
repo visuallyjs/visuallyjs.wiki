@@ -26,4 +26,7 @@ The latest version is 1.3.16.
 - [Animation](animation)
 - [Performance](performance)
 - [Utility Functions](utilities)
+- Examples
+    - [jsPlumb.connect](connect examples)
+    - [Miscellaneous](miscellaneous examples)
 - [Development: which files are which?](development)
