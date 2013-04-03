@@ -22,7 +22,7 @@ The Endpoints *will not* be deleted under the following circumstances:
 - the Connection was created via the mouse by a user on an element configured via `makeSource` which had `deleteEndpointsOnDetach:false` set.
 
 
-#### Detaching Connections from an element
+#### Detaching all Connections from a single element
 
 To detach all the Connections from some given element, use `jsPlumb.detachAllConnections`:
 
@@ -37,3 +37,33 @@ jsPlumb.detachAllConnections(el, [params])
 
 **params** is optional and may contain:
 - **fireEvent** - whether or not to fire a disconnection event. The default is true.
+                
+#### Detaching all Connections from every element
+To detach every Connection in jsPlumb:
+<pre>
+jsPlumb.detachEveryConnection();
+</pre>
+This leaves all Endpoints in place according to the deletion rules outlined in the description of `jsPlumb.detach` above.
+
+
+### Endpoints
+
+#### Deleting a single Endpoint
+To delete a single Endpoint:
+<pre>
+var ep = jsPlumb.addEndpoint(someElement, { ... });
+...
+jsPlumb.deleteEndpoint(ep);
+</pre>
+**ep** may be either:
+- a String, representing an Endpoint's UUID (when you add an Endpoint you can provide a `uuid` member for that Endpoint)
+- an actual Endpoint object (as in the example above)
+ 
+#### Deleting every Endpoint
+To delete every Endpoint in jsPlumb:
+<pre>
+jsPlumb.deleteEveryEndpoint();
+</pre>
+This has the effect of removing every Endpoint and also every Connection. 
+
+**Note** this method is quite similar to `jsPlumb.reset`, except that this method does not remove any event handlers that have been registered.
