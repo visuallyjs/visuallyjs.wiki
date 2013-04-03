@@ -1,11 +1,6 @@
-### Summary ###
-
-jsPlumb allows you to connect elements on the screen using SVG, Canvas or VML, depending on the capabilities of the browser.
-
-It can be used with jQuery, MooTools or YUI3 (or another library of your choice if you feel like implementing an adapter for it).
 
 ### Browser Compatibility ###
-jsPlumb 1.4.0 runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
+jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
                 
   - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.</li>
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
