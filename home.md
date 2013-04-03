@@ -1,0 +1,21 @@
+jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG or Canvas in modern browsers, and VML on IE 8 and below. The latest version is 1.3.16.
+
+### Contents
+
+- [Required imports and basic setup](setup)
+- [Configuring Defaults](defaults)
+- [Basic Concepts](basic)
+    - [Anchors](anchors)
+    - [Connectors](connectors)
+    - [Endpoints](endpoints)
+    - [Overlays](overlays)
+- [Establishing Connections](connections)
+- [Connection & Endpoint Parameters](parameters)
+- [Connection & Endpoint Types](types)
+- [Events](events)
+    - [Interceptors](interceptors)
+- Appearance
+  - [Styling via Paint Styles](paint styles)
+  - [Styling via CSS](styling via css)
+- [Querying jsPlumb](querying) 
+- [Development: which files are which?](development)
