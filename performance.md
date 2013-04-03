@@ -13,3 +13,6 @@ jsPlumb.setSuspendDrawing(false, true);
 Notice the second argument in the last call to `setSuspendDrawing`: it instructs jsPlumb to immediately perform a full repaint (by calling, internally, `repaintEverything`).
 
 I said above it is recommended that you do this.  It really is.  It makes an enormous difference to the load time when you're dealing with a lot of connections on slower browsers.
+
+#### Anchor Types
+`Continuous` anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. `Dynamic` and `Perimeter` anchors are the next slowest.  `Static` anchors like "Top", "Bottom" etc are the fastest.
