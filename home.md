@@ -16,6 +16,7 @@ The latest version is 1.3.16.
 - [Establishing Connections](connections)
 - [Connection & Endpoint Parameters](parameters)
 - [Connection & Endpoint Types](types)
+- [Removing Connections/Endpoints](removing)
 - [Events](events)
     - [Interceptors](interceptors)
 - Appearance
