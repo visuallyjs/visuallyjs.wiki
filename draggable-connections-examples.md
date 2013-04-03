@@ -1,5 +1,5 @@
-<a id="dragAndDropExamples"><h3>Draggable Connections Examples</h3></a>
-			This is a list of examples of how to use jsPlumb to create Connections using drag and drop.
+### Draggable Connections Examples
+This is a list of examples of how to use jsPlumb to create Connections using drag and drop.
 			<p>
 			The basic procedure is:
 			<ol>
