@@ -332,7 +332,13 @@ jsPlumb.makeSource(someDiv, {
 
 Notice again that the second argument is the same as the second argument to an addEndpoint call.  makeSource is, essentially, a type of addEndpoint call.  In this example we have told jsPlumb that we will support dragging Connections directly from 'someDiv'.  Whenever a Connection is established between 'someDiv' and some other element, jsPlumb assigns an Endpoint at BottomCenter of 'someDiv', fills it yellow, and sets that Endpoint as the newly created Connection's source. 
 
-Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  If your UI works in such a way that that is acceptable then you'll be fine to use this method.  But if you want to drag Connections from some element but also have the element be draggable itself, you might want to consider the second use case.  First, a code snippet:
+##### Specifying drag source area
+
+Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. Why two?  The second one didn't occur to me until later. The first one will probably be discontinued at some stage.
+
+###### Supplying a 'parent' parameter
+
+In this code snippet, note the 'parent' parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, "someDiv" (the value of this parameter may be a String id or a selector).
 
 <pre>
 jsPlumb.makeSource("someConnectionSourceDiv", {
@@ -343,12 +349,21 @@ jsPlumb.makeSource("someConnectionSourceDiv", {
 });
 </pre>
 
-The only difference here is the inclusion of the 'parent' parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, "someDiv" (the value of this parameter may be a String id or a selector).
+If you just want to say "use the parent of this element", you can supply "parent":
 
-Again, I'd suggest taking a look at the [State Machine Connectors](http://jsplumb.org/demo/jquery/stateMachineDemo.html) demonstration for an example of this.
+<pre>
+jsPlumb.makeSource("someConnectionSourceDiv", {
+  paintStyle:{ fillStyle:"yellow" },
+  endpoint:"Blank",
+  anchor:"BottomCenter",
+  parent:"parent"
+});
+</pre>
 
-##### Filtering drag start based on element
-You can supply a 'filter' parameter to the makeSource call in order to get a little more fine-grained control over which parts of the element will respond to a mousedown and start a drag. Consider this markup:
+This was the original way of handling the makeSource drag conundrum in jsPlumb, but it's not as good as supplying a filter parameter, which is discussed below. The main problem is that when you use this mechanism you don't actually register the makeSource call on the element you want; instead you register it on some child of that element and supply the element you're really configuring as **parent**.  It's just not quite 'right', conceptually.
+
+###### Supplying a 'filter' parameter
+The second way to handle the drag problem makes much more sense:you supply a 'filter' parameter to the makeSource call, which can be either a function object or a selector. Consider this markup:
 <pre>
 &lt;div id="foo"&gt;
   FOO
@@ -359,12 +374,18 @@ You can supply a 'filter' parameter to the makeSource call in order to get a lit
 Suppose we do not want to interfere with the operation of the 'click me' button. We can supply a filter to the makeSource call to do so:
 <pre>
 jsPlumb.makeSource("foo", {
+  filter:":not(button)"
+});
+</pre>
+or
+<pre>
+jsPlumb.makeSource("foo", {
   filter:function(event, element) {
     return event.target.tagName !== "BUTTON";
   }
 });
 </pre>
-If the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
+In this second example, if the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
 
 ##### Endpoint options with makeSource
 There are many things you can set in an Endpoint options object; for a thorough list see the API documentation for Endpoint.  
