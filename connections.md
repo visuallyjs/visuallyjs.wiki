@@ -1,4 +1,6 @@
 ### Connections
+
+[Elements as sources and targets](#makesource)
 			
 #### Programmatic Connections
 The most simple connection you can make with jsPlumb looks like this:
@@ -105,6 +107,7 @@ var endpoint = jsPlumb.addEndpoint("otherElementId", endpointOptions);
 </pre>		
 This Endpoint, a gray rectangle, has declared that it can act as a drop target for Connections. 
 
+<a name="makesource"></a>
 #### Elements as sources &amp; targets
 
 jsPlumb also supports turning entire elements into Connection sources and targets, using the methods `makeSource` and `makeTarget`.  With these methods you mark an element as a source or target, and provide an Endpoint specification for jsPlumb to use when a Connection is established.  `makeSource` also gives you the ability to mark some child element as the place from which you wish to drag Connections, but still have the Connection on the main element after it has been established.
