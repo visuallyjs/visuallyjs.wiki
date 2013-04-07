@@ -1,7 +1,13 @@
 ### Connections
 
-[Elements as sources and targets](#makesource)
-			
+- [Programmatic Connections](#programmatic)
+- [Drag and Drop Connections](#draganddrop)  		
+- [Elements as sources and targets](#sourcesandtargets)
+  - [Sources](#makesource)
+  - [Targets](#maketarget)
+
+
+<a name="programmatic"></a>
 #### Programmatic Connections
 The most simple connection you can make with jsPlumb looks like this:
 <pre>
@@ -73,7 +79,8 @@ jsPlumb.connect({
 });
 </pre>
 
-#### Connections using Drag and Drop
+<a name="draganddrop"></a>
+#### Drag and Drop Connections
 To support drag and drop connections, you first need to set a few things up.  Every drag and drop connection needs at least a source Endpoint that the user can drag a connection from. Here's a simple example of how to create an Endpoint:
 <pre>
 var endpointOptions = { isSource:true };
@@ -107,7 +114,7 @@ var endpoint = jsPlumb.addEndpoint("otherElementId", endpointOptions);
 </pre>		
 This Endpoint, a gray rectangle, has declared that it can act as a drop target for Connections. 
 
-<a name="makesource"></a>
+<a name="sourcesandtargets"></a>
 #### Elements as sources &amp; targets
 
 jsPlumb also supports turning entire elements into Connection sources and targets, using the methods `makeSource` and `makeTarget`.  With these methods you mark an element as a source or target, and provide an Endpoint specification for jsPlumb to use when a Connection is established.  `makeSource` also gives you the ability to mark some child element as the place from which you wish to drag Connections, but still have the Connection on the main element after it has been established.
@@ -152,6 +159,7 @@ jsPlumb.connect({ source:"el1", target:"el2", newConnection:true });
 </pre>
 Note the `onMaxConnections` parameter to this call - it allows you to supply a function to call if the user tries to drag a new Connection when the source has already reached capacity.
 
+<a name="maketarget"></a>
 ##### jsPlumb.makeTarget
 This method takes two arguments, the first of which specifies some element (or list of elements); the second specifies the Endpoint you wish to create on that element whenever a Connection is established on it.  In this example we will use the exact same target Endpoint we used before - the gray rectangle - but we will tell jsPlumb that the element "aTargetDiv" will be the drop target:
 
@@ -308,6 +316,7 @@ jsPlumb.makeTarget("someElement", {
 });
 </pre>
 
+<a name="makesource"></a>
 ##### jsPlumb.makeSource
 
 There are two use cases supported by this method.  The first is the case that you want to drag a Connection from the element itself and have an Endpoint attached to the element when a Connection is established.  The second is a more specialised case: you want to drag a Connection from the element, but once the Connection is established you want jsPlumb to move it so that its source is on some other element.  For an example of this second case, check out the [State Machine Connectors](http://jsplumb.org/demo/jquery/stateMachineDemo.html) demonstration.
