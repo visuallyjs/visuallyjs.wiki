@@ -1,14 +1,14 @@
-### Styling via CSS
+## Styling via CSS
 
 Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, but due to the fact that the Canvas renderer is completely unaware of CSS, and also that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on version of IE earlier than 9.
 
 On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG (and then how you *would* style VML, if it were supported)
 
-#### z-index
+### Z Index
 
 One thing you can - and should - use CSS for, regardless of the renderer, is z-index. Every Connection, Endpoint and Overlay in jsPlumb adds some element to the UI, and you should take care to establish appropriate z-indices for each of these, in conjunction with the nodes in your application. 
 
-#### Basic CSS classes
+### Basic CSS classes
 
 By default, jsPlumb adds a specific class to each of the three types of elements it creates (These class names are exposed on the jsPlumb object and can be overridden if you need to do so - see the third column in the table) 
 
@@ -28,7 +28,7 @@ In a simple UI, you can set appropriate z-index values for these classes. The js
 ._jsPlumb_overlay { z-index:6; }
 </pre>
 
-#### Interactive CSS Classes
+### Interactive CSS Classes
 jsPlumb assigns these classes on both Connectors and Endpoints when specific user interactivity occurs:
 <table width="90%" class="table" style="align:left;font-size:12px;">
 <tr><th>Activity</th><th>CSS Class</th><th>jsPlumb Member</th></tr>
@@ -36,7 +36,7 @@ jsPlumb assigns these classes on both Connectors and Endpoints when specific use
 <tr><td>Connection Drag</td><td>_jsPlumb_dragging</td><td>draggingClass</td></tr>
 </table>
 
-#### Custom CSS Classes
+### Custom CSS Classes
 
 In addition to the default CSS classes, each of the main methods you use to configure Endpoints or make Connections in jsPlumb support the following two parameters:
 
@@ -50,9 +50,9 @@ In addition, addEndpoint and makeSource allow you to specify what these classes 
 
 These parameters should be supplied as a String; they will be appended as-is to the class member, so feel free to include multiple classes.  jsPlumb won't even know.
 
-#### CSS for SVG elements
+### CSS for SVG elements
 
-##### Connections
+#### Connections
 
 SVG connections in jsPlumb consist of a parent `svg` element, inside of which there are one or more `path` elements, depending on whether or not you have specified an `outlineStyle`.  To target the path element for some connection, you need a rule like this:
 
@@ -114,7 +114,7 @@ CSS:
 For a full discussion of the properties you can configure on an SVG element via CSS, I refer you to [the SVG spec](http://www.w3.org/TR/SVG/styling.html#StylingWithCSS).
 
 
-#### CSS for VML elements
+### CSS for VML elements
 VML does not really support styling via CSS.  There are some properties you can set, but these are typically things that are under jsPlumb's control and not something you should mess with.
 
 [The VML spec](http://www.w3.org/TR/NOTE-VML#_Toc416858381) has a brief discussion of styling VML with CSS.  jsPlumb creates a top level `shape` element in VML, inside of which it attaches whatever elements are required for the Endpoint or Connector in question.  This `shape` element would be the thing that you would style via CSS, if it were possible.  But [here's](http://www.w3.org/TR/NOTE-VML#_Toc416858386) a link to the discussion about which properties you can style via CSS.  Note that all the paint type ones are all VML only.
