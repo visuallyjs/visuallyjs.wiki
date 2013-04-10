@@ -28,11 +28,13 @@ In a simple UI, you can set appropriate z-index values for these classes. The js
 ._jsPlumb_overlay { z-index:6; }
 </pre>
 
-##### Default Hover Class
-jsPlumb assigns a class of `_jsPlumb_hover` to any Connector or Endpoint when the mouse is hovering over it.
-
-##### Default Dragging Class
-jsPlumb assigns a class of `_jsPlumb_dragging` to a Connector or Endpoint while it is being dragged.
+#### Interactive CSS Classes
+jsPlumb assigns these classes on both Connectors and Endpoints when specific user interactivity occurs:
+<table width="90%" class="table" style="align:left;font-size:12px;">
+<tr><th>Activity</th><th>CSS Class</th></tr>
+<tr><td>Mouse Hover</td><td>_jsPlumb_hover</td></tr>
+<tr><td>Connection Drag</td><td>_jsPlumb_dragging</td></tr>
+</table>
 
 #### Custom CSS Classes
 
