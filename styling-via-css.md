@@ -1,6 +1,6 @@
 ## Styling via CSS
 
-Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, but due to the fact that the Canvas renderer is completely unaware of CSS, and also that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on version of IE earlier than 9.
+Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, but due to the fact that the Canvas renderer is completely unaware of CSS, and also that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on versions of IE earlier than 9.
 
 On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG (and then how you *would* style VML, if it were supported)
 
