@@ -35,7 +35,20 @@ jsPlumb assigns these classes on both Connectors and Endpoints when specific use
 <tr><th>Activity</th><th>CSS Class</th><th>jsPlumb Member</th></tr>
 <tr><td>Mouse Hover</td><td>_jsPlumb_hover</td><td>hoverClass</td></tr>
 <tr><td>Connection Drag</td><td>_jsPlumb_dragging</td><td>draggingClass</td></tr>
+<tr><td>Drop Allowed on Endpoint</td><td>_jsPlumb_endpoint_drop_allowed</td><td>endpointDropAllowedClass</td></tr>
+<tr><td>Drop Forbidden on Endpoint</td><td>_jsPlumb_endpoint_drop_forbidden</td><td>endpointDropForbiddenClass</td></tr>
 </table>
+
+**Note** the last two classes work in conjunction with the `checkDropAllowed` interceptor that you can register on jsPlumb. For more information about interceptors, see HERE, but in a nutshell you just provide a function that takes the two Endpoints and a Connection as argument, and returns whether not a drop would be allowed:
+
+    jsPlumb.bind("checkDropAllowed", function(params) {
+      // Here you have access to:
+      // params.sourceEndpoint
+      // params.targetEndpoint
+      // params.connection
+      
+      return true; // or false.  in this case we say drop is allowed.
+    });
 
 ### Custom CSS Classes
 
