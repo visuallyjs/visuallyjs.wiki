@@ -6,14 +6,17 @@ The defaults that ship with jsPlumb are stored in `jsPlumb.Defaults`, which is a
 <pre>
 Anchor : "BottomCenter",
 Anchors : [ null, null ],
+ConnectionsDetachable   : true,
+ConnectionOverlays  : [],
 Connector : "Bezier",
-ConnectionOverlays : [ ],
+Container : null,
+DoNotThrowErrors  : false,
 DragOptions : { },
 DropOptions : { },
 Endpoint : "Dot",
-EndpointOverlays : [ ],
 Endpoints : [ null, null ],
-EndpointStyle : { fillStyle : null },
+EndpointOverlays : [ ],
+EndpointStyle : { fillStyle : "#456" },
 EndpointStyles : [ null, null ],
 EndpointHoverStyle : null,
 EndpointHoverStyles : [ null, null ],
@@ -23,11 +26,12 @@ LogEnabled : false,
 Overlays : [ ],
 MaxConnections : 1,
 PaintStyle : { lineWidth : 8, strokeStyle : "#456" },
+ReattachConnections : false,
 RenderMode : "svg",
 Scope : "_jsPlumb_DefaultScope"
 </pre>
 
-Note that in EndpointStyle, the default `fillStyle` is **null**.  This instructs jsPlumb to use the `strokeStyle` from the attached Connector to fill the Endpoint.
+Note that in EndpointHoverStyle, the default `fillStyle` is **null**.  This instructs jsPlumb to use the `strokeStyle` from the attached Connector's hover style to fill the Endpoint.
 
 Note also that you can specify either or both (or neither) of `EndpointStyle` and `EndpointStyles`.  This allows you to specify a different
 style for each Endpoint in a Connection.  `Endpoint` and `Endpoints` use the same concept.  jsPlumb will look first in the
@@ -53,6 +57,44 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 - when dragging an element the crosshair cursor is used
 - the source endpoint is a dot of radius 7; the target endpoint is a dot of radius 11
 - the source endpoint is blue; the target endpoint is green
+
+##### Explanation of each Default setting
+
+  - **Anchor**  this will be used as the Anchor for any Endpoint for which no Anchor is declared - this applies to both the source and/or target of any Connection.
+                                                                                                    
+
+  - **Anchors** default source and target Anchors for Connections.
+
+  - **Connector** The default Connector to use.
+
+  - **ConnectionOverlays** Default Overlays to attach to every Connection
+
+  - **DragOptions**  Default options with which to configure any element made draggable with `jsPlumb.draggable`
+
+  - **DropOptions** Default options with which to configure the droppable behaviour any target Endpoint.
+
+  - **Endpoint** The default Endpoint definition. Will be used whenever an Endpoint is added or otherwise created and jsPlumb has not been given any explicit Endpoint definition.
+
+  - **Endpoints** Default source and target Endpoint definitions for use with `jsPlumb.connect`.
+
+  - **EndpointOverlays** Default Overlays to attach to every Endpoint.
+
+  - **EndpointStyle** Default appearance of an Endpoint.
+
+  - **EndpointStyles** Default appearance of the source and target Endpoints in a Connection
+
+  - **EndpointHoverStyle** Default appearance of an Endpoint in hover state.
+
+  - **EndpointHoverStyles** Default appearance of the source and target Endpoints in a Connection in hover state.
+
+  - **HoverPaintStyle** Default appearance of a Connection in hover state.
+
+  - **LabelStyle** Default style for a Label. **Deprecated**: use CSS for this instead.
+
+  - **LogEnabled** Whether or not jsPlumb's internal logging is switched on.
+
+  - **Overlays** Default Overlays to add to both Connections and Endpoints
+  
 
 #### jsPlumb.importDefaults
 There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using importDefaults:
