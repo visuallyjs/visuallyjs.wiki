@@ -1,6 +1,10 @@
 ## Anchors
 
-  - [Static Anchors][#static]
+  - [Static Anchors](#static)
+  - [Dynamic Anchors](#dynamic)
+  - [Perimeter Anchors](#perimeter)
+  - [Continuous Anchors](#continuous)
+  - [Associating CSS classes with anchors](#css)
 	
 An `Anchor` models the notion of where on an element a `Connector` should connect - it defines the location of an `Endpoint`.  There are four main types of Anchors:
 - **Static** - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
@@ -31,6 +35,7 @@ In addition to supplying the location and orientation of an anchor, you can opti
 <pre>jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1, 0, 50 ], ... }); 
 </pre>
 
+<a name="dynamic"></a>
 #### Dynamic Anchors
 These are Anchors that can be positioned in one of a number of locations, choosing the one that is most appropriate each time something moves or is painted in the UI.
 
@@ -54,6 +59,7 @@ Dynamic Anchors and Draggable Connections can interoperate: jsPlumb locks the po
 
 You can see this behaviour in the <a href="../jquery/draggableConnectorsDemo.html" target="_blank">draggable connections</a> demonstration, when you drag a connection from the blue endpoint on window 1 to the blue endpoint on window 3 - the connection is established and then window 1's blue endpoint jumps down to a location that is closer to window 3.
 
+<a name="perimeter"></a>
 #### Perimeter Anchors
 These are a form of Dynamic Anchor in which the anchor locations are chosen from the perimeter of some given shape. jsPlumb
 supports six shapes:
@@ -118,6 +124,7 @@ jsPlumb.connect({
 
 Note that the value must be supplied **in degrees**, not radians, and the number may be either positive or negative. In the example above, both triangles are of course rotated by the same amount.
 
+<a name="continuous"></a>
 #### Continuous Anchors	
 As discussed above, these are anchors whose positions are calculated by jsPlumb according to the orientation between elements in a Connection, and also how many other Continuous anchors happen to be sharing the element.  You specify that you want to use Continuous anchors using the string syntax you would use to specify one of the default Static Anchors, for example:
 
@@ -181,4 +188,56 @@ Allowed values are:
 - `right`
 - `bottom`
 
-If you provide an empty array for the `faces` parameter, jsPlumb will default to using all four faces.        
+If you provide an empty array for the `faces` parameter, jsPlumb will default to using all four faces.  
+
+<a name="css"></a>
+### Associating CSS Classes with Anchors
+The array syntax discussed above supports an optional 7th value, which is a string that represents a CSS class (or classes - it may have spaces in it). This CSS class is then associated with the Anchor, and applied to the Anchor's Endpoint and Element whenever the Anchor is selected.
+
+A Static Anchor is of course always "selected", but a Dynamic Anchor cycles through a number of different locations, and each of these may have a different CSS class associated with it.
+
+The CSS class that gets written to the Endpoint and Element is prefixed with the associated jsPlumb instance's `endpointAnchorClass` prefix, which defaults to:
+
+    _jsPlumb_endpoint_anchor_
+    
+So if you had the following, for example:
+
+    var ep = jsPlumb.addEndpoint("someDiv", {
+      anchor:[0.5, 0, 0, -1, 0, 0, "top" ]
+    };
+    
+Then the Endpoint created by jsPlumb and also the element `someDiv` would have this class assigned to them:
+
+    _jsPlumb_endpoint_anchor_top
+    
+An example using Dynamic Anchors:
+
+    var ep = jsPlumb.addEndpoint("someDiv", {
+      anchor:[
+        [ 0.5, 0, 0, -1, 0, 0, "top" ],
+        [ 1, 0.5, 1, 0, 0, 0, "right" ]
+        [ 0.5, 1, 0, 1, 0, 0, "bottom" ]
+        [ 0, 0.5, -1, 0, 0, 0, "left" ]
+      ]
+    });
+    
+Here, the class assigned to Endpoint and Element would cycle through these values as the anchor location changes:
+
+    _jsPlumb_endpoint_anchor_top
+    _jsPlumb_endpoint_anchor_right
+    _jsPlumb_endpoint_anchor_left
+    _jsPlumb_endpoint_anchor_bottom
+    
+Note that if you supply a class name that consists of more than one term, jsPlumb will not prepend the prefix to each term in the class:
+
+    var ep = jsPlumb.addEndpoint("someDiv", {
+      anchor:[ 0.5, 0, 0, -1, 0, 0, "foo bar" ]
+    });
+    
+would result in **2** classes being added to the Endpoint and Element:
+
+    _jsPlumb_endpoint_anchor_foo
+
+and
+
+    bar
