@@ -45,4 +45,4 @@ Out of the box, jsPlumb can be run on top of jQuery, MooTools or YUI3.  This is 
 
 To develop one of these, your test page should include the first two scripts discussed above, and then your own script containing your library specific functionality.  The existing implementations may be documented well enough for you to create your own, but contact me if you need assistance.  If you do this, it would be great to share it with everyone...
 
-To date, I've been contacted by a few different groups who have been working on an ExtJS adapter currently, but nothing seems to have yet come to fruition.
+To date, I've been contacted by a few different groups who have been working on an ExtJS adapter, but nothing seems to have yet come to fruition.
