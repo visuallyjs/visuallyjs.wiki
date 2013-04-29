@@ -1,9 +1,11 @@
-jsPlumb offers an `animate` function, which wraps the underlying animation engine for whichever library you happen to be using and inserts a callback for jsPlumb to repaint whatever it needs to at each step. You could of course do this yourself; it's a convenience method really.
+## Animation
+
+jsPlumb offers an `animate` function, which wraps the underlying animation engine for whichever library you happen to be using, and inserts a callback for jsPlumb to repaint whatever it needs to at each step. You could of course do this yourself; it's a convenience method really.
 
 The method signature is:
-<pre>
-jsPlumb.animate : function(el, properties, options)
-</pre>
+    
+    jsPlumb.animate : function(el, properties, options)
+
 The arguments are as follows:
 - **el** - element id, or element object from the library you're using.
 - **properties** - properties for the animation, such as duration etc.
