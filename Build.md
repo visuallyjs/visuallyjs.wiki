@@ -1,6 +1,7 @@
 ## Building
 
-jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need Ant (and of course Java) installed.
+jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Ant](http://ant.apache.org/) (and of course Java) installed. 
+
 
 ### Building jsPlumb
 
@@ -8,7 +9,9 @@ In the main project directory, execute the following command:
 
     ant
 
-The output is written into `build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
+The output is written into 
+
+`build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
 
 ##### Forcing a build
 
