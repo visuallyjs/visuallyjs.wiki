@@ -192,7 +192,7 @@ If you provide an empty array for the `faces` parameter, jsPlumb will default to
 
 <a name="css"></a>
 ### Associating CSS Classes with Anchors
-The array syntax discussed above supports an optional 7th value, which is a string that represents a CSS class (or classes - it may have spaces in it). This CSS class is then associated with the Anchor, and applied to the Anchor's Endpoint and Element whenever the Anchor is selected.
+The array syntax discussed above supports an optional 7th value, which is a string that represents a CSS class. This CSS class is then associated with the Anchor, and applied to the Anchor's Endpoint and Element whenever the Anchor is selected.
 
 A Static Anchor is of course always "selected", but a Dynamic Anchor cycles through a number of different locations, and each of these may have a different CSS class associated with it.
 
