@@ -67,6 +67,10 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
   - **Connector** The default Connector to use.
 
+  - **ConnectionsDetachable** Whether or not Connections are detachable by default using the mouse.
+
+  - **DoNotThrowErrors** Whether or not jsPlumb will actually `throw` an exception if an Anchor, Endpoint or Connector that does not exist is requested.
+
   - **ConnectionOverlays** Default Overlays to attach to every Connection
 
   - **DragOptions**  Default options with which to configure any element made draggable with `jsPlumb.draggable`
@@ -94,6 +98,16 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
   - **LogEnabled** Whether or not jsPlumb's internal logging is switched on.
 
   - **Overlays** Default Overlays to add to both Connections and Endpoints
+
+  - **MaxConnections** The default maximum number of Connections any given Endpoint supports.
+
+  - **PaintStyle** The default appearance of a Connector
+
+  - **ReattachConnections** Whether or not to reattach Connections that were detached using the mouse and then neither reconnected to their original Endpoint nor connected to some other Endpoint.
+
+  - **RenderMode** The default render mode.  Canvas supported is deprecated as of 1.4.0.
+
+  - **Scope** The default scope of Endpoints and Connections. Scope provides a rudimentary control over which Endpoints can be connected to which other Endpoints.
   
 
 #### jsPlumb.importDefaults
