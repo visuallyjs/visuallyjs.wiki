@@ -4,8 +4,9 @@
   - [Required Imports](imports)
   - [Initializing jsPlumb](initializing)
   - [Multiple jsPlumb Instances](multiple)
-  - [Z-Index Considerations **Important!**](zindex)
-  - [Where does jsPlumb add elements? **Important!**](container)
+  - [Z-Index Considerations **Important**](zindex)
+  - [Where does jsPlumb add elements? **Important**](container)
+  - [Element Dragging](dragging)
 
 
 <a name="browser"></a>
@@ -200,6 +201,7 @@ jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId
 jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
 </pre>
 
+<a name="dragging"></a>
 #### Element Dragging
 A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable(...)`:
 <pre>
