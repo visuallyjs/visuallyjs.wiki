@@ -1,35 +1,34 @@
 ### Defaults
 
-The easiest way to set a look and feel for your plumbing is to override the defaults that jsPlumb uses. If you do not do this you are forced to provide your overridden values on every call.  Every argument to the connect and addEndpoint methods has an associated default value in jsPlumb.
+The easiest way to set a look and feel for your plumbing is to override the defaults that jsPlumb uses. If you do not do this you are forced to provide your overridden values on every call.  Every argument to the `connect` and `addEndpoint` methods has an associated default value in jsPlumb.
 
 The defaults that ship with jsPlumb are stored in `jsPlumb.Defaults`, which is a Javascript object.  Valid entries, and their initial values, are:
-<pre>
-Anchor : "BottomCenter",
-Anchors : [ null, null ],
-ConnectionsDetachable   : true,
-ConnectionOverlays  : [],
-Connector : "Bezier",
-Container : null,
-DoNotThrowErrors  : false,
-DragOptions : { },
-DropOptions : { },
-Endpoint : "Dot",
-Endpoints : [ null, null ],
-EndpointOverlays : [ ],
-EndpointStyle : { fillStyle : "#456" },
-EndpointStyles : [ null, null ],
-EndpointHoverStyle : null,
-EndpointHoverStyles : [ null, null ],
-HoverPaintStyle : null,
-LabelStyle : { color : "black" },
-LogEnabled : false,
-Overlays : [ ],
-MaxConnections : 1,
-PaintStyle : { lineWidth : 8, strokeStyle : "#456" },
-ReattachConnections : false,
-RenderMode : "svg",
-Scope : "_jsPlumb_DefaultScope"
-</pre>
+
+    Anchor : "BottomCenter",
+    Anchors : [ null, null ],
+    ConnectionsDetachable   : true,
+    ConnectionOverlays  : [],
+    Connector : "Bezier",
+    Container : null,
+    DoNotThrowErrors  : false,
+    DragOptions : { },
+    DropOptions : { },
+    Endpoint : "Dot",
+    Endpoints : [ null, null ],
+    EndpointOverlays : [ ],
+    EndpointStyle : { fillStyle : "#456" },
+    EndpointStyles : [ null, null ],
+    EndpointHoverStyle : null,
+    EndpointHoverStyles : [ null, null ],
+    HoverPaintStyle : null,
+    LabelStyle : { color : "black" },
+    LogEnabled : false,
+    Overlays : [ ],
+    MaxConnections : 1,
+    PaintStyle : { lineWidth : 8, strokeStyle : "#456" },
+    ReattachConnections : false,
+    RenderMode : "svg",
+    Scope : "_jsPlumb_DefaultScope"
 
 Note that in EndpointHoverStyle, the default `fillStyle` is **null**.  This instructs jsPlumb to use the `strokeStyle` from the attached Connector's hover style to fill the Endpoint.
 
