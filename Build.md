@@ -9,9 +9,12 @@ In the main project directory, execute the following command:
 
     ant
 
-The output is written into 
+This is equivalent to
 
-`build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
+    ant build
+because `build` is the default task.    
+    
+The output is written into `./build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
 
 ##### Forcing a build
 
