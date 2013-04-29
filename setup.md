@@ -8,8 +8,8 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Required Imports](imports)
   - [Initializing jsPlumb](initializing)
   - [Multiple jsPlumb Instances](multiple)
-  - [Z-Index Considerations **Important**](zindex)
-  - [Where does jsPlumb add elements? **Important**](container)
+  - [Z-Index Considerations](zindex)
+  - [Where does jsPlumb add elements?](container)
   - [Element Dragging](dragging)
 
 
