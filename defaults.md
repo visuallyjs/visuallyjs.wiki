@@ -37,18 +37,18 @@ style for each Endpoint in a Connection.  `Endpoint` and `Endpoints` use the sam
 individual endpoint/endpoint style arrays, and then fall back to the single default version.
 
 You can override these defaults by including this in a script somewhere:
-<pre>
-jsPlumb.Defaults.PaintStyle = {
-	lineWidth:13,
-	strokeStyle: 'rgba(200,0,0,0.5)'
-}
 
-jsPlumb.Defaults.DragOptions = { cursor: "crosshair" };
+    jsPlumb.Defaults.PaintStyle = {
+    	lineWidth:13,
+    	strokeStyle: 'rgba(200,0,0,0.5)'
+    }
+    
+    jsPlumb.Defaults.DragOptions = { cursor: "crosshair" };
+    
+    jsPlumb.Default.Endpoints = [ [ "Dot", 7 ], [ "Dot", 11 ] ];
+    
+    jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822" }];
 
-jsPlumb.Default.Endpoints = [ [ "Dot", 7 ], [ "Dot", 11 ] ];
-
-jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822" }];
-</pre>
 
 ...after the jsPlumb script has been loaded of course!  Here we have specified the following default behaviour:
 
@@ -68,7 +68,7 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
   - **ConnectionsDetachable** Whether or not Connections are detachable by default using the mouse.
 
-  - **DoNotThrowErrors** Whether or not jsPlumb will actually `throw` an exception if an Anchor, Endpoint or Connector that does not exist is requested.
+  - **DoNotThrowErrors** Whether or not jsPlumb will actually throw an exception if an Anchor, Endpoint or Connector that does not exist is requested.
 
   - **ConnectionOverlays** Default Overlays to attach to every Connection
 
@@ -111,30 +111,27 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
 #### jsPlumb.importDefaults
 There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using importDefaults:
-<pre>
-jsPlumb.importDefaults({
-	PaintStyle : {
-		lineWidth:13,
-		strokeStyle: 'rgba(200,0,0,100)'
-	},
-	DragOptions : { cursor: "crosshair" },
-	Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
-	EndpointStyles : [{ fillStyle:"#225588" }, { fillStyle:"#558822" }]
-});
-</pre>
+
+    jsPlumb.importDefaults({
+    	PaintStyle : {
+    		lineWidth:13,
+    		strokeStyle: 'rgba(200,0,0,100)'
+    	},
+    	DragOptions : { cursor: "crosshair" },
+    	Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
+    	EndpointStyles : [{ fillStyle:"#225588" }, { fillStyle:"#558822" }]
+    });
 
 #### Providing defaults to jsPlumb.getInstance
 
 When you create a new instance of jsPlumb via `jsPlumb.getInstance` you can provide defaults for that instance as a constructor parameter - here's how we'd create a new instance using the same default values as the example above:
 
-<pre>
-jsPlumb.getInstance({
-	PaintStyle : {
-		lineWidth:13,
-		strokeStyle: 'rgba(200,0,0,100)'
-	},
-	DragOptions : { cursor: "crosshair" },
-	Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
-	EndpointStyles : [{ fillStyle:"#225588" }, { fillStyle:"#558822" }]
-});
-</pre>
+    jsPlumb.getInstance({
+    	PaintStyle : {
+    		lineWidth:13,
+    		strokeStyle: 'rgba(200,0,0,100)'
+    	},
+    	DragOptions : { cursor: "crosshair" },
+    	Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
+    	EndpointStyles : [{ fillStyle:"#225588" }, { fillStyle:"#558822" }]
+    });
