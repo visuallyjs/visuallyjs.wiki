@@ -1,4 +1,6 @@
 ## Anchors
+
+  - [Static Anchors][#static]
 	
 An `Anchor` models the notion of where on an element a `Connector` should connect - it defines the location of an `Endpoint`.  There are four main types of Anchors:
 - **Static** - these are fixed to some point on an element and do not move.  They can be specified using a string to identify one of the defaults that jsPlumb ships with, or an array describing the location (see below)
@@ -6,6 +8,7 @@ An `Anchor` models the notion of where on an element a `Connector` should connec
 - **Perimeter** anchors - these are anchors that follow the perimeter of some given shape. They are, in essence, Dynamic Anchors whose locations are chosen from the perimeter of the underlying shape.
 - **Continuous** anchors - These anchors are not fixed to any specific location; they are assigned to one of the four faces of an element depending on that element's orientation to the other element in the associated Connection.  Continuous anchors are slightly  more computationally intensive than Static or Dynamic anchors because jsPlumb is required to calculate the position of every Connection during a paint cycle, rather than just Connections belonging to the element in motion.
 					
+<a name="static"></a>
 #### Static Anchors
 jsPlumb has nine default anchor locations you can use to specify where the Connectors connect to elements: these are the four corners of an element, the center of the element, and the midpoint of each edge of the element:  			
 - `Top` (also aliased as `TopCenter`)
