@@ -1,13 +1,24 @@
 
-### Browser Compatibility ###
+  - [Browser Compatibility](browser)
+  - [Setup](setup)
+  - [Required Imports](imports)
+  - [Initializing jsPlumb](initializing)
+  - [Multiple jsPlumb Instances](multiple)
+  - [Z-Index Considerations **Important!**](zindex)
+  - [Where does jsPlumb add elements? **Important!**](container)
+
+
+<a name="browser"></a>
+### Browser Compatibility
 jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
                 
   - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.</li>
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
   - MooTools has a bug when using SVG in Firefox 11
 
+<a name="browser"></a>
 ### Setup
-
+<a name="imports"></a>
 #### Required Imports
 ##### jQuery
   - jQuery 1.3.x or higher.
@@ -36,6 +47,7 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 &lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
 </pre>
 
+<a name="initializing"></a>
 #### Initializing jsPlumb
 
 You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  With YUI, though, the asynchronous nature of the script loading process means that you are not guaranteed that jsPlumb is ready as soon as the DOM is.  To handle this, you should bind to the "ready" event on jsPlumb (or the instance of jsPlumb you are working with):			
@@ -58,6 +70,7 @@ For jQuery and MooTools you do not actually need to do this; by the time the DOM
 
 If you bind to the "ready" event after jsPlumb has already been initialized, your callback will be executed immediately.
 
+<a name="multiple"></a>
 #### Multiple jsPlumb instances
 jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the **getInstance** method, for example:
 <pre>
@@ -91,6 +104,7 @@ var secondInstance = jsPlumb.getInstance({
 secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
 </pre>
 
+<a name="zindex"></a>
 #### Z-index Considerations
 You need to pay attention to the z-indices of the various parts of your UI when using jsPlumb, in particular to ensure that the elements that jsPlumb adds to the DOM do not overlay other parts of the interface. 
 
@@ -106,6 +120,7 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
                             
 In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class **_jsPlumb_hover**.                
 
+<a name="container"></a>
 #### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
 		
