@@ -1,6 +1,4 @@
-### Advanced Topics
-
-#### Which files are which?
+## jsPlumb Development
 
 In development, jsPlumb is broken up into various scripts:
 
