@@ -1,4 +1,5 @@
 
+I would strongly encourage you to read this entire page.    
   - [Browser Compatibility](browser)
   - [Setup](setup)
   - [Required Imports](imports)
