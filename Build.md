@@ -1,24 +1,34 @@
+## Building
+
 jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need Ant (and of course Java) installed.
 
-### Running a build
+### Building jsPlumb
 
-To build, for example, 1.3.15 (just the demos and final versions):
+In the main project directory, execute the following command:
 
-ant -Dversion=1.3.15-RC1
+    ant
 
-The output is written into `build\1.3.15`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
+The output is written into `build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
 
-### Forcing a build
+##### Forcing a build
 
-ant -Dversion=1.3.15-RC1 -Dforce=true
+When the `build` directory already exists you will have to force a build:
 
-### Building Documentation
+    ant -Dforce=true
 
-Should you need to, you can build the documentation like this:
+### Building API Documentation
 
-ant -Dversion=1.3.15-RC1 docs
+Should you need to, you can build the API documentation like this:
 
-### Building Everything
+    ant docs
+    
+The output is written to `apidoc`.
 
-ant -Dversion=1.3.15-RC1 build-all
+### Building jsPlumb and API docs
+
+This task will require the `force` parameter if the `build` directory already exists:
+
+    ant build-all
+    
+
 
