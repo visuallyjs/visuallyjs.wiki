@@ -241,3 +241,13 @@ would result in **2** classes being added to the Endpoint and Element:
 and
 
     bar
+    
+##### Changing the anchor class prefix
+
+The prefix used with anchor classes is stored as the jsPlumb member `endpointAnchorClass`.  You can change this to whatever you like on some instance of jsPlumb:
+    jsPlumb.endpointAnchorClass = "anchor_";
+    
+or maybe
+
+    var jp = jsPlumb.getInstance();
+    jp.endpointAnchorClass = "anchor_";
