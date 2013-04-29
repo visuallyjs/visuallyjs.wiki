@@ -30,4 +30,6 @@ The latest version is 1.3.16.
     - [jsPlumb.connect](connect examples)
     - [Draggable Connections](draggable connections examples)
     - [Miscellaneous](miscellaneous examples)
-- [Development: which files are which?](development)
+- Development
+  - [Which files are which?](development)
+  - [Building jsPlumb](Build)
