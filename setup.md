@@ -13,7 +13,6 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Where does jsPlumb add elements?](#container)
   - [Element Dragging](#dragging)
 
-
 <a name="browser"></a>
 ### Browser Compatibility
 jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
