@@ -35,3 +35,4 @@ The latest version is 1.4.0.
 - Development
   - [Which files are which?](development)
   - [Building jsPlumb](Build)
+  - [Document while developing](development-documentation)
