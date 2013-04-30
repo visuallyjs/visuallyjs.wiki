@@ -1,7 +1,7 @@
 ## Basic Concepts
 
-  - [Introduction](intro)
-  - [Connector, Endpoint, Anchor &amp; Overlay Definitions](definitions)
+  1. [Introduction](#intro)
+  - [Connector, Endpoint, Anchor &amp; Overlay Definitions](#definitions)
 	
 <a name="intro"></a>
 ### Introduction
