@@ -3,7 +3,7 @@ Connectors are the lines that actually join elements of the UI.  jsPlumb has fou
 
 You optionally specify a Connector by setting the `connector` property on a call to `jsPlumb.connect`, `jsPlumb.addEndpoint(s)`, `jsPlumb.makeSource` or `jsPlumb.makeTarget`. If you do not supply a value for `connector`, the default will be used.
 
-You specify Connectors using the syntax described in [Connector, Endpoint, Anchor &amp; Overlay Definitions](basic-setup#definitions). Allowed constructor values for each Connector type are described below:		
+You specify Connectors using the syntax described in [Connector, Endpoint, Anchor &amp; Overlay Definitions](basic-concepts#definitions). Allowed constructor values for each Connector type are described below:		
 
 - **Bezier** Provides a cubic Bezier path between the two Endpoints. It supports a single constructor argument:
     - `curviness` - Optional; defaults to 150. This defines the distance in pixels that the Bezier's control points are situated from the anchor points.  This does not mean that your Connector will pass through a point at this distance from your curve.  It is a hint to how you want the curve to travel. Rather than discuss Bezier curves at length here, we refer you to [Wikipedia](http://en.wikipedia.org/wiki/B%C3%A9zier_curve).
