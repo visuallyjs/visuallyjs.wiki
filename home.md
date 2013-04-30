@@ -21,7 +21,7 @@ The latest version is 1.4.0.
     - [Interceptors](interceptors)
 - Appearance
   - [Styling via Paint Styles](paint styles)
-  - [Styling via CSS](styling via css)
+  - [Styling via CSS](styling-via-css)
 - [Querying jsPlumb](querying) 
 - [Animation](animation)
 - [Performance](performance)
