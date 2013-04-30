@@ -1,10 +1,14 @@
-<blurb>
+jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG in modern browsers, and VML on IE 8 and below. 
+
+jsPlumb can be used with jQuery, MooTools or YUI3 (or another library of your choice if you feel like implementing an adapter for it).
+
+The latest version is 1.4.0.
 
 ### Contents
 
 - [Required imports and basic setup](setup)
 - [Configuring Defaults](defaults)
-- [Basic Concepts](basic)
+- Basic Concepts
     - [Anchors](anchors)
     - [Connectors](connectors)
     - [Endpoints](endpoints)
@@ -12,10 +16,20 @@
 - [Establishing Connections](connections)
 - [Connection & Endpoint Parameters](parameters)
 - [Connection & Endpoint Types](types)
+- [Removing Connections/Endpoints](removing)
 - [Events](events)
     - [Interceptors](interceptors)
 - Appearance
-  - [Styling via Paint Styles](paint styles)
-  - [Styling via CSS](styling via css)
+  - [Styling via Paint Styles](paint-styles)
+  - [Styling via CSS](styling-via-css)
 - [Querying jsPlumb](querying) 
-- [Development: which files are which?](development)
+- [Animation](animation)
+- [Performance](performance)
+- [Utility Functions](utilities)
+- Examples
+    - [jsPlumb.connect](connect examples)
+    - [Draggable Connections](draggable connections examples)
+    - [Miscellaneous](miscellaneous examples)
+- Development
+  - [Which files are which?](development)
+  - [Building jsPlumb](Build)
