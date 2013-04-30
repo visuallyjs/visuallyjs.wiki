@@ -4,7 +4,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
 
 
 
-  - [Browser Compatibility](browser)
+  1. [Browser Compatibility](browser)
   - [Setup](setup)
   - [Required Imports](imports)
   - [Initializing jsPlumb](initializing)
