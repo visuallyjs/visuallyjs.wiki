@@ -28,6 +28,7 @@ The latest version is 1.4.0.
 - [Animation](animation)
 - [Performance](performance)
 - [Utility Functions](utilities)
+- [RequireJS Support](requirejs)
 - Examples
     - [jsPlumb.connect](connect-examples)
     - [Draggable Connections](draggable-connections-examples)
