@@ -28,7 +28,7 @@ The latest version is 1.4.0.
 - [Utility Functions](utilities)
 - Examples
     - [jsPlumb.connect](connect-examples)
-    - [Draggable Connections](draggable-connections- examples)
+    - [Draggable Connections](draggable-connections-examples)
     - [Miscellaneous](miscellaneous-examples)
 - Development
   - [Which files are which?](development)
