@@ -10,7 +10,7 @@ The latest version is 1.4.0.
 
 - [Required imports and basic setup](setup)
 - [Configuring Defaults](defaults)
-- Basic Concepts
+- [Basic Concepts](basic-concepts)
     - [Anchors](anchors)
     - [Connectors](connectors)
     - [Endpoints](endpoints)
