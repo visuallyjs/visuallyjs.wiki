@@ -22,9 +22,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
   - MooTools has a bug when using SVG in Firefox 11
 
-<a name="browser" class="anchor"></a>
+<a id="browser" class="anchor"></a>
 ### Setup
-<a name="imports" class="anchor"></a>
+<a id="imports" class="anchor"></a>
 #### Required Imports
 ##### jQuery
   - jQuery 1.3.x or higher.
