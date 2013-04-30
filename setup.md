@@ -1,3 +1,4 @@
+## Required Imports and Basic Setup
 
 I strongly encourage you to read this entire page. There are a few things you need to know about integrating jsPlumb with your UI.
 
