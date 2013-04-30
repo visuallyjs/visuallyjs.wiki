@@ -2,6 +2,7 @@
 Overlays are UI elements that are painted onto Connections, such as Labels or Arrows.
 
   1. [Introduction](#intro)
+  -  [Overlay Location](#location)
   - [Adding Overlays](#adding)
   - [Overlay Types](#types)
     - [Arrow](#type-arrow)
@@ -23,10 +24,33 @@ jsPlumb comes with five types of Overlays:
 
 `PlainArrow` and `Diamond` are actually just configured instances of the generic `Arrow` overlay (see examples). 
 			
+<a name="location"></a>
+### Overlay Location
+
+A key concept with Overlays is that of their **location**.  
+
+For a Connector, the location of an Overlay refers to some point along the path inscribed by the Connector. It can be specified in one of three ways: 
+
+- as a decimal in the range [0..1], which indicates some proportional amount of travel along the path inscribed by the Connector. The default value of 0.5 is in this form, and it means the default location of an Overlay on a Connector is a point halfway along the path.
+- as an integer greater than 1, which indicates some absolute number of pixels to travel along the Connector from the start point
+- as an integer less than zero, which indicates some absolute number of pixels to travel backwards along the Connector from the end point.
+
+For an Endpoint, the same principles apply, but location is specified as an [x,y] array. For instance, this would specify an Overlay that was positioned in the center of an Endpoint:
+
+    location:[ 0.5, 0.5 ]
+    
+Whereas this would specify an Overlay that was positioned 5 pixels along the x axis from the top left corner:
+
+    location: [ 5, 0 ]
+    
+And this would specify an Overlay that was positioned 5 pixels along the x axis from the bottom right corner:
+
+    location: [ -5, 0 ]
+
 All Overlays support these two methods for getting/setting their location:
 
 - **getLocation** - returns the current location
-- **setLocation** - sets the current location. The concept of location for a Connection is that of either some proportional amount of travel along the path inscribed by the connector (decimals in the range 0-1 inclusive), or an absolute amount of travel along the path (integers less than 0 express distance from the target, and integers greater than 1 express distance from the source). For Endpoints, location is expressed in terms of an [ x, y ] array whose values are either proportional to the width/height of the Endpoint (decimals in the range 0-1 inclusive), or absolute values (decimals greater than 0).
+- **setLocation** - sets the current location. For Endpoints, location is expressed in terms of an [ x, y ] array whose values are either proportional to the width/height of the Endpoint (decimals in the range 0-1 inclusive), or absolute values (decimals greater than 0).
 			
 <a name="adding"></a>
 ### Adding Overlays
