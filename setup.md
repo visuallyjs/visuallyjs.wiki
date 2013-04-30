@@ -2,8 +2,6 @@
 
 I strongly encourage you to read this entire page. There are a few things you need to know about integrating jsPlumb with your UI.
 
-
-
   1. [Browser Compatibility](#browser)
   - [Setup](#setup)
   - [Required Imports](#imports)
@@ -52,7 +50,7 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 &lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
 </pre>
 
-<a name="initializing" class="anchor"></a>
+<a name="initializing"></a>
 #### Initializing jsPlumb
 
 You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  With YUI, though, the asynchronous nature of the script loading process means that you are not guaranteed that jsPlumb is ready as soon as the DOM is.  To handle this, you should bind to the "ready" event on jsPlumb (or the instance of jsPlumb you are working with):			
@@ -75,7 +73,7 @@ For jQuery and MooTools you do not actually need to do this; by the time the DOM
 
 If you bind to the "ready" event after jsPlumb has already been initialized, your callback will be executed immediately.
 
-<a name="multiple" class="anchor"></a>
+<a name="multiple"></a>
 #### Multiple jsPlumb instances
 jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the **getInstance** method, for example:
 
@@ -113,7 +111,7 @@ The variable 'firstInstance' can now be treated exactly as you would treat the '
     secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
 
 
-<a name="zindex" class="anchor"></a>
+<a name="zindex"></a>
 #### Z-index Considerations
 You need to pay attention to the z-indices of the various parts of your UI when using jsPlumb, in particular to ensure that the elements that jsPlumb adds to the DOM do not overlay other parts of the interface. 
 
@@ -129,7 +127,7 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
                             
 In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class **_jsPlumb_hover**. For more information about styling jsPlumb with CSS, see [this page](styling-via-css)            
 
-<a name="container" class="anchor"></a>
+<a name="container"></a>
 #### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
 		
@@ -206,7 +204,7 @@ jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId
 jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
 </pre>
 
-<a name="dragging" class="anchor"></a>
+<a name="dragging"></a>
 #### Element Dragging
 A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable(...)`:
 <pre>
@@ -253,18 +251,17 @@ Consider the example from before, but with a change to the markup after initiali
 &lt;/div&gt;
 </pre>
 ...and then you connect one of those child divs to something, and make "container" draggable:
-<pre>
-jsPlumb.connect({
-	source:$("#container .childType1"),
-	target:"somewhere else"
-});
 
-jsPlumb.draggable("container");
+    jsPlumb.connect({
+      source:$("#container .childType1"),
+      target:"somewhere else"
+    });
 
-...
+    jsPlumb.draggable("container");
 
-$("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
-jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
-					// you can also use a selector, eg $("#container")
-</pre>
+    ...
+
+    $("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
+    jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
+    // you can also use a selector, eg $("#container")
 
