@@ -14,7 +14,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Element Dragging](#dragging)
 
 
-<a name="browser" class="anchor"></a>
+<a name="browser"></a>
 ### Browser Compatibility
 jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
                 
@@ -22,9 +22,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
   - MooTools has a bug when using SVG in Firefox 11
 
-<a id="setup" href="#" class="anchor"></a>
+<a name="setup"></a>
 ### Setup
-<a id="imports" href="#" class="anchor"></a>
+<a name="imports"></a>
 #### Required Imports
 ##### jQuery
   - jQuery 1.3.x or higher.
