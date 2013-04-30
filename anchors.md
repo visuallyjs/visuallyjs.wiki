@@ -1,11 +1,11 @@
 ## Anchors
 
-  - [Introduction](intro)
+  1. [Introduction](#intro)
   - [Static Anchors](#static)
   - [Dynamic Anchors](#dynamic)
   - [Perimeter Anchors](#perimeter)
   - [Continuous Anchors](#continuous)
-  - [Associating CSS classes with anchors](#css)
+  - [Associating CSS classes with Anchors](#css)
 
 <a name="intro"></a>
 ### Introduction
