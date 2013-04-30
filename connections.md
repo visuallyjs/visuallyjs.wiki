@@ -1,6 +1,6 @@
 ### Connections
 
-- [Programmatic Connections](#programmatic)
+1. [Programmatic Connections](#programmatic)
 - [Drag and Drop Connections](#draganddrop)  		
 - [Elements as sources and targets](#sourcesandtargets)
   - [Sources](#makesource)
@@ -10,9 +10,9 @@
 <a name="programmatic"></a>
 #### Programmatic Connections
 The most simple connection you can make with jsPlumb looks like this:
-<pre>
-jsPlumb.connect({source:"element1", target:"element2"});
-</pre>			
+
+    jsPlumb.connect({source:"element1", target:"element2"});
+
 In this example we have created a Connection from 'element1' to 'element2'.  Remember that a Connection in jsPlumb consists of two Endpoints, a Connector, and zero or more Overlays.  But this call to 'connect' supplied none of those things, so jsPlumb uses the default values wherever it needs to.  In this case, default values have been used for the following: 
 - The type and appearance of each Endpoint in the Connection. jsPlumb's default for this is the "Dot" endpoint, of radius 10, with fill color "#456".
 - The Anchors that define where the connection's Endpoints appear on each element. The jsPlumb default is "BottomCenter"- Whether or not each Endpoint can be a source or target for new Connections. The default is false.
@@ -21,20 +21,20 @@ In this example we have created a Connection from 'element1' to 'element2'.  Rem
 So this call will result in an 8px Bezier, colored "#456", from the bottom center of 'element1' to the bottom center of 'element2', and each Endpoint will be a 10px radius Dot Endpoint, colored "#456".
 
 Let's beef up this call a little and tell jsPlumb what sort of Endpoints we want, and where we want them:		
-<pre>
-jsPlumb.connect({
-	source:"element1", 
-	target:"element2",
-	anchors:["RightMiddle", "LeftMiddle" ],
-	endpoint:"Rectangle",
-	endpointStyle:{ fillStyle: "yellow" }
-});
-</pre>						
-This is what we have told jsPlumb we want this time:</p>
+
+    jsPlumb.connect({
+    	source:"element1", 
+    	target:"element2",
+    	anchors:["RightMiddle", "LeftMiddle" ],
+    	endpoint:"Rectangle",
+    	endpointStyle:{ fillStyle: "yellow" }
+    });
+
+This is what we have told jsPlumb we want this time:
 - **anchors** - this array tells jsPlumb where the source and target Endpoints should be located on their parent elements. In this case, we use the shorthand syntax to name one of jsPlumb's default anchors; you can also specify custom locations (see [Anchors](anchors)). Instead of `anchors` you can use `anchor`, if you want the source and target Endpoints to be located at the same place on their parent elements.		
 - **endpoint**  - this tells jsPlumb to use the "Rectangle" Endpoint for both the source and target of the Connection.  As with anchors, 
 				`endpoint` has a plural version that allows you to specify a different Endpoint for each end of the Connection.
-- **endpointStyle** - this is the definition of the appearance of the Endpoint you specified above.  Again, there is a plural equivalent of this that allows you to specify a different style for each end of the Connection. For more information about allowed values for this value, see [LINK](styles).
+- **endpointStyle** - this is the definition of the appearance of the Endpoint you specified above.  Again, there is a plural equivalent of this that allows you to specify a different style for each end of the Connection. For more information about allowed values for this value, see [Connection, Endpoint, Anchor &amp; Overlay definitions ](basic-concepts#definitions).
 		
 ##### Reusing common settings between jsPlumb.connect calls
 A fairly common situation you will find yourself in is wanting to create a bunch of Connections that have only minor differences between them.  To support that, `jsPlumb.connect` takes an optional second argument. For example:			 
