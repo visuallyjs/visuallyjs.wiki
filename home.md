@@ -8,7 +8,7 @@ The latest version is 1.4.0.
 
 ### Contents
 
-- [Changes since version 1.3.16](./changelog)
+- [[changelog|Changes since version 1.3.16]]
 - [Required imports and basic setup](./setup)
   - [Browser Compatibility](setup#browser)
   - [Setup](setup#setup)
