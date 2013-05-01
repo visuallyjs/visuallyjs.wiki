@@ -8,6 +8,7 @@ The latest version is 1.4.0.
 
 ### Contents
 
+- [Changes since version 1.3.16](changelog)
 - [Required imports and basic setup](setup)
 - [Configuring Defaults](defaults)
 - [Basic Concepts](basic-concepts)
