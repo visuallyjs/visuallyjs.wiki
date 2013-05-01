@@ -67,7 +67,7 @@ jsPlumb.connect( {
 	  target:'window4',
       paintStyle:{lineWidth:10, strokeStyle:w34Stroke},
       anchors:["RightMiddle", "LeftMiddle"],
-      endpointStyle:{ gradient : {stops:[[0, w34Stroke], [1, w34HlStroke]], offset:17.5, innerRadius:15 }, radius:35},
+      endpointStyle:{ gradient : {stops:[[ 0, w34Stroke ], [ 1, w34HlStroke ]], offset:17.5, innerRadius:15 }, radius:35},
       //endpointStyle:{ gradient : {stops:[[0, w34Stroke], [1, w34HlStroke]], offset:'78%', innerRadius:'73%'}, radius:35 }
 });
 </pre>
