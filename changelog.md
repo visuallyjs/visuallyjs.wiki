@@ -4,8 +4,8 @@ Despite the fact that 1.4.0 is a minor version upgrade, it has still turned out 
 
   1. [Backwards Compatibility](#backwards)
   - [New Functionality](#new)
-  - [Issues Fixed](issues)
-  - [Miscellaneous](misc)
+  - [Issues Fixed](#issues)
+  - [Miscellaneous](#misc)
 
 <a name="backwards"></a>
 ### Backwards Compatibility
