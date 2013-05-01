@@ -73,18 +73,18 @@ jsPlumb.connect({
 
 
 - Connect window2 to window3 with an 8px red Bezier and default rectangular endpoints.  See also how the first Anchor is specified here - this is how you create Anchors in locations jsPlumb does not offer shortcuts for.  The Endpoints in this example have linear gradients applied.
-<pre>
-var w23Stroke = 'rgb(189,11,11)';
-jsPlumb.connect({
-	  source:'window2',
-	  target:'window3',
-	  paintStyle:{lineWidth:8,strokeStyle:w23Stroke},
-	  anchors:[[0.3,1,0,1], "TopCenter"],
-	  endpoint:"Rectangle",
-	  endpointStyles:[{ gradient : {stops:[[0, w23Stroke], [1, '#558822']] }},
+
+        var w23Stroke = 'rgb(189,11,11)';
+        jsPlumb.connect({
+	        source:'window2',
+	        target:'window3',
+            paintStyle:{lineWidth:8,strokeStyle:w23Stroke},
+      	    anchors:[[0.3,1,0,1], "Top"],
+      	    endpoint:"Rectangle",
+      	    endpointStyles:[{ gradient : {stops:[[0, w23Stroke], [1, '#558822']] }},
        				{ gradient : {stops:[[0, w23Stroke], [1, '#882255']] }}]
-});
-</pre>
+        });
+
 
 - Connect window5 to window6 from center to center, 5px wide line that is green and half transparent. the Endpoints are 125px in radius and spill out from underneath their elements.
 <pre>
