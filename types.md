@@ -1,15 +1,23 @@
 ## Connection and Endpoint Types
-A **type** is a collection of attributes such as paint style, hover paint style, overlays etc - it is a subset, including most but not all, of the parameters you can set in an Endpoint or Connection definition. It also covers behavioural attributes such as `isSource` or `maxConnections` on Endpoints.
 
 1. [[Introduction|#intro]]
--  [[Fluid Interface|fluid]]
+- [[Connection Types|#connection-type]]
+- [[Parameterized Connection Types|parameterized-connection-type]]
+- [[Endpoint Types|#endpoint-type]]
+- [[Parameterized Endpoint Types|parameterized-endpoint-type]]
+- [[Reapplying Types|#reapplying]]
+- [[Fluid Interface|#fluid]]
 
+### Introduction
+
+A **type** is a collection of attributes such as paint style, hover paint style, overlays etc - it is a subset, including most but not all, of the parameters you can set in an Endpoint or Connection definition. It also covers behavioural attributes such as `isSource` or `maxConnections` on Endpoints.
 
 An Endpoint or Connection can have zero or more types assigned; they are merged as granularly as possible, in the order in which they were assigned. There is a supporting API that works in the same way as the class stuff does in jQuery - `hasType`, `addType`, `removeType`, `toggleType`, `setType`, and each of these methods (except `hasType`) takes a space-separated string so you can add several at once.  Support for these methods has been added to the `jsPlumb.select` and `jsPlumb.selectEndpoint` methods, and you can also now specify a `type` parameter to an Endpoint or Connection at create time.
 
 Types are a useful tool when you are building a UI that has connections whose appearance change under certain circumstances, or a UI that has various types of connections etc. 
 
-#### Connection Type
+<a name="connection-type"></a>
+### Connection Type
 Probably the easiest way to explain types is with some code. In this snippet, we'll register a Connection type on jsPlumb, create a Connection, and then assign the type to it:
 
     jsPlumb.registerConnectionType("example", {
@@ -77,6 +85,7 @@ Not every parameter from a Connection's constructor is supported in a Connection
 - **parameters** - when you add/set a type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a type that has parameters, its parameters are NOT removed from the Connection.
 - **overlays** - when you have multiple types applied to a Connection, you get the union of all the Overlays defined across the various types. **Note** when you create a Connection using jsPlumb.connect and you provide a 'type', that is equivalent to calling 'addType': you will get the Overlays defined by the type(s) you set as well as any others you have provided to the constructor.
 
+<a name="parameterized-connection-type"></a>
 ##### Parameterized Connection Types
 Connection Types support parameterized values - values that are derived at runtime by some object you supply. Here's
 the first example from above, with a parameterized value for `strokeStyle`:
@@ -158,7 +167,8 @@ Here are a few examples showing you the full type API:
 
 Things to note here are that every method **except hasType** can take a space-delimited list of types to work with. So types work like CSS classes, basically.
 
-#### Endpoint Type
+<a name="endpoint-type"></a>
+### Endpoint Type
 Endpoints can also be assigned one or more types, both at creation and programmatically using the API discussed above.
 The only real differences between Endpoint and Connection types are the allowed parameters.  Here's the list for Endpoints:
 
@@ -195,7 +205,8 @@ One thing to be aware of is that the parameters here that are passed to Connecti
 
 So it works the same way as Connection Types.  There are several parameters allowed by an Endpoint Type that affect Connections coming from that Endpoint. Note that this does not affect existing Connections.  It affects only Connections that are created after you set the new type(s) on an Endpoint.
 
-##### Parameterized Endpoint Types
+<a name="parameterized-endpoint-type"></a>
+### Parameterized Endpoint Types
 You can use parameterized types for Endpoints just as you can Connections:
 
     jsPlumb.registerEndpointType("example", {
