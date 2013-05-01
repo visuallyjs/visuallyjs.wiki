@@ -7,12 +7,12 @@
 ### Introduction
 jsPlumb is all about connecting things together, so the core abstraction in jsPlumb is the `Connection` object, which is itself broken down into these four concepts:
 			
-- **Anchor** - a location, relative to an element's origin, at which an Endpoint can exist. You do not create these yourself; you supply hints to the various jsPlumb functions, which create them as needed.  They have no visual representation; they are a logical position only. Anchors can be referenced by name, for the Anchors that jsPlumb ships with, or with an array containing various parameters, for greater control. See the [Anchors](anchors) page for more detail.
+- **Anchor** - a location, relative to an element's origin, at which an Endpoint can exist. You do not create these yourself; you supply hints to the various jsPlumb functions, which create them as needed.  They have no visual representation; they are a logical position only. Anchors can be referenced by name, for the Anchors that jsPlumb ships with, or with an array containing various parameters, for greater control. See the [[Anchors|anchors]] page for more detail.
 				
-- **Endpoint** - the visual representation of one end of a Connection.  You can create and attach these to elements yourself, which you are required to do to support drag and drop, or have jsPlumb create them when creating a Connection programmatically using `jsPlumb.connect(...)`.  You can also join two Endpoints programmatically, by passing them as arguments to `jsPlumb.connect(...)`.  See the [Endpoints](endpoints) page for more detail.
+- **Endpoint** - the visual representation of one end of a Connection.  You can create and attach these to elements yourself, which you are required to do to support drag and drop, or have jsPlumb create them when creating a Connection programmatically using `jsPlumb.connect(...)`.  You can also join two Endpoints programmatically, by passing them as arguments to `jsPlumb.connect(...)`.  See the [[Endpoints|endpoints]] page for more detail.
 
 - **Connector** - the visual representation of the line connecting two elements in the page.  jsPlumb has four types of these available as defaults - a Bezier curve, a straight line, 'flowchart' connectors and 'state machine' connectors. You do not interact with Connectors; you just specify definitions of them when you need to - see below.
-                                                                                                                                                                                                                                                                                                                                         See the [Connectors](connectors) page for more detail.
+                                                                                                                                                                                                                                                                                                                                         See the [[Connectors|connectors]] page for more detail.
                                                                                                                                                                                                                                                                                                                                   				
 - **Overlay** - a UI component that is used to decorate a Connector, such as a Label, Arrow, etc.
 
@@ -73,5 +73,5 @@ This syntax is supported for all Endpoint, Connector, Anchor and Overlay definit
 	    ]
     });
 
-The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as [key,value] pairs in that object.  See the relevant sections on [Connectors](connectors), [Endpoints](endpoints), [Anchors](anchors) and [Overlays](overlays) for information on supported parameters.
+The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as [key,value] pairs in that object.  See the relevant sections on [[Connectors|connectors]], [[Endpoints|endpoints]], [[Anchors|anchors]] and [[Overlays|overlays]] for information on supported parameters.
 				
