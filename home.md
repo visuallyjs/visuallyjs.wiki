@@ -36,7 +36,6 @@ The latest version is 1.4.0.
   - [Styling via CSS](styling-via-css)
 - [Querying jsPlumb](querying) 
 - [Animation](animation)
-- [Performance](performance)
 - [Utility Functions](utilities)
 - [Loader Support (RequireJS)](loader-support)
 - Examples
