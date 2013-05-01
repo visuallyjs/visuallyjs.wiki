@@ -18,6 +18,7 @@ The latest version is 1.4.0.
   - [Z-Index Considerations](setup#zindex)
   - [Where does jsPlumb add elements?](setup#container)
   - [Element Dragging](setup#dragging)
+  - [Performance](setup#performance)
 - [Configuring Defaults](defaults)
 - [Basic Concepts](basic-concepts)
     - [Anchors](anchors)
