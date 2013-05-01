@@ -6,7 +6,6 @@ You optionally specify a Connector by setting the `connector` property on a call
 You specify Connectors using the syntax described in
 [[Connector, Endpoint, Anchor & Overlay Definitions|basic-concepts#definitions]]. Allowed constructor values for each Connector type are described below:		
 
-[[Connecto|basic]]
 
 - **Bezier** Provides a cubic Bezier path between the two Endpoints. It supports a single constructor argument:
     - `curviness` - Optional; defaults to 150. This defines the distance in pixels that the Bezier's control points are situated from the anchor points.  This does not mean that your Connector will pass through a point at this distance from your curve.  It is a hint to how you want the curve to travel. Rather than discuss Bezier curves at length here, we refer you to [Wikipedia](http://en.wikipedia.org/wiki/B%C3%A9zier_curve).
