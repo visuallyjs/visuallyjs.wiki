@@ -24,9 +24,8 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 <a name="imports"></a>
 #### Required Imports
 ##### jQuery
-  - jQuery 1.3.x or higher.
-  - jQuery UI 1.7.x or 1.8.x (if you wish to support drag and drop). Note that if you use
-					jQuery 1.8.x you must use jQuery UI 1.8.22 or higher.			    
+- jQuery 1.3.x or higher.
+- jQuery UI 1.7.x, 1.8.x or 1.9.x (if you wish to support drag and drop). Note that if you use jQuery 1.8.x or higher you must use jQuery UI 1.8.22 or higher.			    
   
 <pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js"&gt;&lt;/script&gt;
