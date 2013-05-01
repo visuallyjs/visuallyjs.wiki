@@ -48,13 +48,10 @@ Despite the fact that 1.4.0 is a minor version upgrade, it has still turned out 
 - Added `setSuspendEvents(..)` to Connection, Endpoint and `jsPlumb.select`/`jsPlumb.selectEndpoints` return values.
         
 - Continuous Anchors now support a `faces` constructor parameter, eg:
-
 <pre>
 anchor:["Continuous", {faces:["top", "bottom"] } ]
 </pre>
-                
 There are four instances of this already prepared:
-                
   - `ContinuousLeft`
   - `ContinuousTop`
   - `ContinuousRight`
@@ -97,12 +94,12 @@ There are four instances of this already prepared:
 
 - Added `mousedown` and `mouseup` events to Endpoints and Connections
 
- - jsPlumb now throws exceptions if you request an anchor, endpoint or connector type that does not exist. this can be suppressed (although why you would want to do this i'm not sure) with the `DoNotThrowErrors` default setting.
+- jsPlumb now throws exceptions if you request an Anchor, Endpoint or Connector type that does not exist. this can be suppressed (although why you would want to do this i'm not sure) with the `DoNotThrowErrors` default setting.
  
 <a name="issues"></a>
 ### Issues Fixed
 
-- **262** -  retrieve path from flowchart connector
+- **262** -  retrieve path from Flowchart Connector
 - **283** -   Firefox: SVG line repaint issues
 - **289** - 	JS errors after dropping a target endpoint on a source
 - **290** - 	setId doesn't work.
