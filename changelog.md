@@ -2,7 +2,13 @@
 
 Despite the fact that 1.4.0 is a minor version upgrade, it has still turned out to be considerably larger than I had envisaged.  
 
-### BACKWARDS COMPATIBILITY
+  1. [Backwards Compatibility](#backwards)
+  - [New Functionality](#new)
+  - [Issues Fixed](issues)
+  - [Miscellaneous](misc)
+
+<a name="backwards"></a>
+### Backwards Compatibility
 	   
 - Flowchart connectors do not support `minStubLength` anymore. Use `stub`.
 - Perimeter anchor names now have a capitalised first letter. `circle` is now `Circle`, for instance. This brings their naming convention into line with the various other names used throughout jsPlumb.
@@ -14,7 +20,8 @@ Despite the fact that 1.4.0 is a minor version upgrade, it has still turned out 
 - support for tooltip has been removed. 
 - `toggle(..)` method on jsPlumb removed. use `toggleVisible(..)`
 
-### NEW FUNCTIONALITY
+<a name="new"></a>
+### New Functionality
   	        
 - jsPlumb now registers as an AMD module if an AMD loader is found in the page.  Two registrations are made:`jsplumb` for the static instance, and `jsplumbinstance`, for a new instance.
 		
@@ -92,7 +99,8 @@ There are four instances of this already prepared:
 
  - jsPlumb now throws exceptions if you request an anchor, endpoint or connector type that does not exist. this can be suppressed (although why you would want to do this i'm not sure) with the `DoNotThrowErrors` default setting.
  
-### ISSUES FIXED
+<a name="issues"></a>
+### Issues Fixed
 
 - **262** -  retrieve path from flowchart connector
 - **283** -   Firefox: SVG line repaint issues
@@ -113,8 +121,8 @@ There are four instances of this already prepared:
 - **330** -	Change endpoint anchor
 - **342** -	ensure endpoints are cleared from anchor lists on deleteEndpoint call
 
-
-### MISCELLANEOUS
+<a name="misc"></a>
+### Miscellaneous
 - jsPlumb overlay class and custom Overlay class are now set correctly on VML arrow Overlays
 
 - couple of fixes for jsPlumbUtil merge function
