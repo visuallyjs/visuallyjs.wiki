@@ -59,18 +59,18 @@ jsPlumb.connect({
 </pre>
 
 - Connect window3 to window4 with a 10px wide blue-ish half transparent Bezier. Put Endpoints underneath the element they attach to.  The Endpoints have a radial gradient. Both ways of specifying gradient positioning are shown here.
-<pre>
-var w34Stroke = 'rgba(50, 50, 200, 1)';
-var w34HlStroke = 'rgba(180, 180, 200, 1)';
-jsPlumb.connect( {
-	  source:'window3',
-	  target:'window4',
-      paintStyle:{lineWidth:10, strokeStyle:w34Stroke},
-      anchors:["RightMiddle", "LeftMiddle"],
-      endpointStyle:{ gradient : {stops:[[ 0, w34Stroke ], [ 1, w34HlStroke ]], offset:17.5, innerRadius:15 }, radius:35},
-      //endpointStyle:{ gradient : {stops:[[0, w34Stroke], [1, w34HlStroke]], offset:'78%', innerRadius:'73%'}, radius:35 }
-});
-</pre>
+
+        var w34Stroke = 'rgba(50, 50, 200, 1)';
+        var w34HlStroke = 'rgba(180, 180, 200, 1)';
+        jsPlumb.connect( {
+      	  source:'window3',
+      	  target:'window4',
+          paintStyle:{lineWidth:10, strokeStyle:w34Stroke},
+          anchors:["RightMiddle", "LeftMiddle"],
+          endpointStyle:{ gradient : {stops:[[ 0, w34Stroke ], [ 1, w34HlStroke ]], offset:17.5, innerRadius:15 }, radius:35},
+          //endpointStyle:{ gradient : {stops:[[0, w34Stroke], [1, w34HlStroke]], offset:'78%', innerRadius:'73%'}, radius:35 }
+        });
+
 
 - Connect window2 to window3 with an 8px red Bezier and default rectangular endpoints.  See also how the first Anchor is specified here - this is how you create Anchors in locations jsPlumb does not offer shortcuts for.  The Endpoints in this example have linear gradients applied.
 <pre>
