@@ -32,9 +32,9 @@ Let's beef up this call a little and tell jsPlumb what sort of Endpoints we want
 
 This is what we have told jsPlumb we want this time:
 
-- **anchors** - this array tells jsPlumb where the source and target Endpoints should be located on their parent elements. In this case, we use the shorthand syntax to name one of jsPlumb's default anchors; you can also specify custom locations (see [Anchors](anchors)). Instead of `anchors` you can use `anchor`, if you want the source and target Endpoints to be located at the same place on their parent elements.		
+- **anchors** - this array tells jsPlumb where the source and target Endpoints should be located on their parent elements. In this case, we use the shorthand syntax to name one of jsPlumb's default anchors; you can also specify custom locations (see [[Anchors|anchors]]. Instead of `anchors` you can use `anchor`, if you want the source and target Endpoints to be located at the same place on their parent elements.		
 - **endpoint**  - this tells jsPlumb to use the "Rectangle" Endpoint for both the source and target of the Connection.  As with anchors, `endpoint` has a plural version that allows you to specify a different Endpoint for each end of the Connection.
-- **endpointStyle** - this is the definition of the appearance of the Endpoint you specified above.  Again, there is a plural equivalent of this that allows you to specify a different style for each end of the Connection. For more information about allowed values for this value, see [Connection, Endpoint, Anchor &amp; Overlay definitions ](basic-concepts#definitions).
+- **endpointStyle** - this is the definition of the appearance of the Endpoint you specified above.  Again, there is a plural equivalent of this that allows you to specify a different style for each end of the Connection. For more information about allowed values for this value, see [[Connector, Endpoint, Anchor &amp; Overlay definitions|basic-concepts#definitions]].
 		
 ##### Reusing common settings between jsPlumb.connect calls
 A fairly common situation you will find yourself in is wanting to create a bunch of Connections that have only minor differences between them.  To support that, `jsPlumb.connect` takes an optional second argument. For example:			 
