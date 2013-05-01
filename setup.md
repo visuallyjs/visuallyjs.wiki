@@ -220,27 +220,51 @@ jsPlumb.draggable($(".someClass"), {
 	containment:"parent"
 });
 </pre>
-		
-#### Dragging nested elements
-jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
-<pre>
-&lt;div id="container"&gt;
-  &lt;div class="childType1"&gt;&lt;/div&gt;
-  &lt;div class="childType2"&gt;&lt;/div&gt;
-&lt;/div&gt;
-</pre>
-...and then you connect one of those child divs to something, and make "container" draggable:
-<pre>
-jsPlumb.connect({
-	source:$("#container .childType1"),
-	target:"somewhere else"
-});
 
-jsPlumb.draggable("container");
-</pre>
+##### Drag Containment
+A common request is for the ability to contain the area within which an element may be dragged.  Remember that jsPlumb's `draggable` method is just a pass-through to the underlying library's drag functionality, so for jQuery this is as simple as providing a `containment` parameter:
+
+    jsPlumb.draggable($("someSelector"), {
+      containment:"parent"
+    });
+    
+###### YUI
+
+Drag containment is also supported if you are using YUI - for this you can supply either a `constrain2Node` parameter (this is YUI's parameter name), or `containment` as with jQuery and jsPlumb will convert it:
+
+    jsPlumb.draggable($("someSelector"), {
+      constrain2Node:Y.one("aNode")
+    });
+
+Note that YUI does not support the string "parent" as a value, and jsPlumb does not do anything to massage the argument you pass in.  So you cannot do this:
+
+    jsPlumb.draggable($("someSelector"), {
+      constrain2Node:"parent"
+    });  
+    
+###### MooTools
+Drag containment is not supported in MooTools.
+    
+##### Dragging nested elements
+jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
+
+    <div id="container">
+      <div class="childType1"></div>
+      <div class="childType2"></div>
+    </div>
+
+...and then you connect one of those child divs to something, and make "container" draggable:
+
+    jsPlumb.connect({
+	    source:$("#container .childType1"),
+	    target:"somewhere else"
+    });
+
+    jsPlumb.draggable("container");
+
 Now when you drag "container", jsPlumb will have noticed that there are nested elements that have connections, and they will be updated.  Note that the order of operations is not important here: if "container" was already draggable when you connected one of its children to something, you would get the same result.
 
-#### Nested Element offsets
+###### Nested Element offsets
 For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.             
 Consider the example from before, but with a change to the markup after initializing everything:            
 <pre>
