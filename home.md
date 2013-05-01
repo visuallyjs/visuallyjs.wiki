@@ -9,40 +9,40 @@ The latest version is 1.4.0.
 ### Contents
 
 - [[Changes since version 1.3.16|changelog]]
-- [Required imports and basic setup](./setup)
-  - [Browser Compatibility](setup#browser)
-  - [Setup](setup#setup)
-  - [Required Imports](setup#imports)
-  - [Initializing jsPlumb](setup#initializing)
-  - [Multiple jsPlumb Instances](setup#multiple)
-  - [Z-Index Considerations](setup#zindex)
-  - [Where does jsPlumb add elements?](setup#container)
-  - [Element Dragging](setup#dragging)
-  - [Performance](setup#performance)
-- [Configuring Defaults](defaults)
-- [Basic Concepts](basic-concepts)
-    - [Anchors](anchors)
-    - [Connectors](connectors)
-    - [Endpoints](endpoints)
-    - [Overlays](overlays)
-- [Establishing Connections](connections)
-- [Removing Connections/Endpoints](removing)
-- [Connection & Endpoint Parameters](parameters)
-- [Connection & Endpoint Types](types)
-- [Events](events)
-    - [Interceptors](interceptors)
+- [[Required imports and basic setup|setup]]
+  - [[Browser Compatibility|setup#browser]]
+  - [[Setup|setup#setup]]
+  - [[Required Imports|setup#imports]]
+  - [[Initializing jsPlumb|setup#initializing]]
+  - [[Multiple jsPlumb Instances|setup#multiple]]
+  - [[Z-Index Considerations|setup#zindex]]
+  - [[Where does jsPlumb add elements?|setup#container]]
+  - [[Element Dragging|setup#dragging]]
+  - [[Performance|setup#performance]]
+- [[Configuring Defaults|defaults]]
+- [[Basic Concepts|basic-concepts]]
+    - [[Anchors|anchors]]
+    - [[Connectors|connectors]]
+    - [[Endpoints|endpoints]]
+    - [[Overlays|overlays]]
+- [[Establishing Connections|connections]]
+- [[Removing Connections/Endpoints|removing]]
+- [[Connection & Endpoint Parameters|parameters]]
+- [[Connection & Endpoint Types|types]]
+- [[Events|events]]
+    - [[Interceptors|interceptors]]
 - Appearance
-  - [Styling via Paint Styles](paint-styles)
-  - [Styling via CSS](styling-via-css)
-- [Querying jsPlumb](querying) 
-- [Animation](animation)
-- [Utility Functions](utilities)
-- [Loader Support (RequireJS)](loader-support)
+  - [[Styling via Paint Styles|paint-styles]]
+  - [[Styling via CSS|styling-via-css]]
+- [[Querying jsPlumb|querying]]
+- [[Animation|animation]]
+- [[Utility Functions|utilities]]
+- [[Loader Support (RequireJS)|loader-support]]
 - Examples
-    - [jsPlumb.connect](connect-examples)
-    - [Draggable Connections](draggable-connections-examples)
-    - [Miscellaneous](miscellaneous-examples)
+    - [[jsPlumb.connect|connect-examples]]
+    - [[Draggable Connections|draggable-connections-examples]]
+    - [[Miscellaneous|miscellaneous-examples]]
 - Development
-  - [Which files are which?](development)
-  - [Building jsPlumb](Build)
-  - [Documentation while developing](development-documentation)
+  - [[Which files are which?|development]]
+  - [[Building jsPlumb|Build]]
+  - [[Documentation while developing|development-documentation]]
