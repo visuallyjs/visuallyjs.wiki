@@ -2,9 +2,9 @@
 
 1. [[Introduction|#intro]]
 - [[Connection Types|#connection-type]]
-- [[Parameterized Connection Types|parameterized-connection-type]]
+- [[Parameterized Connection Types|#parameterized-connection-type]]
 - [[Endpoint Types|#endpoint-type]]
-- [[Parameterized Endpoint Types|parameterized-endpoint-type]]
+- [[Parameterized Endpoint Types|#parameterized-endpoint-type]]
 - [[Reapplying Types|#reapplying]]
 - [[Fluid Interface|#fluid]]
 
