@@ -146,10 +146,10 @@ jsPlumb.connect({
 - Connect window1 to window2 with the default paint settings but provide some drag options (which are passed through to the underlying library's draggable call):
 <pre>
 jsPlumb.connect({
-    source:'window1', 
-    target:'window2',
-    dragOptions:{
-      cursor:'crosshair'
-    }
+      source:'window1', 
+      target:'window2',
+      dragOptions:{
+        cursor:'crosshair'
+      }
 });
 </pre>
