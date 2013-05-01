@@ -26,9 +26,9 @@ The latest version is 1.4.0.
     - [Endpoints](endpoints)
     - [Overlays](overlays)
 - [Establishing Connections](connections)
+- [Removing Connections/Endpoints](removing)
 - [Connection & Endpoint Parameters](parameters)
 - [Connection & Endpoint Types](types)
-- [Removing Connections/Endpoints](removing)
 - [Events](events)
     - [Interceptors](interceptors)
 - Appearance
