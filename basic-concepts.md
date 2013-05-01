@@ -73,5 +73,5 @@ This syntax is supported for all Endpoint, Connector, Anchor and Overlay definit
 	    ]
     });
 
-The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as [key,value] pairs in that object.  See the relevant sections on [[Connectors|connectors]], [[Endpoints|endpoints]], [[Anchors|anchors]] and [[Overlays|overlays]] for information on supported parameters.
+The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as (key,value) pairs in that object.  See the relevant sections on [[Connectors|connectors]], [[Endpoints|endpoints]], [[Anchors|anchors]] and [[Overlays|overlays]] for information on supported parameters.
 				
