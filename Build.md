@@ -18,9 +18,7 @@ The output is written into `./build`.  As soon as this has been run once, you wi
 
 ##### Forcing a build
 
-When the `build` directory already exists you will have to force a build:
-
-    ant -Dforce=true
+If you've been around jsPlumb a while, you may recall you used to have to force a build if the build had already been run.  I decided to do away with that.
 
 ### Building API Documentation
 
