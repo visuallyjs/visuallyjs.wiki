@@ -120,12 +120,12 @@ jsPlumb adds an element to the DOM for each Endpoint, Connector and Overlay. So 
 To help you organise z-indices correctly, jsPlumb adds a CSS class to each type of element it adds. They are as follows:			
 		<table style="color:black;font-size:90%;">
 			<tr><td><strong>Component</strong></td><td><strong>Class</strong></td></tr>
-			<tr><td>Endpoint</td><td>_jsPlumb_endpoint</td></tr>
-			<tr><td>Connector</td><td>_jsPlumb_connector</td></tr>
-			<tr><td>Overlay</td><td>_jsPlumb_overlay</td></tr>
+			<tr><td>Endpoint</td><td>\_jsPlumb\_endpoint</td></tr>
+			<tr><td>Connector</td><td>\_jsPlumb\_connector</td></tr>
+			<tr><td>Overlay</td><td>\_jsPlumb\_overlay</td></tr>
 		</table>            
                             
-In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class **_jsPlumb_hover**. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]]            
+In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `\_jsPlumb\_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]]            
 
 <a name="container"></a>
 #### Where does jsPlumb add elements?  	
