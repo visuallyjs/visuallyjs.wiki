@@ -308,4 +308,4 @@ Notice the second argument in the last call to `setSuspendDrawing`: it instructs
 I said above it is recommended that you do this.  It really is.  It makes an enormous difference to the load time when you're dealing with a lot of Connections on slower browsers.
 
 #### Anchor Types
-`Continuous` anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. `Dynamic` and `Perimeter` anchors are the next slowest (with `Perimeter` being slower than most `Dynamic` Anchors are they are actually `Dynamic` Anchors that have, by default, 60 locations to choose from).  `Static` anchors like "Top", "Bottom" etc are the fastest.
+Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. Dynamic and Perimeter anchors are the next slowest (with Perimeter being slower than most Dynamic Anchors as they are actually Dynamic Anchors that have, by default, 60 locations to choose from).  Static anchors like `Top`, `Bottom` etc are the fastest.
