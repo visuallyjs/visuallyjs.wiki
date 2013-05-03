@@ -307,5 +307,22 @@ Notice the second argument in the last call to `setSuspendDrawing`: it instructs
 
 I said above it is recommended that you do this.  It really is.  It makes an enormous difference to the load time when you're dealing with a lot of Connections on slower browsers.
 
+###### doWhileSuspended
+A new function was added to jsPlumb 1.4.0 to abstract out the pattern of suspending drawing, doing something, and then re-enabling drawing:
+
+    jsPlumb.doWhileSuspended(fn, [doNotRepaintAfterwards]);
+
+Example usage:
+
+    jsPlumb.doWhileSuspended(function() {
+      // import a billion things here
+    });
+    
+By default, this will run a repaint at the end. But you can suppress that, should you want to:
+
+    jsPlumb.doWhileSuspended(function() {
+      // import a billion things here
+    }, true);
+
 #### Anchor Types
 Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. Dynamic and Perimeter anchors are the next slowest (with Perimeter being slower than most Dynamic Anchors as they are actually Dynamic Anchors that have, by default, 60 locations to choose from).  Static anchors like `Top`, `Bottom` etc are the fastest.
