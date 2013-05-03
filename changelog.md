@@ -19,6 +19,7 @@ Despite the fact that 1.4.0 is a minor version upgrade, it has still turned out 
 - Connection does not expose `canvas` anymore. Use `Connection.getConnector().canvas`
 - support for tooltip has been removed. 
 - `toggle(..)` method on jsPlumb removed. use `toggleVisible(..)`
+- - `delete` method on `jsPlumb.selectEndpoints(..)` return type renamed to `remove` (IE parsing issue)
 
 <a name="new"></a>
 ### New Functionality
