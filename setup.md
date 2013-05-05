@@ -53,7 +53,7 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 <a name="initializing"></a>
 #### Initializing jsPlumb
 
-You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  With YUI, though, the asynchronous nature of the script loading process means that you are not guaranteed that jsPlumb is ready as soon as the DOM is.  To handle this, you should bind to the "ready" event on jsPlumb (or the instance of jsPlumb you are working with):			
+You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  To handle this, you should bind to the `ready` event on jsPlumb (or the instance of jsPlumb you are working with):			
 
     jsPlumb.bind("ready", function() {
     ...			
@@ -69,17 +69,15 @@ There's a helper method that can save you a few precious characters:
     ...
     });
 		
-For jQuery and MooTools you do not actually need to do this; by the time the DOM ready event is fired in each of those libraries you can be sure all the JS we need has been loaded.  But in terms of explicitly calling out that you are waiting for jsPlumb, it seems like a good practice to bind to the "ready" event.
-
-If you bind to the "ready" event after jsPlumb has already been initialized, your callback will be executed immediately.
+If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
 <a name="multiple"></a>
 #### Multiple jsPlumb instances
-jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the **getInstance** method, for example:
+jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
 
     var firstInstance = jsPlumb.getInstance();
 
-The variable 'firstInstance' can now be treated exactly as you would treat the 'jsPlumb' variable - you can set defaults, call the connect method, whatever:
+The variable `firstInstance` can now be treated exactly as you would treat the `jsPlumb` variable - you can set defaults, call the `connect` method, whatever:
 
     firstInstance.importDefaults({
       Connector : [ "Bezier", { curviness: 150 } ],
@@ -92,8 +90,7 @@ The variable 'firstInstance' can now be treated exactly as you would treat the '
       scope:"someScope" 
     });
 
-
-**getInstance** optionally takes an object that provides the defaults:
+`getInstance` optionally takes an object that provides the defaults:
 
     var secondInstance = jsPlumb.getInstance({
       PaintStyle:{ 
@@ -117,13 +114,14 @@ You need to pay attention to the z-indices of the various parts of your UI when 
 
 jsPlumb adds an element to the DOM for each Endpoint, Connector and Overlay. So for a connection having visible Endpoints at each end and a label in the middle, jsPlumb adds four elements to the DOM.  The actual elements it adds depend on the renderer in use (Canvas/SVG/VML).			
 
-To help you organise z-indices correctly, jsPlumb adds a CSS class to each type of element it adds. They are as follows:			
-		<table style="color:black;font-size:90%;">
-			<tr><td><strong>Component</strong></td><td><strong>Class</strong></td></tr>
-			<tr><td>Endpoint</td><td>\_jsPlumb\_endpoint</td></tr>
-			<tr><td>Connector</td><td>\_jsPlumb\_connector</td></tr>
-			<tr><td>Overlay</td><td>\_jsPlumb\_overlay</td></tr>
-		</table>            
+To help you organise z-indices correctly, jsPlumb adds a CSS class to each type of element it adds. They are as follows:		
+		
+<table style="color:black;font-size:90%;">
+  <tr><td><strong>Component</strong></td><td><strong>Class</strong></td></tr>
+  <tr><td>Endpoint</td><td>_jsPlumb_endpoint</td></tr>
+  <tr><td>Connector</td><td>_jsPlumb_connector</td></tr>
+  <tr><td>Overlay</td><td>_jsPlumb_overlay</td></tr>
+</table>            
                             
 In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]]            
 
@@ -131,7 +129,7 @@ In addition, whenever the mouse is hovering over an Endpoint or Connection, that
 #### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
 		
-Early versions of jsPlumb added everything to the end of the <em>body</em> element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
+Early versions of jsPlumb added everything to the end of the **body** element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
 
 For this reason, from 1.3.0 onwards, jsPlumb's default behaviour is to attach Endpoint elements to the parent of the element the Endpoint is attached to (**not** the actual element the Endpoint is attached to), and to attach Connector elements to the parent of the source Endpoint in the Connection. This results in all the elements of the Connection being siblings inside the same parent node, which jsPlumb requires, for various reasons arising from the trade off between doing lots of maths and the performance of the whole thing.
 
@@ -206,20 +204,15 @@ jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
 
 <a name="dragging"></a>
 #### Element Dragging
-A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable(...)`:
-<pre>
-jsPlumb.draggable("elementId");
-</pre>
+A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable`:
+
+  jsPlumb.draggable("elementId");
+
 You can also pass a selector from your library in to this method:
-<pre>
-jsPlumb.draggable($(".someClass"));
-</pre>
-This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library.  A common requirement when using jQuery, for instance, is to set the containment of elements that you are making draggable.  Here's how you would tell jsPlumb to initialise some set of elements to be draggable but only inside their parent:
-<pre>
-jsPlumb.draggable($(".someClass"), {
-	containment:"parent"
-});
-</pre>
+
+  jsPlumb.draggable($(".someClass"));
+
+This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library.  
 
 ##### Drag Containment
 A common request is for the ability to contain the area within which an element may be dragged.  Remember that jsPlumb's `draggable` method is just a pass-through to the underlying library's drag functionality, so for jQuery this is as simple as providing a `containment` parameter:
@@ -267,13 +260,13 @@ Now when you drag "container", jsPlumb will have noticed that there are nested e
 ###### Nested Element offsets
 For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.             
 Consider the example from before, but with a change to the markup after initializing everything:            
-<pre>
-&lt;div id="container"&gt;
-  &lt;div class="header" style="height:20px;background-color:blue;"&gt;header&lt;/div&gt;
-  &lt;div class="childType1"&gt;&lt;/div&gt;
-  &lt;div class="childType2"&gt;&lt;/div&gt;
-&lt;/div&gt;
-</pre>
+
+    <div id="container">
+      <div class="header" style="height:20px;background-color:blue;">header</div>
+      <div class="childType1"></div>
+      <div class="childType2"></div>
+    <div>
+
 ...and then you connect one of those child divs to something, and make "container" draggable:
 
     jsPlumb.connect({
@@ -323,6 +316,8 @@ By default, this will run a repaint at the end. But you can suppress that, shoul
     jsPlumb.doWhileSuspended(function() {
       // import a billion things here
     }, true);
+    
+**Note** just in case you take it literally, you should probably _not_ attempt to import a billion things into jsPlumb. You may find that performance suffers a little...    
 
 #### Anchor Types
 Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. Dynamic and Perimeter anchors are the next slowest (with Perimeter being slower than most Dynamic Anchors as they are actually Dynamic Anchors that have, by default, 60 locations to choose from).  Static anchors like `Top`, `Bottom` etc are the fastest.
