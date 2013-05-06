@@ -32,6 +32,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 &lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
 </pre>			
+
+###### Touch Events
+jQuery <= 1.9.x does not support touch events, but there is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://touchpunch.furf.com/]].  You need to include it in your page after both jQuery and jQueryUI.
 			
 ##### MooTools
 
@@ -42,6 +45,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 &lt;script type="text/javascript" src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="PATH_TO/mootools.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
 </pre>
+
+###### Touch Events
+There is currently no solution to enable touch events with MooTools and jsPlumb. At least, none that I know of right now.  Maybe The Google can help you with this.
 			
 ##### YUI3
   - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
@@ -49,6 +55,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 <pre>&lt;script type="text/javascript" src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
 </pre>
+
+###### Touch Events
+YUI supports touch events out of the box.
 
 <a name="initializing"></a>
 #### Initializing jsPlumb
