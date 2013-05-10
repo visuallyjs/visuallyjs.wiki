@@ -7,7 +7,7 @@ jsPlumb supports binding to several different events on Connections, Endpoints a
 - [Overlay Events](#overlayEvents)
 - [Unbinding Events](#unbindingEvents)
 			
-<a name="jsPlumbEvents">jsPlumb Events</a>
+<a name="jsPlumbEvents"></a>
 ### jsPlumb Events
 To bind an to event on jsPlumb itself (or a jsPlumb instance), use `jsPlumb.bind(event, callback)`:
 
