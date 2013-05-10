@@ -123,26 +123,28 @@ These are the Endpoint events to which you can bind a listener:
 <a name="overlayEvents"></a>
 ### Overlay Events
 Registering event listeners on an Overlay is a slightly different procedure - you provide them as arguments to the Overlay's constructor.  This is because you never actually act on an `Overlay` object.  Here's how to register a click listener on an Overlay:			
+                                                                          
+    
     jsPlumb.connect({
-      source:"el1",
-      target:"el2",
-      overlays:[
-        [ "Label", {
-          events:{
-            click:function(labelOverlay, originalEvent) { 
-              console.log("click on label overlay for :" + labelOverlay.component); 
+        source:"el1",
+        target:"el2",
+        overlays:[
+          [ "Label", {
+            events:{
+              click:function(labelOverlay, originalEvent) { 
+                console.log("click on label overlay for :" + labelOverlay.component); 
+              }
             }
-          }
-        }],
-        [ "Diamond", {
-          events:{
-            dblclick:function(diamondOverlay, originalEvent) { 
-              console.log("double click on diamond overlay for : " + diamondOverlay.component); 
+          }],
+          [ "Diamond", {
+            events:{
+              dblclick:function(diamondOverlay, originalEvent) { 
+                console.log("double click on diamond overlay for : " + diamondOverlay.component); 
+              }
             }
-          }
-        }] 	
-      ]
-    });
+          }] 	
+        ]
+      });
 
 The related component for an Overlay is available to you as the `component` member of the Overlay.
 
