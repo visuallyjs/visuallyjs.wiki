@@ -12,7 +12,8 @@
 
 <a name="new"></a>
 ### New Functionality
-  	        
+  	     
+- Flowchart connectors reduce the `stub` parameter automatically when the two elements are closer than the sum of the two stubs. This can be overridden by setting the `alwaysRespectStubs` parameter to true on the Flowchart connector definition.
  
 <a name="issues"></a>
 ### Issues Fixed
