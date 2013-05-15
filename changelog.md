@@ -17,7 +17,10 @@
 <a name="issues"></a>
 ### Issues Fixed
 
-    - 30 Error after removing endpoint from deleted element
+  - **30** - Error after removing endpoint from deleted element
+  - **33** - allow lineWidth/outlineWidth to be specified as strings
+  - **42** - error in isObject method in IE8 causes registered connection types to fail in an obscure way.
+  
 
 <a name="misc"></a>
 ### Miscellaneous
