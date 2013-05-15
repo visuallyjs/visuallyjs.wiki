@@ -18,6 +18,7 @@
 <a name="issues"></a>
 ### Issues Fixed
 
+  - **23** - arrow overlay on Bezier connector placed incorrectly
   - **30** - Error after removing endpoint from deleted element
   - **31** - Repaint everything needs to be called twice with 1.4.0
   - **33** - allow lineWidth/outlineWidth to be specified as strings
