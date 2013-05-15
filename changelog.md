@@ -17,6 +17,7 @@
 <a name="issues"></a>
 ### Issues Fixed
 
+    - 30 Error after removing endpoint from deleted element
 
 <a name="misc"></a>
 ### Miscellaneous
