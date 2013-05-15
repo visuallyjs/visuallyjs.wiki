@@ -21,7 +21,7 @@
   - **31** - Repaint everything needs to be called twice with 1.4.0
   - **33** - allow lineWidth/outlineWidth to be specified as strings
   - **42** - error in isObject method in IE8 causes registered connection types to fail in an obscure way.
-  
+  - **43** - connections flickering with continuous anchors
 
 <a name="misc"></a>
 ### Miscellaneous
