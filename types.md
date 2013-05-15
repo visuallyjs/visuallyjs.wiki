@@ -10,15 +10,23 @@
 
 ### Introduction
 
-A **type** is a collection of attributes such as paint style, hover paint style, overlays etc - it is a subset, including most but not all, of the parameters you can set in an Endpoint or Connection definition. It also covers behavioural attributes such as `isSource` or `maxConnections` on Endpoints.
+A Type is a collection of attributes such as paint style, hover paint style, overlays etc - it is a subset, including most but not all, of the parameters you can set in an Endpoint or Connection definition. It also covers behavioural attributes such as `isSource` or `maxConnections` on Endpoints.
 
-An Endpoint or Connection can have zero or more types assigned; they are merged as granularly as possible, in the order in which they were assigned. There is a supporting API that works in the same way as the class stuff does in jQuery - `hasType`, `addType`, `removeType`, `toggleType`, `setType`, and each of these methods (except `hasType`) takes a space-separated string so you can add several at once.  Support for these methods has been added to the `jsPlumb.select` and `jsPlumb.selectEndpoint` methods, and you can also now specify a `type` parameter to an Endpoint or Connection at create time.
+An Endpoint or Connection can have zero or more Types assigned; they are merged as granularly as possible, in the order in which they were assigned. There is a supporting API that works in the same way as the class stuff does in jQuery:
+
+- `hasType`
+- `addType` 
+- `removeType` 
+- `toggleType` 
+- `setType` 
+
+and each of these methods (except `hasType`) takes a space-separated string so you can add several at once.  Support for these methods has been added to the `jsPlumb.select` and `jsPlumb.selectEndpoint` methods, and you can also now specify a `type` parameter to an Endpoint or Connection at create time.
 
 Types are a useful tool when you are building a UI that has connections whose appearance change under certain circumstances, or a UI that has various types of connections etc. 
 
 <a name="connection-type"></a>
 ### Connection Type
-Probably the easiest way to explain types is with some code. In this snippet, we'll register a Connection type on jsPlumb, create a Connection, and then assign the type to it:
+Probably the easiest way to explain Types is with some code. In this snippet, we'll register a Connection Type on jsPlumb, create a Connection, and then assign the Type to it:
 
     jsPlumb.registerConnectionType("example", {
     	paintStyle:{ strokeStyle:"blue", lineWidth:5  },
@@ -30,8 +38,7 @@ Probably the easiest way to explain types is with some code. In this snippet, we
     	c.setType("example");
     });	
 
-Another example - a better one, in fact.  Say you have a UI in which you can click to select or deselect Connections, and
-you want a different appearance for each state.  Connection types to the rescue!
+Another example - a better one, in fact.  Say you have a UI in which you can click to select or deselect Connections, and you want a different appearance for each state.  Connection Types to the rescue!
 
     jsPlumb.registerConnectionTypes({
     	"basic": {
@@ -50,12 +57,11 @@ you want a different appearance for each state.  Connection types to the rescue!
     	c.toggleType("selected");
     });	
 
-Notice here how we used a different method -`registerConnectionTypes` - to register a few types at once.
-Notice also the `hoverPaintStyle` for the 'selected' type: it declares only a `lineWidth`.  As mentioned above, types are
-merged with as much granularity as possible, so that means that in this case the lineWidth from 'selected' will be merged
-into the hoverPaintStyle from 'basic', and voila, red, 7 pixels.
+Notice here how we used a different method -`registerConnectionTypes` - to register a few Types at once.
 
-These examples, of course, use the `jsPlumb.connect` method, but in many UIs Connections are created via drag and drop.  How would you assign that 'basic' type to a Connection created with drag and drop? Provide it as the Endpoint's connectorType parameter, like so:
+Notice also the `hoverPaintStyle` for the `selected` Type: it declares only a `lineWidth`.  As mentioned above, Types are merged with as much granularity as possible, so that means that in this case the `lineWidth` value from `selected` will be merged into the `hoverPaintStyle` from `basic`, and voila, red, 7 pixels.
+
+These examples, of course, use the `jsPlumb.connect` method, but in many UIs Connections are created via drag and drop.  How would you assign that `basic` Type to a Connection created with drag and drop?  You provide it as the Endpoint's `connectorType` parameter, like so:
 
     var e1 = jsPlumb.addEndpoint("someDiv", {
         connectorType:"basic",
@@ -76,19 +82,18 @@ These examples, of course, use the `jsPlumb.connect` method, but in many UIs Con
 Note that the second Endpoint we created did not have a `connectorType` parameter - we didn't need it, as the source Endpoint in the Connection had one.  But we could have supplied one, and jsPlumb will use it, but only if the source Endpoint has not declared `connectorType`.  This is the same way jsPlumb treats other Connector parameters such as `paintStyle` etc - the source Endpoint wins.
 
 ##### Supported Parameters in Connection Type objects
-Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, types act pretty much like CSS classes, so the things are supported are related to behaviour or appearance. For instance, `source` is not supported: it indicates the source element for some particular connection and therefore does not make sense inside a type specification:  you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
+Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, Types act pretty much like CSS classes, so the things that are supported are related to behaviour or appearance. For instance, `source` is not supported: it indicates the source element for some particular Connection and therefore does not make sense inside a type specification: you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
 
 - **detachable** - whether or not the Connection is detachable using the mouse
 - **paintStyle**
 - **hoverPaintStyle**
-- **scope** - remember, Connections support a single scope. So if you have multiple types applied, you will get the scope from the last type that defines one.
-- **parameters** - when you add/set a type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a type that has parameters, its parameters are NOT removed from the Connection.
-- **overlays** - when you have multiple types applied to a Connection, you get the union of all the Overlays defined across the various types. **Note** when you create a Connection using jsPlumb.connect and you provide a 'type', that is equivalent to calling 'addType': you will get the Overlays defined by the type(s) you set as well as any others you have provided to the constructor.
+- **scope** - remember, Connections support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
+- **parameters** - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
+- **overlays** - when you have multiple types applied to a Connection, you get the union of all the Overlays defined across the various Types. **Note** when you create a Connection using jsPlumb.connect and you provide a 'type', that is equivalent to calling 'addType': you will get the Overlays defined by the Type(s) you set as well as any others you have provided to the constructor.
 
 <a name="parameterized-connection-type"></a>
 ##### Parameterized Connection Types
-Connection Types support parameterized values - values that are derived at runtime by some object you supply. Here's
-the first example from above, with a parameterized value for `strokeStyle`:
+Connection Types support parameterized values - values that are derived at runtime by some object you supply. Here's the first example from above, with a parameterized value for `strokeStyle`:
 
     jsPlumb.registerConnectionType("example", {
     	paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
@@ -102,7 +107,7 @@ the first example from above, with a parameterized value for `strokeStyle`:
 
 `setType`, `addType` and `toggleType` all now support this optional second argument.  
 
-You can also use a parameterized type in a jsPlumb.connect call, by supplying a `data` value:
+You can also use a parameterized Type in a `jsPlumb.connect` call, by supplying a `data` value:
 
     jsPlumb.registerConnectionType("example", {
     	paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
@@ -116,7 +121,7 @@ You can also use a parameterized type in a jsPlumb.connect call, by supplying a 
     	data:{ color: "blue" }
     });
 
-Here are a few examples showing you the full type API:
+Here are a few examples showing you the full Type API:
 
     jsPlumb.registerConnectionTypes({
       "foo":{ paintStyle:{ strokeStyle:"yellow", lineWidth:5 } },
@@ -165,12 +170,13 @@ Here are a few examples showing you the full type API:
     	width:35
     });
 
-Things to note here are that every method **except hasType** can take a space-delimited list of types to work with. So types work like CSS classes, basically.
+Things to note here are that every method **except hasType** can take a space-delimited list of Types to work with. So types work like CSS classes, basically. I think I might have mentioned that already though.
 
 <a name="endpoint-type"></a>
 ### Endpoint Type
-Endpoints can also be assigned one or more types, both at creation and programmatically using the API discussed above.
-The only real differences between Endpoint and Connection types are the allowed parameters.  Here's the list for Endpoints:
+Endpoints can also be assigned one or more Types, both at creation and programmatically using the API discussed above.
+
+The only real differences between Endpoint and Connection Types are the allowed parameters.  Here's the list for Endpoints:
 
 - `paintStyle`
 - `hoverPaintStyle`
@@ -179,11 +185,11 @@ The only real differences between Endpoint and Connection types are the allowed 
 - `connectorHoverStyle` - hover paint style for Connections from this Endpoint.
 - `connector` - a Connector definition, like `StateMachine`, or `[ "Flowchart", { stub:50 } ]`
 - `connectionType` - This allows you to specify the Connection Type for Connections made from this Endpoint.
-- `scope` - remember, Endpoints support a single scope. So if you have multiple types applied, you will get the scope from the last type that defines one.
-- `parameters` - when you add/set a type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a type that has parameters, its parameters are NOT removed from the Connection.
-- `overlays` - when you have multiple types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
+- `scope` - remember, Endpoints support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
+- `parameters` - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
+- `overlays` - when you have multiple Types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
 	
-One thing to be aware of is that the parameters here that are passed to Connections are only passed from a source Endpoint, not targets. Here's an example of using Endpoint types:
+One thing to be aware of is that the parameters here that are passed to Connections are only passed from a source Endpoint, not targets. Here's an example of using Endpoint Types:
 
     jsPlumb.registerEndpointTypes({
       "basic":{			
@@ -203,11 +209,11 @@ One thing to be aware of is that the parameters here that are passed to Connecti
       e.toggleType("selected");
     });
 
-So it works the same way as Connection Types.  There are several parameters allowed by an Endpoint Type that affect Connections coming from that Endpoint. Note that this does not affect existing Connections.  It affects only Connections that are created after you set the new type(s) on an Endpoint.
+So it works the same way as Connection Types.  There are several parameters allowed by an Endpoint Type that affect Connections coming from that Endpoint. Note that this does not affect existing Connections.  It affects only Connections that are created after you set the new Type(s) on an Endpoint.
 
 <a name="parameterized-endpoint-type"></a>
 ### Parameterized Endpoint Types
-You can use parameterized types for Endpoints just as you can Connections:
+You can use parameterized Types for Endpoints just as you can Connections:
 
     jsPlumb.registerEndpointType("example", {
     	paintStyle:{ fillStyle:"${color}"}
@@ -220,7 +226,7 @@ You can use parameterized types for Endpoints just as you can Connections:
     
 <a name="reapplying"></a>
 ##### Reapplying Types   
-If you have one or more parameterized types set on some object and you wish for them to change to reflect a change in their underlying data, you can use the `reapplyTypes` function:
+If you have one or more parameterized Types set on some object and you wish for them to change to reflect a change in their underlying data, you can use the `reapplyTypes` function:
 
     jsPlumb.registerConnectionStyle("boz",{ 
       paintStyle: { 
@@ -235,12 +241,13 @@ If you have one or more parameterized types set on some object and you wish for 
     
     c.reapplyTypes({ color:"red", width:0 });
 
-`reapplyTypes` applies the new parameters to the merged result of all types currently set on an object.
+`reapplyTypes` applies the new parameters to the merged result of all Types currently set on an object.
 
 <a name="fluid"></a>
 #### Fluid Interface
-As mentioned previously, all of the type operations are supported by the `select` and `selectEndpoints` methods.
-So you can now do things like this:
+As mentioned previously, all of the Type operations are supported by the `select` and `selectEndpoints` methods.
+
+So you can do things like this:
 
     jsPlumb.selectEndpoints({
       scope:"terminal"
