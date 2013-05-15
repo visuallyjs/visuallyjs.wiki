@@ -17,6 +17,7 @@ You specify Connectors using the syntax described in
 
 - **Flowchart** Draws a connection that consists of a series of vertical or horizontal segments - the classic flowchart look. Four constructor arguments are supported:
     - `stub` - this is the minimum length, in pixels, of the initial stub that emanates from an Endpoint.  This is an optional parameter, and can be either an integer, which specifies the stub for each end of the Connector, or an array of two integers, specifying the stub for the [source, target] endpoints in the Connection.  Defaults to an integer with value 30 pixels.
+    - `alwaysRespectStubs` - optional, defaults to false. This parameter instructs jsPlumb to always paint a line of the specified stub length out of each Endpoint, instead of reducing the stubs automatically if the two elements are closer than the sum of the two stubs.
     - `gap` - optional, defaults to 0 pixels. Lets you specify a gap between the end of the Connector and the elements to which it is attached.
     - `midpoint` - optional, defaults to 0.5. This is the distance between the two elements that the longest section of the flowchart connector will be drawn at.  This parameter is useful for those cases where you have programmatic control of the drawing and perhaps want to avoid some other element on the page.
     - `cornerRadius` Defaults to 0. A positive value for this parameter will result in curved corner segments.
