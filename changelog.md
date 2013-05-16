@@ -24,6 +24,7 @@
   - **33** - allow lineWidth/outlineWidth to be specified as strings
   - **42** - error in isObject method in IE8 causes registered connection types to fail in an obscure way.
   - **43** - connections flickering with continuous anchors
+  - **45** - passing empty array to addEndpoint fails
 
 <a name="misc"></a>
 ### Miscellaneous
