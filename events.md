@@ -11,7 +11,7 @@ jsPlumb supports binding to several different events on Connections, Endpoints a
 ### jsPlumb Events
 To bind an to event on jsPlumb itself (or a jsPlumb instance), use `jsPlumb.bind(event, callback)`:
 
-    jsPlumb.bind("jsPlumbConnection", function(info) {
+    jsPlumb.bind("connection", function(info) {
        .. update your model in here, maybe.
     });
 
@@ -51,8 +51,7 @@ As with `connection`, the first argument to the callback is an object with the f
 
 The second argument is the original mouse event that caused the disconnection, if any. 					
 								
-As mentioned above, the source/target properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the
-Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the source/target properties give you the real story.
+As mentioned above, the `source`/`target` properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the `source`/`target` properties give you the real story.
 				
 - `connectionDrag` - notification an existing Connection is being dragged. The callback is passed the Connection.
 
@@ -122,7 +121,9 @@ These are the Endpoint events to which you can bind a listener:
                    
 <a name="overlayEvents"></a>
 ### Overlay Events
-Registering event listeners on an Overlay is a slightly different procedure - you provide them as arguments to the Overlay's constructor.  This is because you never actually act on an `Overlay` object.  Here's how to register a click listener on an Overlay:			
+Registering event listeners on an Overlay is a slightly different procedure - you provide them as arguments to the Overlay's constructor.  This is because you never actually act on an Overlay object.  
+                                                                            
+Here's how to register a click listener on an Overlay:			
                                                                           
     
     jsPlumb.connect({
