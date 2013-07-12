@@ -53,7 +53,7 @@ The second argument is the original mouse event that caused the disconnection, i
 								
 As mentioned above, the `source`/`target` properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the `source`/`target` properties give you the real story.
 				
-- `connectionDrag` - notification an existing Connection is being dragged. The callback is passed the Connection.
+- `connectionDrag` - notification an existing Connection is being dragged. The callback is passed the Connection.  Note that when this event fires for a brand new Connection, the target of the Connection is a transient element that jsPlumb is using for dragging, and will be removed from the DOM when the Connection is subsequently either established or aborted.
 
 - `connectionDragStop` - notification a Connection drag has stopped. This is only fired for existing Connections. The callback is passed the Connection that was just dragged.
 
