@@ -28,13 +28,13 @@ The defaults that ship with jsPlumb are stored in `jsPlumb.Defaults`, which is a
     PaintStyle : { lineWidth : 8, strokeStyle : "#456" },
     ReattachConnections : false,
     RenderMode : "svg",
-    Scope : "_jsPlumb_DefaultScope"
+    Scope : "jsPlumb_DefaultScope"
 
 Note that in EndpointHoverStyle, the default `fillStyle` is **null**.  This instructs jsPlumb to use the `strokeStyle` from the attached Connector's hover style to fill the Endpoint.
 
 Note also that you can specify either or both (or neither) of `EndpointStyle` and `EndpointStyles`.  This allows you to specify a different
 style for each Endpoint in a Connection.  `Endpoint` and `Endpoints` use the same concept.  jsPlumb will look first in the
-individual endpoint/endpoint style arrays, and then fall back to the single default version.
+individual `Endpoint`/`EndpointStyle` arrays, and then fall back to the single default version.
 
 You can override these defaults by including this in a script somewhere:
 
@@ -59,58 +59,58 @@ You can override these defaults by including this in a script somewhere:
 
 ##### Explanation of each Default setting
 
-  - **Anchor**  this will be used as the Anchor for any Endpoint for which no Anchor is declared - this applies to both the source and/or target of any Connection.
+  - **Anchor**  - this will be used as the Anchor for any Endpoint for which no Anchor is declared - this applies to both the source and/or target of any Connection.
                                                                                                     
 
-  - **Anchors** default source and target Anchors for Connections.
+  - **Anchors** - default source and target Anchors for Connections.
 
-  - **Connector** The default Connector to use.
+  - **Connector** - The default Connector to use.
 
-  - **ConnectionsDetachable** Whether or not Connections are detachable by default using the mouse.
+  - **ConnectionsDetachable** - Whether or not Connections are detachable by default using the mouse.
 
-  - **DoNotThrowErrors** Whether or not jsPlumb will actually throw an exception if an Anchor, Endpoint or Connector that does not exist is requested.
+  - **DoNotThrowErrors** - Whether or not jsPlumb will actually throw an exception if an Anchor, Endpoint or Connector that does not exist is requested.
 
-  - **ConnectionOverlays** Default Overlays to attach to every Connection
+  - **ConnectionOverlays** - Default Overlays to attach to every Connection
 
-  - **DragOptions**  Default options with which to configure any element made draggable with `jsPlumb.draggable`
+  - **DragOptions**  - Default options with which to configure any element made draggable with `jsPlumb.draggable`
 
-  - **DropOptions** Default options with which to configure the droppable behaviour any target Endpoint.
+  - **DropOptions** - Default options with which to configure the droppable behaviour of any target Endpoint.
 
-  - **Endpoint** The default Endpoint definition. Will be used whenever an Endpoint is added or otherwise created and jsPlumb has not been given any explicit Endpoint definition.
+  - **Endpoint** - The default Endpoint definition. Will be used whenever an Endpoint is added or otherwise created and jsPlumb has not been given any explicit Endpoint definition.
 
-  - **Endpoints** Default source and target Endpoint definitions for use with `jsPlumb.connect`.
+  - **Endpoints** - Default source and target Endpoint definitions for use with `jsPlumb.connect`.
 
-  - **EndpointOverlays** Default Overlays to attach to every Endpoint.
+  - **EndpointOverlays** - Default Overlays to attach to every Endpoint.
 
-  - **EndpointStyle** Default appearance of an Endpoint.
+  - **EndpointStyle** - Default appearance of an Endpoint.
 
-  - **EndpointStyles** Default appearance of the source and target Endpoints in a Connection
+  - **EndpointStyles** - Default appearance of the source and target Endpoints in a Connection
 
-  - **EndpointHoverStyle** Default appearance of an Endpoint in hover state.
+  - **EndpointHoverStyle** - Default appearance of an Endpoint in hover state.
 
-  - **EndpointHoverStyles** Default appearance of the source and target Endpoints in a Connection in hover state.
+  - **EndpointHoverStyles** - Default appearance of the source and target Endpoints in a Connection in hover state.
 
-  - **HoverPaintStyle** Default appearance of a Connection in hover state.
+  - **HoverPaintStyle** - Default appearance of a Connection in hover state.
 
-  - **LabelStyle** Default style for a Label. **Deprecated**: use CSS for this instead.
+  - **LabelStyle** - Default style for a Label. **Deprecated**: use CSS for this instead.
 
-  - **LogEnabled** Whether or not jsPlumb's internal logging is switched on.
+  - **LogEnabled** - Whether or not jsPlumb's internal logging is switched on.
 
-  - **Overlays** Default Overlays to add to both Connections and Endpoints
+  - **Overlays** - Default Overlays to add to both Connections and Endpoints
 
-  - **MaxConnections** The default maximum number of Connections any given Endpoint supports.
+  - **MaxConnections** - The default maximum number of Connections any given Endpoint supports.
 
-  - **PaintStyle** The default appearance of a Connector
+  - **PaintStyle** - The default appearance of a Connector
 
-  - **ReattachConnections** Whether or not to reattach Connections that were detached using the mouse and then neither reconnected to their original Endpoint nor connected to some other Endpoint.
+  - **ReattachConnections** - Whether or not to reattach Connections that were detached using the mouse and then neither reconnected to their original Endpoint nor connected to some other Endpoint.
 
-  - **RenderMode** The default render mode.  Canvas supported is deprecated as of 1.4.0.
+  - **RenderMode** - The default render mode. 
 
-  - **Scope** The default scope of Endpoints and Connections. Scope provides a rudimentary control over which Endpoints can be connected to which other Endpoints.
+  - **Scope** - The default scope of Endpoints and Connections. Scope provides a rudimentary control over which Endpoints can be connected to which other Endpoints.
   
 
 #### jsPlumb.importDefaults
-There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using importDefaults:
+There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using `importDefaults`:
 
     jsPlumb.importDefaults({
     	PaintStyle : {
