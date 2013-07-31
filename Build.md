@@ -1,38 +1,36 @@
 ## Building
 
-jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Ant](http://ant.apache.org/) (and of course Java) installed. 
+jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Grunt](https://github.com/gruntjs/grunt).  
+
+__Note__ `node_modules` is currently checked in to the jsPlumb project. It needn't be, except for the fact that the Docular dependency of the Grunt-Docular plugin has a bug, and I had to patch it.
 
 
 ### Building jsPlumb
 
 In the main project directory, execute the following command:
 
-    ant
-
-This is equivalent to
-
-    ant build
-because `build` is the default task.    
+    grunt build   
     
-The output is written into `./build`.  As soon as this has been run once, you will need to force the build if you run it again - see below.
+The output is written into `./dist`. Subsequent builds will overwrite the contents of the `dist` directory.
 
-##### Forcing a build
 
-If you've been around jsPlumb a while, you may recall you used to have to force a build if the build had already been run.  I decided to do away with that.
+### Building Custom Versions
 
-### Building API Documentation
+1.5.0 introduces the ability to build custom versions of jsPlumb, omitting connectors or renderers you do not need.  This does not, admittedly, save you a huge amount; future releases will take this ability a step further and allow you, for instance, leave out the whole `makeTarget`/`makeSource` module, should you wish to.
 
-Should you need to, you can build the API documentation like this:
+Say you want to leave out the Canvas renderer, for example. You would do this:
 
-    ant docs
+    grunt build --renderers=svg,vml
     
-The output is written to `apidoc`.
+If you only need the Flowchart connectors, you'd do this:
 
-### Building jsPlumb and API docs
-
-This task will require the `force` parameter if the `build` directory already exists:
-
-    ant build-all
+    grunt build --connectors=flowchart
     
+If you need only the State Machine connectors and no Canvas renderer:
 
+    grunt build --connectors=statemachine --renderers=svg,vml
+    
+Valid values for `renderers` are `svg`, `vml` and `canvas`. Valid values for `connectors` are connector names, all in lower case.
+
+**Note** It is important you do not leave a space between values for the `connectors` or `renderers` parameters. Grunt will get confused if you do.
 
