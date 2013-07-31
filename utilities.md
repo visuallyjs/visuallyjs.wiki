@@ -40,7 +40,7 @@ jsPlumb.repaintEverything();
 ### Element Ids
 jsPlumb uses element ids as keys for Connections and Endpoints, so if an element id changes, jsPlumb needs to know about it.  You can either have jsPlumb do it for you:
 <pre>
-jsPlumb.setId(el, newId, doNotSetAttribute);
+jsPlumb.setId(el, newId);
 </pre>
 or tell jsPlumb about it afterwards:
 <pre>
