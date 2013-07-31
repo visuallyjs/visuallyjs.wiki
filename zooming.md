@@ -40,7 +40,7 @@ Maybe you'd like to just grab this:
 
     var setZoom = function(z, el) {
         var p = [ "-webkit-", "-moz-", "-ms-", "-o-", "" ],
-        s = "scale(" + z + ")";
+            s = "scale(" + z + ")";
         for (var i = 0; i < p.length; i++)
             el.css(p[i] + "transform", s);
     };
