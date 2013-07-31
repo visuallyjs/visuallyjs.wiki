@@ -16,7 +16,7 @@ The output is written into `./dist`. Subsequent builds will overwrite the conten
 
 ### Building Custom Versions
 
-1.5.0 introduces the ability to build custom versions of jsPlumb, omitting connectors or renderers you do not need.  This does not, admittedly, save you a huge amount; future releases will take this ability a step further and allow you, for instance, leave out the whole `makeTarget`/`makeSource` module, should you wish to.
+1.5.0 introduces the ability to build custom versions of jsPlumb, omitting connectors or renderers you do not need.  This does not, admittedly, save you a huge amount; future releases will take this ability a step further and allow you, for instance, to leave out the whole `makeTarget`/`makeSource` module, should you wish to.
 
 Say you want to leave out the Canvas renderer, for example. You would do this:
 
