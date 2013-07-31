@@ -15,4 +15,4 @@ There is a jsPlumb+RequireJS demonstration in the project at `demo/requirejs/ind
 
 jsPlumb can be referenced in a `component.json` (soon to be `bower.json`) with an entry like this:
 
-    "jsPlumb": "git://github.com/sporritt/jsPlumb.git#1.4.1",
+    "jsPlumb": "git://github.com/sporritt/jsPlumb.git#1.5.0",
