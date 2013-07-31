@@ -16,7 +16,8 @@ I strongly encourage you to read this entire page. There are a few things you ne
 ### Browser Compatibility
 jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
                 
-  - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.</li>
+  - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.
+  - jQuery 2.0 does not support 6,7 or 8.
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
   - MooTools has a bug when using SVG in Firefox 11
 
@@ -25,12 +26,12 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 <a name="imports"></a>
 #### Required Imports
 ##### jQuery
-- jQuery 1.3.x or higher.
-- jQuery UI 1.7.x, 1.8.x or 1.9.x (if you wish to support drag and drop). Note that if you use jQuery 1.8.x or higher you must use jQuery UI 1.8.22 or higher.			    
+- jQuery 1.3.x or higher. jsPlumb has been tested with everything up to 2.x.
+- jQuery UI 1.7.x or higher (if you wish to support drag and drop). Always remember to check that the versions of jQuery and jQuery UI you are using are compatible.
   
-<pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
+<pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.5.0-all-min.js "&gt;&lt;/script&gt;
 </pre>			
 
 ###### Touch Events
@@ -161,7 +162,7 @@ In general, the default behaviour means that you cannot do things like this:
     </script>
 		
 
-...because the elements created for 'e0' and 'e1' would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the 'container' divs (and then quite possibly throw away the 'node' divs):  		
+...because the elements created for `e0` and `e1` would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the `container` divs (and then quite possibly throw away the `node` divs):  		
 
     <body>
     	<div id="container0">
@@ -215,13 +216,13 @@ jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
 #### Element Dragging
 A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable`:
 
-  jsPlumb.draggable("elementId");
+    jsPlumb.draggable("elementId");
 
 You can also pass a selector from your library in to this method:
 
-  jsPlumb.draggable($(".someClass"));
+    jsPlumb.draggable($(".someClass"));
 
-This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library.  
+This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
 
 ##### Drag Containment
 A common request is for the ability to contain the area within which an element may be dragged.  Remember that jsPlumb's `draggable` method is just a pass-through to the underlying library's drag functionality, so for jQuery this is as simple as providing a `containment` parameter:
@@ -232,13 +233,13 @@ A common request is for the ability to contain the area within which an element 
     
 ###### YUI
 
-Drag containment is also supported if you are using YUI - for this you can supply either a `constrain2Node` parameter (this is YUI's parameter name), or `containment` as with jQuery and jsPlumb will convert it:
+Drag containment is also supported if you are using YUI - for this you can supply either a `constrain2Node` parameter (this is YUI's parameter name), or `containment`, as with jQuery, and jsPlumb will convert it:
 
     jsPlumb.draggable($("someSelector"), {
       constrain2Node:Y.one("aNode")
     });
 
-Note that YUI does not support the string "parent" as a value, and jsPlumb does not do anything to massage the argument you pass in.  So you cannot do this:
+Note that YUI does not support the string `"parent"` as a value, and jsPlumb does not do anything to massage the argument you pass in.  So you cannot do this:
 
     jsPlumb.draggable($("someSelector"), {
       constrain2Node:"parent"
@@ -264,10 +265,11 @@ jsPlumb takes nesting into account when handling draggable elements. For example
 
     jsPlumb.draggable("container");
 
-Now when you drag "container", jsPlumb will have noticed that there are nested elements that have connections, and they will be updated.  Note that the order of operations is not important here: if "container" was already draggable when you connected one of its children to something, you would get the same result.
+Now when you drag `container`, jsPlumb will have noticed that there are nested elements that have Connections, and they will be updated.  Note that the order of operations is not important here: if `container` was already draggable when you connected one of its children to something, you would get the same result.
 
 ###### Nested Element offsets
-For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.             
+For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.          
+
 Consider the example from before, but with a change to the markup after initializing everything:            
 
     <div id="container">
@@ -310,7 +312,7 @@ Notice the second argument in the last call to `setSuspendDrawing`: it instructs
 I said above it is recommended that you do this.  It really is.  It makes an enormous difference to the load time when you're dealing with a lot of Connections on slower browsers.
 
 ###### doWhileSuspended
-A new function was added to jsPlumb 1.4.0 to abstract out the pattern of suspending drawing, doing something, and then re-enabling drawing:
+This function abstracts out the pattern of suspending drawing, doing something, and then re-enabling drawing:
 
     jsPlumb.doWhileSuspended(fn, [doNotRepaintAfterwards]);
 
@@ -326,7 +328,11 @@ By default, this will run a repaint at the end. But you can suppress that, shoul
       // import a billion things here
     }, true);
     
-**Note** just in case you take it literally, you should probably _not_ attempt to import a billion things into jsPlumb. You may find that performance suffers a little...    
+**Note** just in case you take it literally, you should probably _not_ attempt to import a billion things into jsPlumb. You may find that performance suffers a little.    
 
 #### Anchor Types
-Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. Dynamic and Perimeter anchors are the next slowest (with Perimeter being slower than most Dynamic Anchors as they are actually Dynamic Anchors that have, by default, 60 locations to choose from).  Static anchors like `Top`, `Bottom` etc are the fastest.
+Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. 
+
+Dynamic and Perimeter anchors are the next slowest (with Perimeter being slower than most Dynamic Anchors as they are actually Dynamic Anchors that have, by default, 60 locations to choose from).  
+
+Static anchors like `Top`, `Bottom` etc are the fastest.
