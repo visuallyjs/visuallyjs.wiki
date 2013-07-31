@@ -1,5 +1,9 @@
 ## Changes since 1.4.0
 
+Release 1.5.0 contains several bugfixes and one or two minor enhancements, but the biggest change since 1.4.1 is the way jsPlumb handles inheritance internally - it has switched from a 'module pattern' architecture to a prototypal-based setup.  The module pattern is good for information hiding, but it makes objects bigger, and its far easier to leak memory with that sort of arrangement than it is with a prototypal inheritance scheme. 
+
+The build has been switched from the original Ant build to Grunt with release 1.5.0, and with this has come the ability to build versions of jsPlumb that omit functionality you do not need (see [[here|build]]).
+
   1. [Backwards Compatibility](#backwards)
   - [New Functionality](#new)
   - [Issues Fixed](#issues)
@@ -8,23 +12,43 @@
 <a name="backwards"></a>
 ### Backwards Compatibility
 	   
-- Flowchart connectors reduce the `stub` parameter automatically when the two elements are closer than the sum of the two stubs. This can be overridden by setting the `alwaysRespectStubs` parameter to true on the Flowchart connector definition.
+- `jsPlumb.addClass`, `jsPlumb.removeClass` and removed `jsPlumb.hasClass` removed. You don't need these. You can use the methods from the underlying library.
+- `makeTargets` method removed from jsPlumb. You can pass an array or selector to `makeTarget`.
+- `makeSources` method removed from jsPlumb. You can pass an array or selector to `makeSource`.
+- `jsPlumb.detach` no longer supports passing in two elements as arguments.  Use instead either 
+
+
+`jsPlumb.detach({source:someDiv, target:someOtherDiv});`
+
+or
+
+`jsPlumb.select({source:someDiv, target:someOtherDiv}).detach();`
+
+- `jsPlumbConnectionDetached` event, which was deprecated, has been removed. Use `connectionDetached`.
+- `jsPlumbConnection` event, which was deprecated, has been removed. Use `connection`.
+- `Endpoint.isConnectedTo` method removed.  it didnt work properly as it only checked for connections where the Endpoint was the source.
+- Many places in jsPlumb that used to use library-specific selectors for elements now use pure DOM elements.  It is best to re-select any elements you are getting from a jsPlumb object, even if you supplied them as a selector, as jsPlumb will have unwrapped your selector into a DOM element.
 
 <a name="new"></a>
 ### New Functionality
   	     
-- Flowchart connectors reduce the `stub` parameter automatically when the two elements are closer than the sum of the two stubs. This can be overridden by setting the `alwaysRespectStubs` parameter to true on the Flowchart connector definition.
+- setSuspendDrawing returns the value of suspendDrawing _before_ the call was made.
  
 <a name="issues"></a>
 ### Issues Fixed
 
-  - **23** - arrow overlay on Bezier connector placed incorrectly
-  - **30** - Error after removing endpoint from deleted element
-  - **31** - Repaint everything needs to be called twice with 1.4.0
-  - **33** - allow lineWidth/outlineWidth to be specified as strings
-  - **42** - error in isObject method in IE8 causes registered connection types to fail in an obscure way.
-  - **43** - connections flickering with continuous anchors
-  - **45** - passing empty array to addEndpoint fails
+- **27** - investigate why a new connection is created after drag          
+- **37** - .addClass() not working - IE8
+- **39** - problem about connectionDrag event
+- **49** - Calling detachEveryConnection winds up calling repaintEverything once for each endpoint
+- **51** - arrow overlay orientation at location 1 on flowchart connectors
+- **54** - Memory Leak Issue
+- **57** - DOMException while dragging endpoints
+- **60** - flowchart connector start position wrong
+- **63**  - Flowchart midpoint=0 is ignored 
+- **65** - Uncaught exception in IE 8
+- **69** - jsPlumb.detach(connection) is really slow with larger graphs
+- **72** - Drag and drop connections fail to work correctly when using makeTarget
 
 <a name="misc"></a>
 ### Miscellaneous
