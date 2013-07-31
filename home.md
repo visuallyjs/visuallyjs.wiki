@@ -4,11 +4,11 @@ jsPlumb provides a means for a developer to visually connect elements on their w
 
 jsPlumb can be used with jQuery, MooTools or YUI3 (or another library of your choice if you feel like implementing an adapter for it).
 
-The latest version is 1.4.1.
+The latest version is 1.5.0.
 
 ### Contents
 
-- [[Changes since version 1.4.0|changelog]]
+- [[Changes since version 1.4.1|changelog]]
 - [[Required imports and basic setup|setup]]
   - [[Browser Compatibility|setup#browser]]
   - [[Setup|setup#setup]]
@@ -19,6 +19,7 @@ The latest version is 1.4.1.
   - [[Where does jsPlumb add elements?|setup#container]]
   - [[Element Dragging|setup#dragging]]
   - [[Performance|setup#performance]]
+  - [[Zooming|zooming]]
 - [[Configuring Defaults|defaults]]
 - [[Basic Concepts|basic-concepts]]
     - [[Anchors|anchors]]
