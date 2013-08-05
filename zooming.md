@@ -36,9 +36,7 @@ You now need to tell jsPlumb about the new zoom level:
     
 #### A Helper Function
 
-Maybe you'd like to just grab one of these:
-
-###### jQuery 
+If you're using jQuery, maybe you'd like to just grab this:
 
     var setZoom = function(z, el) {
         var p = [ "-webkit-", "-moz-", "-ms-", "-o-", "" ],
@@ -50,15 +48,3 @@ Maybe you'd like to just grab one of these:
         jsPlumb.setZoom(z);    
     };
     
-###### Old-skool DOM (the future) 
-
-    var setZoom = function(z, el) {
-        var p = [ "-Webkit-", "-Moz-", "-ms-", "-O-", "" ],
-            s = "scale(" + z + ")";
-            
-        for (var i = 0; i < p.length; i++)
-            el.style[p[i] + "Transform"] = s;
-            
-        jsPlumb.setZoom(z);    
-    };    
-        
