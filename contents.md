@@ -1,4 +1,3 @@
-<!-- CONTENTS -->
 ### Contents
 
   - [[Changes since version 1.4.1|changelog]]
@@ -40,5 +39,3 @@
     - [[Which files are which?|development]]
     - [[Building jsPlumb|Build]]
     - [[Documentation while developing|development-documentation]]
-
-<!-- CONTENTS -->
