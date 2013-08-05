@@ -1,6 +1,7 @@
-```<!doctype html>
-<html>
-    <head>
+
+    <!doctype html>
+    <html>
+        <head>
         <title>jsPlumb simple example</title>
         <style type="text/css">
             .w { 
@@ -46,5 +47,5 @@
             });
          </script>
     </body>
-</html>```
+</html>
                 
