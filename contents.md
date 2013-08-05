@@ -1,4 +1,4 @@
-<!-- BODY -->
+<!-- CONTENTS -->
 ### Contents
 
 - [[Changes since version 1.4.1|changelog]]
@@ -41,4 +41,4 @@
   - [[Building jsPlumb|Build]]
   - [[Documentation while developing|development-documentation]]
 
-<!-- /BODY -->
+<!-- CONTENTS -->
