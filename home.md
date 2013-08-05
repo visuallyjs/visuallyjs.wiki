@@ -6,8 +6,6 @@ jsPlumb can be used with jQuery, MooTools or YUI3 (or another library of your ch
 
 The latest version is 1.5.0.
 
-FOO
-
 ### Contents
 
 - [[Changes since version 1.4.1|changelog]]
