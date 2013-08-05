@@ -1,4 +1,4 @@
-<!doctype html>
+```<!doctype html>
 <html>
     <head>
         <title>jsPlumb simple example</title>
@@ -46,5 +46,5 @@
             });
          </script>
     </body>
-</html>
+</html>```
                 
