@@ -8,7 +8,7 @@ The latest version is 1.5.0.
 
 ### Contents
 
-{{index}}
+{{:index}}
 
 - [[Changes since version 1.4.1|changelog]]
 - [[Required imports and basic setup|setup]]
