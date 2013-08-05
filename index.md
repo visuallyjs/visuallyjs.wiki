@@ -1,1 +1,1 @@
-I AM INDEX.
+[[_TOC_]]
