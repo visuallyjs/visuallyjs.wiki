@@ -1,6 +1,6 @@
 ### Boilerplate
 
-Here's a basic page that you can copy in order to get going.  A few basic things are illustrated here:
+Here's a simple page that you can copy in order to get going.  A few basic things are illustrated here:
 
  - Nodes (with class **w**) are positioned absolute.
  - CSS is used to set the z-index of nodes and of jsPlumb connectors (which have a class of **_jsPlumb_connector**). In this case, nodes are placed above connectors.
