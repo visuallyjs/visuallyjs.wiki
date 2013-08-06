@@ -13,29 +13,30 @@ Here's a simple page that you can copy in order to get going.  A few basic thing
       <!doctype html>
       <html>
         <head>
-        <title>jsPlumb simple example</title>
-        <style type="text/css">
-            .w { 
-                border:1px solid #456;
-                position:absolute;
-                width:60px;
-                height:60px;
-                z-index:10;
-             }
-             ._jsPlumb_connector { 
-                 z-index:9;
-             }
+            <title>jsPlumb simple example</title>
+            <style type="text/css">
+                .w { 
+                    border:1px solid #456;
+                    position:absolute;
+                    width:60px;
+                    height:60px;
+                    z-index:10;
+                 }
+                 
+                 ._jsPlumb_connector { 
+                     z-index:9;
+                 }
 
-             #one { 
-                 left:50px;
-                 top:50px;
-             }
+                 #one { 
+                     left:50px;
+                     top:50px;
+                 }
 
-             #two {
-                  left:350px;
-                  top:350px;
-              }
-        </style>
+                 #two {
+                     left:350px;
+                     top:350px;
+                 }
+            </style>
         </head>
         <body>
             <div id="one">one</div>
