@@ -36,28 +36,28 @@ Here's a simple page that you can copy in order to get going.  A few basic thing
                   top:350px;
               }
         </style>
-    </head>
-    <body>
-        <div id="one">one</div>
-        <div id="two">two</div>
-        Drag a connection from <strong>one</strong> to <strong>two</strong>
-        <div id="debug"></div>
+        </head>
+        <body>
+            <div id="one">one</div>
+            <div id="two">two</div>
+            Drag a connection from <strong>one</strong> to <strong>two</strong>
+            <div id="debug"></div>
 
-        <script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js'></script>
-        <script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js'></script>
-        <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/jsPlumb/1.4.1/jquery.jsPlumb-1.4.1-all.js"></script>
+            <script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js'></script>
+            <script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.23/jquery-ui.min.js'></script>
+            <script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/jsPlumb/1.4.1/jquery.jsPlumb-1.4.1-all.js"></script>
         
-         <script type="text/javascript">
-            jsPlumb.ready(function() {
-                jsPlumb.addEndpoint("one", { isSource:true });
-                jsPlumb.addEndpoint("two", { isTarget:true });
+            <script type="text/javascript">
+                jsPlumb.ready(function() {
+                    jsPlumb.addEndpoint("one", { isSource:true });
+                    jsPlumb.addEndpoint("two", { isTarget:true });
 
-                jsPlumb.bind("connection", function(info) {
-                  console.log("new connection:", info);
-                  $("#debug").html("hello.");
+                    jsPlumb.bind("connection", function(info) {
+                        console.log("new connection:", info);
+                        $("#debug").html("hello.");
+                    });
                 });
-            });
-         </script>
-    </body>
-</html>
+            </script>
+        </body>
+    </html>
                 
