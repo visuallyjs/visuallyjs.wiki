@@ -268,7 +268,8 @@ jsPlumb takes nesting into account when handling draggable elements. For example
 Now when you drag `container`, jsPlumb will have noticed that there are nested elements that have Connections, and they will be updated.  Note that the order of operations is not important here: if `container` was already draggable when you connected one of its children to something, you would get the same result.
 
 ###### Nested Element offsets
-For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.          
+For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.        
+
 
 Consider the example from before, but with a change to the markup after initializing everything:            
 
@@ -292,6 +293,24 @@ Consider the example from before, but with a change to the markup after initiali
     $("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
     jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
     // you can also use a selector, eg $("#container")
+    
+Another setup I have seen in which you will need to call `recalculateOffsets` is when you have some draggable parent that itself contains draggable child nodes:
+
+    <div class="parent">
+        <div class="child">child 1</div>
+        <div class="child">child 2</div>
+    </div>
+    
+If you make both `.parent` and `.child` draggable, you need to make a call to `recalculateOffsets` whenever a `.child` node stops dragging:
+
+    jsPlumb.draggable($(".parent"));
+    jsPlumb.draggable($(".child"), {
+        containment:"parent",
+        stop:function() {
+            jsPlumb.recalculateOffsets($(this).parent());
+        }
+    });
+    
 
 <a name="performance"></a>
 ### Performance
