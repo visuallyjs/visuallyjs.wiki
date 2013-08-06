@@ -19,6 +19,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Where does jsPlumb add elements?](#container)
   - [Element Dragging](#dragging)
   - [Performance](#performance)
+  - [Skeleton Page](#boilerplate)
 
 <a name="browser"></a>
 ### Browser Compatibility
