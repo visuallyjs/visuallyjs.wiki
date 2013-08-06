@@ -53,6 +53,22 @@ jsPlumb assigns these classes on both Connectors and Endpoints when specific use
       
       return true; // or false.  in this case we say drop is allowed.
     });
+    
+### Preventing selection while dragging
+MooTools and YUI3 do not prevent the default browser behaviour of selecting DOM elements when dragging, so jsPlumb puts a class on the body that you can use to disable it yourself:
+
+    _jsPlumb_drag_select
+    
+A suitable value for this (from the jsPlumb demos) is:
+
+    ._jsPlumb_drag_select {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;    
+    }
 
 ### Custom CSS Classes
 
