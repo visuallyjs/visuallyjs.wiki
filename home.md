@@ -17,7 +17,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Multiple jsPlumb Instances](#multiple)
   - [Z-Index Considerations](#zindex)
   - [Where does jsPlumb add elements?](#container)
-  - [Element Dragging](#dragging)
+  - [Dragging](#dragging)
   - [Performance](#performance)
   - [Skeleton Page](#boilerplate)
 
@@ -301,6 +301,24 @@ Consider the example from before, but with a change to the markup after initiali
     $("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
     jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
     // you can also use a selector, eg $("#container")
+    
+### Selection while dragging
+The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the MooTools and YUI adapters attach this class to the **body** at drag start:
+
+    _jsPlumb_drag_select
+    
+The class is removed at drag end. 
+
+A suitable value for this class (this is from the jsPlumb demo pages) is:
+
+    ._jsPlumb_drag_select {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;    
+    }    
 
 <a name="performance"></a>
 ### Performance
