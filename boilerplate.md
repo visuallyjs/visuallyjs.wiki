@@ -1,6 +1,17 @@
+### Boilerplate
 
-    <!doctype html>
-    <html>
+Here's a basic page that you can copy in order to get going.  A few basic things are illustrated here:
+
+ - Nodes (with class **w**) are positioned absolute.
+ - CSS is used to set the z-index of nodes and of jsPlumb connectors (which have a class of **_jsPlumb_connector**). In this case, nodes are placed above connectors.
+ - You should use `jsPlumb.ready` to wrap your initial access to jsPlumb.
+ - A listener is bound to the `connection` event on jsPlumb.
+
+ 
+ 
+-
+      <!doctype html>
+      <html>
         <head>
         <title>jsPlumb simple example</title>
         <style type="text/css">
@@ -41,7 +52,8 @@
                 jsPlumb.addEndpoint("one", { isSource:true });
                 jsPlumb.addEndpoint("two", { isTarget:true });
 
-                jsPlumb.bind("connection", function() {
+                jsPlumb.bind("connection", function(info) {
+                  console.log("new connection:", info);
                   $("#debug").html("hello.");
                 });
             });
