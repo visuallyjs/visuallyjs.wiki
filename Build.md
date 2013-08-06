@@ -2,7 +2,7 @@
 
 jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Grunt](https://github.com/gruntjs/grunt).  
 
-__Note__ `node_modules` is currently checked in to the jsPlumb project. It needn't be, except for the fact that the Docular dependency of the Grunt-Docular plugin has a bug, and I had to patch it.
+__Note__ `node_modules` is currently checked in to the jsPlumb project. It's not standard practice to do so, but I made some changes to JSDoc for which I issued a PR but have heard nothing from the author, so I have checked all of the modules in.
 
 
 ### Building jsPlumb
