@@ -5,7 +5,6 @@ There are two ways of retrieving connection information from jsPlumb. `getConnec
 
 <a id="getConnections"></a>
 #### getConnections
-Before you use this method you should understand jsPlumb's notion of 'scope' - documentation is [WHERE](scope)
 			
 ##### Retrieving connections for a single scope
 To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
