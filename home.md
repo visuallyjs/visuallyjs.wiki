@@ -302,6 +302,7 @@ Consider the example from before, but with a change to the markup after initiali
     jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
     // you can also use a selector, eg $("#container")
     
+<a name="dragSelection"></a>
 ### Selection while dragging
 The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the MooTools and YUI adapters attach this class to the **body** at drag start:
 
