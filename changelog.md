@@ -2,7 +2,7 @@
 
 Release 1.5.0 contains several bugfixes and one or two minor enhancements, but the biggest change since 1.4.1 is the way jsPlumb handles inheritance internally - it has switched from a 'module pattern' architecture to a prototypal-based setup.  The module pattern is good for information hiding, but it makes objects bigger, and its far easier to leak memory with that sort of arrangement than it is with a prototypal inheritance scheme. 
 
-The build has been switched from the original Ant build to Grunt with release 1.5.0, and with this has come the ability to build versions of jsPlumb that omit functionality you do not need (see [[here|build]]).
+The build has been switched from the original Ant build to Grunt with release 1.5.0, and with this has come the ability to build versions of jsPlumb that omit functionality you do not need (see [[here|Build]]).
 
   1. [Backwards Compatibility](#backwards)
   - [New Functionality](#new)
@@ -32,7 +32,8 @@ or
 <a name="new"></a>
 ### New Functionality
   	     
-- setSuspendDrawing returns the value of suspendDrawing _before_ the call was made.
+- `jsPlumb.setSuspendDrawing` returns the value of `suspendDrawing` _before_ the call was made.
+- `Endpoint.setElement` works properly now.
  
 <a name="issues"></a>
 ### Issues Fixed
@@ -49,6 +50,8 @@ or
 - **65** - Uncaught exception in IE 8
 - **69** - jsPlumb.detach(connection) is really slow with larger graphs
 - **72** - Drag and drop connections fail to work correctly when using makeTarget
+- **75** - changing continuous anchor is ignored
+- **76** - jsPlumb doesn't work in XHTML documents         
 
 <a name="misc"></a>
 ### Miscellaneous
