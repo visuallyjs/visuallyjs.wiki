@@ -60,47 +60,45 @@ jsPlumb.deleteEndpoint(endpoint);
 jsPlumb.reset();
 </pre>
 - Set window1 to be not draggable, no matter what some jsPlumb command may request.
-					<div class="code">
-						<pre>jsPlumb.setDraggable("window1", false);</pre>
-					</div>
-				
+<pre>
+jsPlumb.setDraggable("window1", false);
+</pre>
 - Set window1 and window2 to be not draggable, no matter what some jsPlumb command may request.
-					<div class="code">
-						<pre>jsPlumb.setDraggable(["window1","window2"], false);</pre>
-					</div>
-- Initialises window1 as a draggable element (all libraries). Passes in an on drag callback
-				<div class="code">
-					<pre>jsPlumb.draggable("window1");</pre>
-				</div>
+<pre>
+jsPlumb.setDraggable(["window1","window2"], false);
+</pre>
+- Initialises window1 as a draggable element (all libraries). Passes in an on drag callback				
+<pre>
+jsPlumb.draggable("window1");
+</pre>
 - Initialises window1 and window2 as draggable elements (all libraries)
-				<div class="code">
-					<pre>jsPlumb.draggable(["window1","window2"]);</pre>
-				</div>
+<pre>
+jsPlumb.draggable(["window1","window2"]);
+</pre>
 - Initialises window1 as a draggable element (all libraries)
-				<div class="code">
-					<pre>jsPlumb.draggable("window1");</pre>
-				</div>
+<pre>
+jsPlumb.draggable("window1");
+</pre>
 - Initialises all elements with class 'window' as draggable elements (jQuery)
-				<div class="code">
-					<pre>jsPlumb.draggable($(".window"));</pre>
-				</div>
+<pre>
+jsPlumb.draggable($(".window"));
+</pre>
 - Initialises all elements with class 'window' as draggable elements (MooTools)
-				<div class="code">
-					<pre>jsPlumb.draggable($$(".window"));</pre>
-				</div>
+jsPlumb.draggable($$(".window"));
+</pre>
 - Initialises all elements with class 'window' as draggable elements (YIU3)
-				<div class="code">
-					<pre>jsPlumb.draggable(Y.all(".window"));</pre>
-				</div>
+<pre>
+jsPlumb.draggable(Y.all(".window"));
+</pre>
 - Initialises window1 as a draggable element (jQuery)
-				<div class="code">
-					<pre>jsPlumb.draggable($("#window1"));</pre>
-				</div>
+<pre>
+jsPlumb.draggable($("#window1"));
+</pre>
 - Initialises window1 as a draggable element (MooTools)
-				<div class="code">
-					<pre>jsPlumb.draggable($("window1"));</pre>
-				</div>
+<pre>
+jsPlumb.draggable($("window1"));
+</pre>
 - Initialises window1 as a draggable element (YUI3)
-				<div class="code">
-					<pre>jsPlumb.draggable(Y.one("window1"));</pre>
-				</div>				
+<pre>
+jsPlumb.draggable(Y.one("window1"));
+</pre>
