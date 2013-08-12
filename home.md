@@ -47,8 +47,7 @@ This gives you Standards mode in all browsers and access to HTML5.
 If you're serving `application/xhtml+xml` then you need to include the VML namespace in the `html` element:
 
     <?xml version="1.0" encoding="UTF-8"?>
-    <html xmlns='http://www.w3.org/1999/xhtml'
-               xmlns:v="urn:schemas-microsoft-com:vml">
+    <html xmlns='http://www.w3.org/1999/xhtml' xmlns:v="urn:schemas-microsoft-com:vml">
 
 <a name="imports"></a>
 #### Required Imports
