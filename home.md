@@ -26,7 +26,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
 jsPlumb runs on everything from IE6 up.  There are some caveats, though, because of various browser/library bugs:
                 
   - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.
-  - jQuery 2.0 does not support 6,7 or 8.
+  - jQuery 2.0 does not support IE 6,7 or 8.
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
   - MooTools has a bug when using SVG in Firefox 11
 
@@ -40,7 +40,7 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
   
 <pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.5.0-all-min.js "&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.5.0-min.js "&gt;&lt;/script&gt;
 </pre>  		
 
 ###### Touch Events
@@ -53,7 +53,7 @@ jQuery <= 1.9.x does not support touch events, but there is a neat plugin you ca
 				
 <pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/mootools/1.3.3/mootools-yui-compressed.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/mootools.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="PATH_TO/mootools.jsPlumb-1.5.0-min.js "&gt;&lt;/script&gt;
 </pre>
 
 ###### Touch Events
@@ -63,7 +63,7 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
   - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
 
 <pre>&lt;script type="text/javascript" src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.5.0-min.js "&gt;&lt;/script&gt;
 </pre>
 
 ###### Touch Events
@@ -150,7 +150,7 @@ It's important to understand where in the DOM jsPlumb will add any elements it c
 		
 Early versions of jsPlumb added everything to the end of the **body** element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
 
-For this reason, from 1.3.0 onwards, jsPlumb's default behaviour is to attach Endpoint elements to the parent of the element the Endpoint is attached to (**not** the actual element the Endpoint is attached to), and to attach Connector elements to the parent of the source Endpoint in the Connection. This results in all the elements of the Connection being siblings inside the same parent node, which jsPlumb requires, for various reasons arising from the trade off between doing lots of maths and the performance of the whole thing.
+For this reason, jsPlumb's default behaviour is now to attach Endpoint elements to the parent of the element the Endpoint is attached to (**not** the actual element the Endpoint is attached to), and to attach Connector elements to the parent of the source Endpoint in the Connection. This results in all the elements of the Connection being siblings inside the same parent node, which jsPlumb requires, for various reasons arising from the trade off between doing lots of maths and the performance of the whole thing.
 
 In general, the default behaviour means that you cannot do things like this:
 
@@ -187,13 +187,13 @@ In general, the default behaviour means that you cannot do things like this:
     </script>
 	
 now 'e0' and 'e1' have the same parent - the **body** element. 
+				 
 	
-Remember that you can use the `anchor` parameter to an `addEndpoint` call to specify where on an element you want an Endpoint to appear.  Used in conjunction with CSS classes (discussed below), you can have an Endpoint on top of some element wherever you like. 				
+#### Container
 
-**Note regarding the drawEndpoints option on jsPlumb.connect**: with the default behaviour, jsPlumb uses the offsetParent of the source endpoint in a connection to make final adjustments to the position of a connector. When drawEndpoints is set to false, there is no offsetParent of the source endpoint because it is not visible.  If your connection lies inside some container other than the document body, the connector will not be able to take that container's offset into account, and will most likely not be in the right place.  You should either use the `Blank` endpoint when you don't want to see one, or instruct jsPlumb to attach everything to the document body (see below). 
-	
-#### Overriding the default behaviour
-From version 1.3.3, the `Container` concept was reintroduced into jsPlumb, because there are use cases in which the default behaviour makes it difficult or impossible to build the UI you want. You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
+You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
+
+It is recommended that you do this.
 
 Some examples:
 		
@@ -234,7 +234,7 @@ You can also pass a selector from your library in to this method:
 This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
 
 ##### Drag Containment
-A common request is for the ability to contain the area within which an element may be dragged.  Remember that jsPlumb's `draggable` method is just a pass-through to the underlying library's drag functionality, so for jQuery this is as simple as providing a `containment` parameter:
+A common request is for the ability to contain the area within which an element may be dragged. For jQuery this is as simple as providing a `containment` parameter:
 
     jsPlumb.draggable($("someSelector"), {
       containment:"parent"
@@ -265,7 +265,7 @@ jsPlumb takes nesting into account when handling draggable elements. For example
       <div class="childType2"></div>
     </div>
 
-...and then you connect one of those child divs to something, and make "container" draggable:
+...and then you connect one of those child divs to something, and make `container` draggable:
 
     jsPlumb.connect({
 	    source:$("#container .childType1"),
@@ -304,7 +304,7 @@ Consider the example from before, but with a change to the markup after initiali
     
 <a name="dragSelection"></a>
 ### Selection while dragging
-The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the MooTools and YUI adapters attach this class to the **body** at drag start:
+The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the each library adapter attaches this class to the **body** at drag start:
 
     _jsPlumb_drag_select
     
@@ -312,7 +312,7 @@ The class is removed at drag end.
 
 A suitable value for this class (this is from the jsPlumb demo pages) is:
 
-    ._jsPlumb_drag_select {
+    ._jsPlumb_drag_select * {
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         -khtml-user-select: none;
