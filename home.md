@@ -48,6 +48,8 @@ If you're serving `application/xhtml+xml` then you need to include the VML names
 
     <?xml version="1.0" encoding="UTF-8"?>
     <html xmlns='http://www.w3.org/1999/xhtml' xmlns:v="urn:schemas-microsoft-com:vml">
+    
+Don't forget that in IE<9, XHTML is not supported.  
 
 <a name="imports"></a>
 #### Required Imports
