@@ -1,3 +1,5 @@
+### Utility Functions
+
 This page contains a summary of some common scenarios you may find when using jsPlumb, and what functions jsPlumb offers to help you.
 
 #### Repainting an element or elements
