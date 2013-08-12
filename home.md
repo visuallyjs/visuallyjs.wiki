@@ -12,6 +12,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
 
   1. [Browser Compatibility](#browser)
   - [Setup](#setup)
+  - [Doctype](#doctype)
   - [Required Imports](#imports)
   - [Initializing jsPlumb](#initializing)
   - [Multiple jsPlumb Instances](#multiple)
@@ -32,6 +33,23 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 
 <a name="setup"></a>
 ### Setup
+
+<a name="doctype"></a>
+#### Doctype
+###### text/html
+If you're serving your pages with content type `text/html`, as most people are, then you should use this doctype:
+
+    <!doctype html>
+    
+This gives you Standards mode in all browsers and access to HTML5.
+
+###### application/xhtml+xml
+If you're serving `application/xhtml+xml` then you need to include the VML namespace in the `html` element:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <html xmlns='http://www.w3.org/1999/xhtml'
+               xmlns:v="urn:schemas-microsoft-com:vml">
+
 <a name="imports"></a>
 #### Required Imports
 ##### jQuery
