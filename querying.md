@@ -8,12 +8,13 @@ There are two ways of retrieving connection information from jsPlumb. `getConnec
 			
 ##### Retrieving connections for a single scope
 To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
-<pre>
-var connectionList = jsPlumb.getConnections();     // you get a list of Connection objects that are in the default scope.
-</pre>			
+
+    var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
+
 Compare this with:
-<pre>var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
-</pre>	
+
+    var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
+
 
 ##### More advanced filtering
 getConnections optionally takes a JS object specifying filter parameters, of which there are three:
@@ -26,31 +27,29 @@ Each of these three parameters may be supplied as a string, which for source and
 
 **Important:** The return value of a call to getConnection using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
 
-<pre>
-jsPlumb.getConnections({
-  scope:["someScope", "someCustomScope"]
-});
-</pre>
+    jsPlumb.getConnections({
+        scope:["someScope", "someCustomScope"]
+    });
+
 would result in this output:			
-<pre>
-{
-	"someScope" : [ 1..n Connections ],
-	"someCustomScope": [ 1..m Connections ]
-}
-</pre>
+
+    {
+	      "someScope" : [ 1..n Connections ],
+	      "someCustomScope": [ 1..m Connections ]
+    }
 
 This has tripped up many a developer who has been reluctant to take the time to read the documentation.  
 
 There is an optional second parameter that tells getConnections to flatten its output and just return you an array.  The previous example with this parameter would look like this:
-<pre>
-jsPlumb.getConnections({
-  scope:["someScope", "someCustomScope"]
-}, true);
-</pre>
+
+    jsPlumb.getConnections({
+        scope:["someScope", "someCustomScope"]
+    }, true);
+
 ...and would result in this output:			
-<pre>
-[ 1..n Connections ]
-</pre>
+
+    [ 1..n Connections ]
+
 The following examples show the various ways you can get connection information:
 
 - Get all connections:	
@@ -139,6 +138,7 @@ This is the full list of setter operations supported by jsPlumb.select:
 Each of these operations returns a selector that can be chained.
 
 These is the full list of getter operations supported by jsPlumb.select:
+
 - getLabel
 - getOverlay
 - isHover
@@ -147,9 +147,10 @@ These is the full list of getter operations supported by jsPlumb.select:
 - isReattach
 - getParameter
 - getParameters
-- getType    - hasType
+- getType    
+- hasType
 
-Each of these operations returns an array whose entries are [ value, Connection ] arrays, where 'value' is the return value from the given Connection.  Remember that the return values from a getter are not chainable, but a getter may be called at the end of a chain of setters.
+Each of these operations returns an array whose entries are [ value, Connection ] arrays, where `value` is the return value from the given Connection.  Remember that the return values from a getter are not chainable, but a getter may be called at the end of a chain of setters.
 
 Some examples:
 			
@@ -203,7 +204,8 @@ jsPlumb.select({scope:"foo"}).each(function(connection) {
 
 The syntax used to specify which Endpoints you want is identical to that which you use for `jsPlumb.select`, and the return value is an object that supports most operations that you can perform on an Endpoint (and which is also chainable, for setter methods). Certain getter methods are also supported, but these are not chainable; they return an array consisting of all the Endpoints in the selection along with the return value for that Endpoint.	
 
-Four parameters are supported by selectEndpoints - each of these except `scope` can be provided as either a string, a selector, a DOM element, or an array of a mixture of these types.  `scope` can be provided as either a string or an array of strings:            
+Four parameters are supported by selectEndpoints - each of these except `scope` can be provided as either a string, a selector, a DOM element, or an array of a mixture of these types.  `scope` can be provided as either a string or an array of strings:        
+
 - **element** - element(s) to get both source and target endpoints from
 - **source** - element(s) to get source endpoints from
 - **target** - element(s) to get target endpoints from
@@ -237,7 +239,8 @@ This is the full list of setter operations supported by jsPlumb.selectEndpoints:
 
 Each of these operations returns a selector that can be chained.
 
-This is the full list of getter operations supported by jsPlumb.select:                
+This is the full list of getter operations supported by jsPlumb.select:     
+
 - getLabel
 - getOverlay
 - isHover
