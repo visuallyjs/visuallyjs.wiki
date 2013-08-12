@@ -15,7 +15,8 @@ The most simple connection you can make with jsPlumb looks like this:
 In this example we have created a Connection from 'element1' to 'element2'.  Remember that a Connection in jsPlumb consists of two Endpoints, a Connector, and zero or more Overlays.  But this call to 'connect' supplied none of those things, so jsPlumb uses the default values wherever it needs to.  In this case, default values have been used for the following: 
 
 - The type and appearance of each Endpoint in the Connection. jsPlumb's default for this is the "Dot" endpoint, of radius 10, with fill color "#456".
-- The Anchors that define where the connection's Endpoints appear on each element. The jsPlumb default is "BottomCenter"- Whether or not each Endpoint can be a source or target for new Connections. The default is false.
+- The Anchors that define where the Connection's Endpoints appear on each element. The jsPlumb default is `Bottom`
+- Whether or not each Endpoint can be a source or target for new Connections. The default is false.
 - The type and appearance of the Connection's Connector. The default is a "Bezier" connector of line width 8, and color "#456".
 
 So this call will result in an 8px Bezier, colored "#456", from the bottom center of 'element1' to the bottom center of 'element2', and each Endpoint will be a 10px radius Dot Endpoint, colored "#456".
@@ -25,7 +26,7 @@ Let's beef up this call a little and tell jsPlumb what sort of Endpoints we want
     jsPlumb.connect({
     	source:"element1", 
     	target:"element2",
-    	anchors:["RightMiddle", "LeftMiddle" ],
+    	anchors:["Right", "Left" ],
     	endpoint:"Rectangle",
     	endpointStyle:{ fillStyle: "yellow" }
     });
@@ -33,9 +34,10 @@ Let's beef up this call a little and tell jsPlumb what sort of Endpoints we want
 This is what we have told jsPlumb we want this time:
 
 - **anchors** - this array tells jsPlumb where the source and target Endpoints should be located on their parent elements. In this case, we use the shorthand syntax to name one of jsPlumb's default anchors; you can also specify custom locations (see [[Anchors|anchors]]. Instead of `anchors` you can use `anchor`, if you want the source and target Endpoints to be located at the same place on their parent elements.		
-- **endpoint**  - this tells jsPlumb to use the "Rectangle" Endpoint for both the source and target of the Connection.  As with anchors, `endpoint` has a plural version that allows you to specify a different Endpoint for each end of the Connection.
+- **endpoint**  - this tells jsPlumb to use the `Rectangle` Endpoint for both the source and target of the Connection.  As with anchors, `endpoint` has a plural version that allows you to specify a different Endpoint for each end of the Connection.
 - **endpointStyle** - this is the definition of the appearance of the Endpoint you specified above.  Again, there is a plural equivalent of this that allows you to specify a different style for each end of the Connection. For more information about allowed values for this value, see [[Connector, Endpoint, Anchor &amp; Overlay definitions|basic-concepts#definitions]].
 		
+<a name="common"></a>
 ##### Reusing common settings between jsPlumb.connect calls
 A fairly common situation you will find yourself in is wanting to create a bunch of Connections that have only minor differences between them.  To support that, `jsPlumb.connect` takes an optional second argument. For example:			 
 
@@ -60,6 +62,7 @@ If you supply an element id or selector for either the source or target, jsPlumb
     	deleteEndpointsOnDetach:false 
     });
 
+<a name="detaching"></a>
 ##### Detaching Connections
 By default, connections made with `jsPlumb.connect` will be detachable via the mouse.  You can prevent this by either setting an appropriate default value:
 
@@ -97,7 +100,7 @@ One thing that happens quite often is that you have an Endpoint whose appearance
     	isTarget:true
     };
 	
-Notice there is no 'anchor' set.  Here we apply it to two elements, at a different location in each:
+Notice there is no `anchor` set.  Here we apply it to two elements, at a different location in each:
 
     jsPlumb.addEndpoint('element1', { 
         anchor:"BottomCenter" 
@@ -337,6 +340,7 @@ Here's an example code snippet for the basic use case of makeSource:
 
 Notice again that the second argument is the same as the second argument to an `addEndpoint` call.  `makeSource` is, essentially, a type of `addEndpoint` call.  In this example we have told jsPlumb that we will support dragging Connections directly from `someDiv`.  Whenever a Connection is established between `someDiv` and some other element, jsPlumb assigns an Endpoint at BottomCenter of `someDiv`, fills it yellow, and sets that Endpoint as the newly created Connection's source. 
 
+<a name="sourcefilter"></a>
 ##### Specifying drag source area
 
 Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. Why two?  The second one didn't occur to me until later. The first one will probably be discontinued at some stage.
@@ -465,14 +469,6 @@ Given that the options here are library-specific, and they are all well-document
 - **scope** - the scope of the draggable.  can only be dropped on a droppable with the same scope.  this is discussed below.
 
 For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable), [MooTools](http://mootools.net/docs/more/Drag/Drag.Move), or [YUI3](http://developer.yahoo.com/yui/3/dd) docs.	
-
-**NOTE**: there is an issue in Chrome that affects the 'cursor' argument to drag options in jQuery. See these links:
-- [http://forum.jquery.com/topic/draggable-cursor-option-does-not-work](http://forum.jquery.com/topic/draggable-cursor-option-does-not-work)
-- [http://forum.jquery.com/topic/chrome-text-select-cursor-on-drag](http://forum.jquery.com/topic/chrome-text-select-cursor-on-drag)
-
-You should put something like this at the top of your JS to avoid it (perhaps not something so drastic as a document-wide override):	
-
-    document.onselectstart = function () { return false; };
 	
 ##### Drop Options
 Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  MooTools does not have drop options like jQuery and YUI3 do; droppable functionality in MooTools is actually implemented by the Drag.Move class - the one used to initialise a draggable.  But when you setup an Endpoint in jsPlumb you should ignore that fact, and treat droppables like you would in jQuery or YUI3.  jsPlumb wires everything up for you under the hood.
