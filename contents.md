@@ -4,6 +4,7 @@
   - Required imports and basic setup
     - [[Browser Compatibility|home#browser]]
     - [[Setup|home#setup]]
+    - [[Doctype|home#doctype]]
     - [[Required Imports|home#imports]]
     - [[Initializing jsPlumb|home#initializing]]
     - [[Multiple jsPlumb Instances|home#multiple]]
