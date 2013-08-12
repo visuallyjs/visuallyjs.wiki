@@ -7,11 +7,13 @@ Note that binding `beforeDrop` (as an example) on jsPlumb itself is like a catch
 
 #### beforeDrop
 This event is fired when a new or existing connection has been dropped. Your callback is passed a JS object with these fields:
+
 - **sourceId** - the id of the source element in the connection
 - **targetId** - the id of the target element in the connection
 - **scope** - the scope of the connection
 - **connection** - the actual Connection object.  You can access the 'endpoints' array in a Connection to get the Endpoints involved in the Connection, but be aware that when a Connection is being dragged, one of these Endpoints will always be a transient Endpoint that exists only for the life of the drag. To get the Endpoint on which the Connection is being dropped, use the 'dropEndpoint' member.
 - **dropEndpoint** - this is the actual Endpoint on which the Connection is being dropped.  This **may be null**, because it will not be set if the Connection is being dropped on an element on which makeTarget has been called. 
+
 
 If you return false (or nothing) from this callback, the new Connection is aborted and removed from the UI.
 
