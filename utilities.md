@@ -10,9 +10,8 @@ Assuming you use `jsPlumb.draggable` to initialise your draggable elements, you 
 - you didn't actually use `jsPlumb.draggable` to initialise some draggable element.
 
 To force a repaint, use:
-<pre>
-jsPlumb.repaint(el, [ui])
-</pre>
+
+    jsPlumb.repaint(el, [ui])
 
 The first argument - `el` - can be a number of different datatypes:
 
@@ -24,28 +23,27 @@ The first argument - `el` - can be a number of different datatypes:
 
 #### Performance: provide the element offset
 Notice the `ui` argument?  This is an offset in the form:
-<pre>
-{ left:X, top:Y }
-</pre>
+
+    { left:X, top:Y }
+
 ...which, if provided, means that jsPlumb does not have to go and compute the offset of the element. 
 
 **Note** this is of course relevant only if you are repainting a single element. If you provide this when you're painting multiple elements, they will all be assumed to be at the given offset!
 
+
 #### Repainting everything
 
 To repaint everything:
-<pre>
-jsPlumb.repaintEverything();
-</pre>
+
+    jsPlumb.repaintEverything();
 
 
 ### Element Ids
 jsPlumb uses element ids as keys for Connections and Endpoints, so if an element id changes, jsPlumb needs to know about it.  You can either have jsPlumb do it for you:
-<pre>
-jsPlumb.setId(el, newId);
-</pre>
+
+    jsPlumb.setId(el, newId);
+
 or tell jsPlumb about it afterwards:
-<pre>
-jsPlumb.setIdChanged(oldId, newId);
-</pre>
+
+    jsPlumb.setIdChanged(oldId, newId);
 
