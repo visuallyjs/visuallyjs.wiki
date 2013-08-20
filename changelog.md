@@ -4,6 +4,7 @@ Since 1.5.1 is a minor release containing only bugfixes I'm leaving the notes fo
 
 #### Issues
 
+- **81** - Uncaught TypeError: Cannot read property 'uuid' of null
 - **83** - for connections made with makeTarget originalEvent is not set
 
 
