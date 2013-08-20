@@ -1,4 +1,13 @@
-## Changes since 1.4.1
+## Changes since 1.5.1
+
+Since 1.5.1 is a minor release containing only bugfixes I'm leaving the notes for the 1.4.1 - 1.5.0 upgrade in the wiki for now.
+
+#### Issues
+
+- **83** - for connections made with makeTarget originalEvent is not set
+
+
+## Changes between 1.4.1 and 1.5.0
 
 Release 1.5.0 contains several bugfixes and one or two minor enhancements, but the biggest change since 1.4.1 is the way jsPlumb handles inheritance internally - it has switched from a 'module pattern' architecture to a prototypal-based setup.  The module pattern is good for information hiding, but it makes objects bigger, and its far easier to leak memory with that sort of arrangement than it is with a prototypal inheritance scheme. 
 
