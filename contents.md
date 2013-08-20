@@ -1,6 +1,6 @@
 ### Contents
 
-  - [[Changes since version 1.4.1|changelog]]
+  - [[Changelog|changelog]]
   - Required imports and basic setup
     - [[Browser Compatibility|home#browser]]
     - [[Setup|home#setup]]
