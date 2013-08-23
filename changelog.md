@@ -2,9 +2,7 @@
 
 #### Backwards Compatibility
 
-- Issue 86, fixed in 1.5.2, changes the priority in which parameters are applied to
-		a connection. The documentation has always stated that source takes priority, but in fact
-		the code was the other way round, with target taking priority. Now source does take priority.
+- Issue 86, fixed in 1.5.2, changes the priority in which parameters are applied to a connection. The documentation has always stated that source takes priority, but in fact the code was the other way round, with target taking priority. Now source does take priority.
 
 #### Issues
 
