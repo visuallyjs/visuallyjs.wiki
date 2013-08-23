@@ -1,6 +1,15 @@
-## Changes since 1.5.1
+## Changes between 1.5.1 and 1.5.2
 
-Since 1.5.1 is a minor release containing only bugfixes I'm leaving the notes for the 1.4.1 - 1.5.0 upgrade in the wiki for now.
+#### Issues
+
+- **84** - jsPlumb 1.5.1 Arrow Disappears on IE8 when connector is straight
+- **85** - dragging target endpoints created by makeTarget not working
+
+#### Miscellaneous
+
+An issue that caused the SVG renderer to paint overlays before the connector was ready when the types API was used was also fixed.
+
+## Changes between 1.5.0 and 1.5.1
 
 #### Issues
 
