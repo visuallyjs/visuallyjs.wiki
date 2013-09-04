@@ -93,32 +93,29 @@ These parameters should be supplied as a String; they will be appended as-is to 
 
 SVG connections in jsPlumb consist of a parent `svg` element, inside of which there are one or more `path` elements, depending on whether or not you have specified an `outlineStyle`.  To target the path element for some connection, you need a rule like this:
 
-    svg .path {
+    svg path {
       stroke:'red'
     }
     
 Hooking this up to the custom class mechanism, you might do something like this:    
 
-<pre>
-jsPlumb.connect({
-  source:"someElement",
-  target:"someOtherElement",
-  cssClass:"redLine"
-});
-</pre>
+    jsPlumb.connect({
+        source:"someElement",
+        target:"someOtherElement",
+        cssClass:"redLine"
+    });
 
 CSS:
-<pre>
-svg .path.redLine {
-  stroke:'red';
-  stroke-width:3;
-}
-</pre>
 
-You might be thinking to yourself, why have the `svg .path` prefix to this?  In fact it is perhaps not required: it's just there to call out the fact that this is a style on an SVG connector.
+    svg.redLine path {
+        stroke:'red';
+        stroke-width:3;
+    }
+
+You might be thinking to yourself, why have the `svg` and `path` elements in this?  In fact they are  perhaps not required: they're just there to call out the fact that this is a style on an SVG connector.
 
 #### Endpoints
-SVG Endpoints created by jsPlumb consist of an `svg` parent element, inside of which there is some shape, the tag name of which depends on the type of Endpoint:
+SVG Endpoints created by jsPlumb consist of a `div`, inside of which is an `svg` parent element, inside of which there is some shape, the tag name of which depends on the type of Endpoint:
 
 <table>
   <tr><th>Endpoint Type</th><th>SVG Shape</th></tr>
@@ -128,24 +125,22 @@ SVG Endpoints created by jsPlumb consist of an `svg` parent element, inside of w
 
 So you can choose, when writing CSS rules for these, whether or not you specify the shape exactly, or just leave it up to a wildcard:
 
-<pre>
-jsPlumb.addEndpoint("someElement", {
-  cssClass:"aRedEndpoint",
-  endpoint:"Dot"
-});
-</pre>
+    jsPlumb.addEndpoint("someElement", {
+        cssClass:"aRedEndpoint",
+        endpoint:"Dot"
+    });
+
 CSS:
-<pre>
-.svg circle.aRedEndpoint {
-  fill:"red"
-}
-</pre>
+
+    .aRedEndpoint svg circle {
+        fill:"red"
+    }
+
 ...or:
-<pre>
-.svg *.aRedEndpoint {
-  fill:"red"
-}
-</pre>
+
+    .aRedEndpoint svg * {
+        fill:"red"
+    }
 
 
 For a full discussion of the properties you can configure on an SVG element via CSS, I refer you to [the SVG spec](http://www.w3.org/TR/SVG/styling.html#StylingWithCSS).
