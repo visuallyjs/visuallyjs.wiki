@@ -17,9 +17,9 @@ To bind an to event on jsPlumb itself (or a jsPlumb instance), use `jsPlumb.bind
 
 These are the events you can bind to on the jsPlumb class:
 			
-- `connection` - notification a Connection was established.
+- `connection(info, originalEvent)` - notification a Connection was established.
 
-The first argument to the callback is an object with the following properties:					
+`info` is an object with the following properties:					
     
     {
       connection 		: 	the new Connection.  you can register listeners on this etc.
@@ -29,19 +29,19 @@ The first argument to the callback is an object with the following properties:
       target		:	the target element in the Connection
       sourceEndpoint	:	the source Endpoint in the Connection
       targetEndpoint	:	the targetEndpoint in the Connection
-    }
+    } 
 
-The second argument is the original mouse event that caused the Connection, if any.
+**Note:** `jsPlumb.connect` causes this event to be fired, but there is of course no original event when a connection is established programmatically. So you can test to see if `originalEvent` is undefined to determine whether a connection was estblished using the mouse or not.
 
 All of the source/target properties are actually available inside the Connection object, but - for one of those rubbish historical reasons - are provided separately because of a vagary of the `connectionDetached` callback, which is discussed below.
 
-- `connectionDetached` - notification a Connection was detached.  
+- `connectionDetached(info, originalEvent)` - notification a Connection was detached.  
 
 As with `connection`, the first argument to the callback is an object with the following properties:					
 
     {
       connection		: 	the Connection that was detached.  
-      sourceId		:	id of the source element in the Connection <em>before it was detached</em>
+      sourceId		:	id of the source element in the Connection __before it was detached__
       targetId		:	id of the target element in the Connection before it was detached
       source		:	the source element in the Connection before it was detached
       target		:	the target element in the Connection before it was detached
@@ -49,25 +49,27 @@ As with `connection`, the first argument to the callback is an object with the f
       targetEndpoint	:	the targetEndpoint in the Connection before it was detached
     }
 
-The second argument is the original mouse event that caused the disconnection, if any. 					
-								
-As mentioned above, the `source`/`target` properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the `source`/`target` properties give you the real story.
+In the event that the Connection was new and had never been established between two Endpoints, it has a `pending` flag set on it. 
+
+The `source`/`target` properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the `source`/`target` properties give you the real story.
+
+The second argument is the original mouse event that caused the disconnection, if any. 
 				
-- `connectionDrag` - notification an existing Connection is being dragged. The callback is passed the Connection.  Note that when this event fires for a brand new Connection, the target of the Connection is a transient element that jsPlumb is using for dragging, and will be removed from the DOM when the Connection is subsequently either established or aborted.
+- `connectionDrag(connection)` - notification an existing Connection is being dragged. Note that when this event fires for a brand new Connection, the target of the Connection is a transient element that jsPlumb is using for dragging, and will be removed from the DOM when the Connection is subsequently either established or aborted.
 
-- `connectionDragStop` - notification a Connection drag has stopped. This is only fired for existing Connections. The callback is passed the Connection that was just dragged.
+- `connectionDragStop(connection)` - notification a Connection drag has stopped. This is only fired for existing Connections.
 
-- `click` - notification a Connection was clicked.  The callback is passed the Connection and the original mouse event.
+- `click(connection, originalEvent)` - notification a Connection was clicked.
 
-- `dblclick` - notification a Connection was double-clicked.  The callback is passed the Connection and the original mouse event.
+- `dblclick(connection, originalEvent)` - notification a Connection was double-clicked.
 
-- `endpointClick` - notification an Endpoint was clicked.  The callback is passed the Endpoint and the original mouse event.
+- `endpointClick(endpoint, originalEvent)` - notification an Endpoint was clicked.
 
-- `endpointDblClick` - notification an Endpoint was double-clicked.  The callback is passed the Endpoint and the original mouse event.
+- `endpointDblClick(endpoint, originalEvent)` - notification an Endpoint was double-clicked.
 
-- `contextmenu` - a right-click on some given component.  jsPlumb will report right clicks on both Connections and Endpoints; the callback is passed the component that received the right-click.				
+- `contextmenu(component, originalEvent)` - a right-click on some given component.  jsPlumb will report right clicks on both Connections and Endpoints.
 
-- `beforeDrop` This event is fired when a new or existing connection has been dropped. Your callback is passed a JS object with these fields:
+- `beforeDrop(info)` This event is fired when a new or existing connection has been dropped. Your callback is passed a JS object with these fields:
 					<ul>
 						<li><strong>sourceId</strong> - the id of the source element in the connection</li>
 						<li><strong>targetId</strong> - the id of the target element in the connection</li>
@@ -78,7 +80,7 @@ As mentioned above, the `source`/`target` properties are provided separately fro
 
 If you return false (or nothing) from this callback, the new Connection is aborted and removed from the UI.						
 				
-- `beforeDetach` This event is fired when a Connection is about to be detached, for whatever reason. Your callback function is passed the Connection that the user has just detached. Returning false from this interceptor aborts the Connection detach.
+- `beforeDetach(connection)` This event is fired when a Connection is about to be detached, for whatever reason. Your callback function is passed the Connection that the user has just detached. Returning false from this interceptor aborts the Connection detach.
 
 <a name="connectionEvents"></a>
 ### Connection Events
@@ -91,13 +93,19 @@ To bind to an event on a Connection, you also use the `bind` method:
 
 These are the Connection events to which you can bind a listener:
 
-- `click` - notification a Connection was clicked.  The callback is passed the Connection and the original mouse event.          
-- `dblclick` - notification a Connection was double-clicked.  The callback is passed the Connection and the original mouse event.             
-- `contextmenu` - a right-click on the Connection. The callback is passed the Connection and the original event.
-- `mouseenter` - notification the mouse entered the Connection's path.  The callback is passed the Connection and the original mouse event.
-- `mouseexit` - notification the mouse exited the Connection's.  The callback is passed the Connection and the original mouse event.
-- `mousedown` - notification the mouse button was pressed on the Connection's path.  The callback is passed the Connection and the original mouse event.
-- `mouseup` - notification the mouse button was released on the Connection's path.  The callback is passed the Connection and the original mouse event.
+- `click(connection, originalEvent)` - notification a Connection was clicked.
+                                     
+- `dblclick(connection, originalEvent)` - notification a Connection was double-clicked.
+                                         
+- `contextmenu(connection, originalEvent)` - a right-click on the Connection.
+                                            
+- `mouseenter(connection, originalEvent)` - notification the mouse entered the Connection's path.
+                                           
+- `mouseexit(connection, originalEvent)` - notification the mouse exited the Connection's path.
+                                          
+- `mousedown(connection, originalEvent)` - notification the mouse button was pressed on the Connection's path.
+                                         
+- `mouseup(connection, originalEvent)` - notification the mouse button was released on the Connection's path.
 
 <a name="endpointEvents"></a>
 ### Endpoint Events
@@ -110,14 +118,25 @@ To bind to an event on a Endpoint, you again use the `bind` method:
 
 These are the Endpoint events to which you can bind a listener:
 
-- `click` - notification an Endpoint was clicked.  The callback is passed the Endpoint and the original mouse event.
-- `dblclick` - notification an Endpoint was double-clicked.  The callback is passed the Endpoint and the original mouse event.</li>
-- `contextmenu` - a right-click on the Endpoint. The callback is passed the Endpoint and the original event.
-- `mouseenter` - notification the mouse entered the Endpoint.  The callback is passed the Endpoint and the original mouse event.
-- `mouseexit` - notification the mouse exited the Endpoint.  The callback is passed the Endpoint and the original mouse event.
-- `mousedown` - notification the mouse button was pressed on the Endpoint.  The callback is passed the Connection and the original mouse event.
-- `mouseup` - notification the mouse button was released on the Endpoint.  The callback is passed the Connection and the original mouse event.
-- `maxConnections` - notification the user tried to drop a Connection on an Endpoint that already has the maximum number of Connections.  The callback is passed as first argument an object literal containing the Endpoint, the Connection the user tried to drop, and the value of maxConnections for the Endpoint, and as second argument the original mouse event.
+- `click(endpoint, originalEvent)` - notification an Endpoint was clicked.
+           
+- `dblclick(endpoint, originalEvent)` - notification an Endpoint was double-clicked.
+                                      
+- `contextmenu(endpoint, originalEvent)` - a right-click on the Endpoint.
+                                        
+- `mouseenter(endpoint, originalEvent)` - notification the mouse entered the Endpoint.
+                                      
+- `mouseexit(endpoint, originalEvent)` - notification the mouse exited the Endpoint.
+                                      
+- `mousedown(endpoint, originalEvent)` - notification the mouse button was pressed on the Endpoint.
+                                      
+- `mouseup(endpoint, originalEvent)` - notification the mouse button was released on the Endpoint.
+                                    
+- `maxConnections(info, originalEvent)` - notification the user tried to drop a Connection on an Endpoint that already has the maximum number of Connections.  `info` is an object literal containing these values:
+                         
+    - **endpoint** : Endpoint on which the Connection was dropped
+    - **connection** : The Connection the user tried to drop
+    - **maxConnections** : The value of `maxConnections` for the Endpoint
                    
 <a name="overlayEvents"></a>
 ### Overlay Events
