@@ -94,7 +94,7 @@ These parameters should be supplied as a String; they will be appended as-is to 
 SVG connections in jsPlumb consist of a parent `svg` element, inside of which there are one or more `path` elements, depending on whether or not you have specified an `outlineStyle`.  To target the path element for some connection, you need a rule like this:
 
     svg path {
-      stroke:'red'
+      stroke:red;
     }
     
 Hooking this up to the custom class mechanism, you might do something like this:    
@@ -108,7 +108,7 @@ Hooking this up to the custom class mechanism, you might do something like this:
 CSS:
 
     svg.redLine path {
-        stroke:'red';
+        stroke:red;
         stroke-width:3;
     }
 
@@ -133,13 +133,15 @@ So you can choose, when writing CSS rules for these, whether or not you specify 
 CSS:
 
     .aRedEndpoint svg circle {
-        fill:"red"
+        fill:red;
+        stroke:yellow;
     }
 
 ...or:
 
     .aRedEndpoint svg * {
-        fill:"red"
+        fill:red;
+        stroke:yellow;
     }
 
 
