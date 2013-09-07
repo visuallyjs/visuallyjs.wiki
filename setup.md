@@ -268,7 +268,9 @@ jsPlumb takes nesting into account when handling draggable elements. For example
 Now when you drag `container`, jsPlumb will have noticed that there are nested elements that have Connections, and they will be updated.  Note that the order of operations is not important here: if `container` was already draggable when you connected one of its children to something, you would get the same result.
 
 ###### Nested Element offsets
-For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.        
+For performance reasons, jsPlumb caches the offset of each nested element relative to its draggable ancestor. If you make changes to the draggable ancestor that will have resulted in the offset of one or more nested elements changing, you need to tell jsPlumb about it, using the `recalculateOffsets` function.       
+
+This does not apply, though, if you are dragging nested children.  In that case, jsPlumb automatically updates the child offsets after draggings ends - if you used `jsPlumb.draggable` to configure the child elements as draggable.
 
 
 Consider the example from before, but with a change to the markup after initializing everything:            
