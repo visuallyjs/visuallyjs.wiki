@@ -36,7 +36,7 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 ### Setup
 
 <a name="doctype"></a>
-#### Doctype
+### Doctype
 ###### text/html
 If you're serving your pages with content type `text/html`, as most people are, then you should use this doctype:
 
@@ -53,7 +53,7 @@ If you're serving `application/xhtml+xml` then you need to include the VML names
 Don't forget that in IE<9, XHTML is not supported.  
 
 <a name="imports"></a>
-#### Required Imports
+### Required Imports
 ##### jQuery
 - jQuery 1.3.x or higher. jsPlumb has been tested with everything up to 2.x.
 - jQuery UI 1.7.x or higher (if you wish to support drag and drop). Always remember to check that the versions of jQuery and jQuery UI you are using are compatible.
@@ -90,7 +90,7 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
 YUI supports touch events out of the box.
 
 <a name="initializing"></a>
-#### Initializing jsPlumb
+### Initializing jsPlumb
 
 You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  To handle this, you should bind to the `ready` event on jsPlumb (or the instance of jsPlumb you are working with):			
 
@@ -111,7 +111,7 @@ There's a helper method that can save you a few precious characters:
 If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
 <a name="multiple"></a>
-#### Multiple jsPlumb instances
+### Multiple jsPlumb instances
 jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
 
     var firstInstance = jsPlumb.getInstance();
@@ -147,10 +147,10 @@ The variable `firstInstance` can now be treated exactly as you would treat the `
     secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
 
 <a name="ids"></a>
-#### Element Ids
+### Element Ids
 jsPlumb uses the `id` attribute of any element with which it interacts. If `id` is not set, jsPlumb will create an id for the element. It is recommended that you set appropriate ids for the elements in your UI yourself.
 
-##### Changing Element Id
+#### Changing Element Id
 Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if an element id changes. There are two methods to help you do this:
 
 - `jsPlumb.setId(el, newId)` Use this if you want jsPlumb to take care of changing the id in the DOM. It will do so, and then update its references accordingly.
@@ -158,7 +158,7 @@ Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if a
 - `jsPlumb.setIdChanged(oldId, newId)`  Use this if you have already changed the element's ID, and you just want jsPlumb to update its references.
 
 <a name="zindex"></a>
-#### Z-index Considerations
+### Z-index Considerations
 You need to pay attention to the z-indices of the various parts of your UI when using jsPlumb, in particular to ensure that the elements that jsPlumb adds to the DOM do not overlay other parts of the interface. 
 
 jsPlumb adds an element to the DOM for each Endpoint, Connector and Overlay. So for a connection having visible Endpoints at each end and a label in the middle, jsPlumb adds four elements to the DOM.  The actual elements it adds depend on the renderer in use (Canvas/SVG/VML).			
@@ -175,7 +175,7 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
 In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]]            
 
 <a name="container"></a>
-#### Where does jsPlumb add elements?  	
+### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
 		
 Early versions of jsPlumb added everything to the end of the **body** element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
@@ -223,7 +223,7 @@ now 'e0' and 'e1' have the same parent - the **body** element.
 
 You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
 
-It is recommended that you do this.
+**It is recommended** that you do this.
 
 Some examples:
 		
@@ -252,7 +252,7 @@ jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
 </pre>
 
 <a name="dragging"></a>
-#### Element Dragging
+### Element Dragging
 A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable`:
 
     jsPlumb.draggable("elementId");
