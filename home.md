@@ -306,7 +306,7 @@ Consider the example from before, but with a change to the markup after initiali
       <div class="childType2"></div>
     <div>
 
-...and then you connect one of those child divs to something, and make "container" draggable:
+Connect a child div to some element and make it draggable:
 
     jsPlumb.connect({
       source:$("#container .childType1"),
