@@ -172,7 +172,7 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
   <tr><td>Overlay</td><td>_jsPlumb_overlay</td></tr>
 </table>            
                             
-In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]]            
+In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]].            
 
 <a name="container"></a>
 ### Where does jsPlumb add elements?  	
