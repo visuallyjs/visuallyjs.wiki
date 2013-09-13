@@ -315,11 +315,13 @@ Connect a child div to some element and make it draggable:
 
     jsPlumb.draggable("container");
 
-    ...
+Now if you manipulate the DOM in such a way that the internal layout of the `container` node is changed, you need to tell jsPlumb:    
 
     $("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
     jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
     // you can also use a selector, eg $("#container")
+    
+**Note** in this example, one of the child divs was made draggable. jsPlumb automatically recalculates internal offsets after dragging stops in that case - you do not need to call it yourself.    
     
 <a name="dragSelection"></a>
 ### Selection while dragging
