@@ -16,6 +16,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Required Imports](#imports)
   - [Initializing jsPlumb](#initializing)
   - [Multiple jsPlumb Instances](#multiple)
+  - [Element Ids](#ids)
   - [Z-Index Considerations](#zindex)
   - [Where does jsPlumb add elements?](#container)
   - [Dragging](#dragging)
@@ -145,6 +146,16 @@ The variable `firstInstance` can now be treated exactly as you would treat the `
     
     secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
 
+<a name="ids"></a>
+#### Element Ids
+jsPlumb uses the `id` attribute of any element with which it interacts. If `id` is not set, jsPlumb will create an id for the element. It is recommended that you set appropriate ids for the elements in your UI yourself.
+
+##### Changing Element Id
+Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if an element id changes. There are two methods to help you do this:
+
+- `jsPlumb.setId(el, newId)` Use this if you want jsPlumb to take care of changing the id in the DOM. It will do so, and then update its references accordingly.
+                     
+- `jsPlumb.setIdChanged(oldId, newId)`  Use this if you have already changed the element's ID, and you just want jsPlumb to update its references.
 
 <a name="zindex"></a>
 #### Z-index Considerations
@@ -321,7 +332,7 @@ Now if you manipulate the DOM in such a way that the internal layout of the `con
     jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
     // you can also use a selector, eg $("#container")
     
-**Note** in this example, one of the child divs was made draggable. jsPlumb automatically recalculates internal offsets after dragging stops in that case - you do not need to call it yourself.    
+**Note** in this example, one of the child divs was made draggable. jsPlumb automatically recalculates internal offsets after dragging stops in that case - you do not need to call it yourself.  
     
 <a name="dragSelection"></a>
 ### Selection while dragging
