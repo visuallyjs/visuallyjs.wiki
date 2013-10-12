@@ -1,3 +1,40 @@
+## Changes between 1.5.2 and 1.5.3
+
+#### Backwards Compatibility
+
+- The fix for issue 112 involved making a change to the circumstances under which a `connectionDetached` event is fired.
+
+#### Issues
+
+- **77** - Endpoint types should support Anchor parameter         
+- **88** - reinstate labelStyle parameter on Label overlay.
+- **90** - overlay setVisible not working (SVG/VML)
+- **95** - Nested element positions not updated
+- **100** - add setParent function
+- **101** - JS error when detaching connection during connection callback
+- **103** - IE8: connector hide does not hide overlays or background lines
+- **107** - remove the necessity to set isSource/isTarget in order to make an endpoint draggable
+- **108** - strange anchor orientation behaviour
+- **109** - Dropping new connections on overlapping elements leads to crash after connection is deleted
+- **111** - Absolute positioned arrow in wrong location
+- **112** - Deleting a connection after changing its source endpoint causes failure.
+- **113** - IE8 - state machine - loops are not displayed
+
+#### New Functionality
+- A setParent function was added. jsPlumb changes the parent of some element and updates its internal references accordingly (issue 100).
+- Endpoint types now support the anchor parameter (issue 77)
+- The `labelStyle` parameter on Label overlays has made a comeback (issue 88). The argument went along the lines of it being useful if you wanted to programmatically generate a label style.
+- jsPlumb now automatically updates the internal offsets of some element that has draggable children (obviating the need for you to call `recalculateOffsets` yourself).
+- When making a programmatic connection to an endpoint that was not marked `isSource:true` or `isTarget:true`, if the connection is detachable then the endpoint is made draggable, in order to allow users to drag the connection to detach it. Connections dragged off of source or target endpoints in this way can be dropped back onto their original endpoint or onto other endpoints with the same scope, but you cannot subsequently drag a new connection from an endpoint that has been made draggable by this method.
+
+
+#### Miscellaneous
+
+- An issue was fixed that was preventing the ability to supply a dynamic anchor with parameters, eg
+
+    `[ [ [ 1,0,0,1], [1,1,1,1] ], { selector:function() { ... } } ]`
+
+
 ## Changes between 1.5.1 and 1.5.2
 
 #### Backwards Compatibility
