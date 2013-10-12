@@ -2,8 +2,6 @@
 
 jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Grunt](https://github.com/gruntjs/grunt).  
 
-__Note__ `node_modules` is currently checked in to the jsPlumb project. It's not standard practice to do so, but I made some changes to JSDoc for which I issued a PR but have heard nothing from the author, so I have checked all of the modules in.
-
 
 ### Building jsPlumb
 
@@ -16,7 +14,7 @@ The output is written into `./dist`. Subsequent builds will overwrite the conten
 
 ### Building Custom Versions
 
-1.5.0 introduces the ability to build custom versions of jsPlumb, omitting connectors or renderers you do not need.  This does not, admittedly, save you a huge amount; future releases will take this ability a step further and allow you, for instance, to leave out the whole `makeTarget`/`makeSource` module, should you wish to.
+1.5.0 introduced the ability to build custom versions of jsPlumb, omitting connectors or renderers you do not need.  This does not, admittedly, save you a huge amount; future releases will take this ability a step further and allow you, for instance, to leave out the whole `makeTarget`/`makeSource` module, should you wish to.
 
 Say you want to leave out the Canvas renderer, for example. You would do this:
 
