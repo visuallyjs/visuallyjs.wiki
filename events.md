@@ -2,6 +2,9 @@
 jsPlumb supports binding to several different events on Connections, Endpoints and Overlays, and also on the jsPlumb object itself.  
 
 - [jsPlumb Events](#jsPlumbEvents)
+      - [connection](#evt-connection)
+      - [connectionDetached](#evt-connection-detached)
+      - [connectionMoved](#evt-connection-moved)
 - [Connection Events](#connectionEvents)
 - [Endpoint Events](#endpointEvents)
 - [Overlay Events](#overlayEvents)
@@ -16,60 +19,95 @@ To bind an to event on jsPlumb itself (or a jsPlumb instance), use `jsPlumb.bind
     });
 
 These are the events you can bind to on the jsPlumb class:
-			
-- `connection(info, originalEvent)` - notification a Connection was established.
+
+<a name="evt-connection"></a>
+##### connection(info, originalEvent)
+Notification a Connection was established.
 
 `info` is an object with the following properties:					
-    
-    {
-      connection 		: 	the new Connection.  you can register listeners on this etc.
-      sourceId 		:	id of the source element in the Connection
-      targetId		:	id of the target element in the Connection
-      source		:	the source element in the Connection
-      target		:	the target element in the Connection
-      sourceEndpoint	:	the source Endpoint in the Connection
-      targetEndpoint	:	the targetEndpoint in the Connection
-    } 
+    <ul>
+      <li><strong>connection</strong> - 	the new Connection.  you can register listeners on this etc.</li>
+      <li><strong>sourceId</strong> -	id of the source element in the Connection</li>
+      <li><strong>targetId</strong> -	id of the target element in the Connection</li>
+      <li><strong>source</strong> -	the source element in the Connection</li>
+      <li><strong>target</strong> -	the target element in the Connection</li>
+      <li><strong>sourceEndpoint</strong> -	the source Endpoint in the Connection</li>
+      <li><strong>targetEndpoint</strong> -	the targetEndpoint in the Connection</li>
+    </ul>
 
 **Note:** `jsPlumb.connect` causes this event to be fired, but there is of course no original event when a connection is established programmatically. So you can test to see if `originalEvent` is undefined to determine whether a connection was estblished using the mouse or not.
 
 All of the source/target properties are actually available inside the Connection object, but - for one of those rubbish historical reasons - are provided separately because of a vagary of the `connectionDetached` callback, which is discussed below.
 
-- `connectionDetached(info, originalEvent)` - notification a Connection was detached.  
+<a name="evt-connection-detached"></a>
+##### connectionDetached(info, originalEvent)
+Notification a Connection was detached.  
 
 As with `connection`, the first argument to the callback is an object with the following properties:					
 
-    {
-      connection		: 	the Connection that was detached.  
-      sourceId		:	id of the source element in the Connection __before it was detached__
-      targetId		:	id of the target element in the Connection before it was detached
-      source		:	the source element in the Connection before it was detached
-      target		:	the target element in the Connection before it was detached
-      sourceEndpoint	:	the source Endpoint in the Connection before it was detached
-      targetEndpoint	:	the targetEndpoint in the Connection before it was detached
-    }
+  <ul>
+      <li><strong>connection</strong> - the Connection that was detached.</li>
+      <li><strong>sourceId</strong> - id of the source element in the Connection _before_ it was detached</li>
+      <li><strong>targetId</strong> -	id of the target element in the Connection before it was detached</li>
+      <li><strong>source</strong> -	the source element in the Connection before it was detached</li>
+      <li><strong>target</strong> -	the target element in the Connection before it was detached</li>
+      <li><strong>sourceEndpoint</strong> -	the source Endpoint in the Connection before it was detached</li>
+      <li><strong>targetEndpoint</strong> -	the targetEndpoint in the Connection before it was detached</li>
+  </ul>
 
 In the event that the Connection was new and had never been established between two Endpoints, it has a `pending` flag set on it. 
 
 The `source`/`target` properties are provided separately from the Connection, because this event is fired whenever a Connection is either detached and abandoned, or detached from some Endpoint and attached to another.  In the latter case, the Connection that is passed to this callback is in an indeterminate state (that is, the Endpoints are still in the state they are in when dragging, and do not reflect static reality), and so the `source`/`target` properties give you the real story.
 
 The second argument is the original mouse event that caused the disconnection, if any. 
-				
-- `connectionDrag(connection)` - notification an existing Connection is being dragged. Note that when this event fires for a brand new Connection, the target of the Connection is a transient element that jsPlumb is using for dragging, and will be removed from the DOM when the Connection is subsequently either established or aborted.
 
-- `connectionDragStop(connection)` - notification a Connection drag has stopped. This is only fired for existing Connections.
+<a name="evt-connection-moved"></a>
+##### connectionMoved(info, originalEvent)
+Notification that an existing connection's source or target endpoint was dragged to some new location. `info` contains the following properties:
+    <ul>
+        <li><strong>index</strong> - 0 for source endpoint, 1 for target endpoint</li>
+        <li><strong>originalSourceId</strong> - id of connection source element before move</li>
+        <li><strong>newSourceId</strong> - id of connection source element after move</li>
+        <li><strong>originalTargetId</strong> id of connection target before move</li>
+        <li><strong>newTargetId</strong> - id of connection target after move</li>
+        <li><strong>originalSourceEndpoint</strong> - source endpoint before move</li>
+        <li><strong>newSourceEndpoint</strong> - source endpoint after move</li>
+        <li><strong>originalTargetEndpoint</strong> - target endpoint before move</li>
+        <li><strong>newTargetEndpoint</strong> - target endpoint after move</li>
+    </ul>
 
-- `click(connection, originalEvent)` - notification a Connection was clicked.
+	
+<a name="evt-connection-drag"></a>
+##### connectionDrag(connection)
+Notification an existing Connection is being dragged. Note that when this event fires for a brand new Connection, the target of the Connection is a transient element that jsPlumb is using for dragging, and will be removed from the DOM when the Connection is subsequently either established or aborted.
 
-- `dblclick(connection, originalEvent)` - notification a Connection was double-clicked.
+<a name="evt-connection-drag-stop"></a>
+##### connectionDragStop(connection)
+Notification a Connection drag has stopped. This is only fired for existing Connections.
 
-- `endpointClick(endpoint, originalEvent)` - notification an Endpoint was clicked.
+<a name="evt-click"></a>
+##### click(connection, originalEvent)
+Notification a Connection was clicked.
 
-- `endpointDblClick(endpoint, originalEvent)` - notification an Endpoint was double-clicked.
+<a name="evt-dblclick"></a>
+##### dblclick(connection, originalEvent)
+Notification a Connection was double-clicked.
 
-- `contextmenu(component, originalEvent)` - a right-click on some given component.  jsPlumb will report right clicks on both Connections and Endpoints.
+<a name="evt-endpoint-click"></a>
+##### endpointClick(endpoint, originalEvent)
+Notification an Endpoint was clicked.
 
-- `beforeDrop(info)` This event is fired when a new or existing connection has been dropped. Your callback is passed a JS object with these fields:
+<a name="evt-endpoint-dblclick"></a>
+##### endpointDblClick(endpoint, originalEvent)
+Notification an Endpoint was double-clicked.
+
+<a name="evt-contextmenu"></a>
+##### contextmenu(component, originalEvent)
+A right-click on some given component.  jsPlumb will report right clicks on both Connections and Endpoints.
+
+<a name="evt-beforedrop"></a>
+##### beforeDrop(info)
+This event is fired when a new or existing connection has been dropped. `info` contains the following properties:
 					<ul>
 						<li><strong>sourceId</strong> - the id of the source element in the connection</li>
 						<li><strong>targetId</strong> - the id of the target element in the connection</li>
@@ -80,7 +118,9 @@ The second argument is the original mouse event that caused the disconnection, i
 
 If you return false (or nothing) from this callback, the new Connection is aborted and removed from the UI.						
 				
-- `beforeDetach(connection)` This event is fired when a Connection is about to be detached, for whatever reason. Your callback function is passed the Connection that the user has just detached. Returning false from this interceptor aborts the Connection detach.
+<a name="evt-beforedetach"></a>        
+##### beforeDetach(connection)
+This event is fired when a Connection is about to be detached, for whatever reason. Your callback function is passed the Connection that the user has just detached. Returning false from this interceptor aborts the Connection detach.
 
 <a name="connectionEvents"></a>
 ### Connection Events
