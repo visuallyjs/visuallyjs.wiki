@@ -16,6 +16,7 @@ Overlays are UI elements that are painted onto Connections, such as Labels or Ar
 <a name="intro"></a>
 ### Introduction
 jsPlumb comes with five types of Overlays:
+
 - **Arrow** - a configurable arrow that is painted at some point along the connector.  You can control the length and width of the Arrow, the 'foldback' point - a point the tail points fold back into, and the direction (allowed values are 1 and -1; 1 is the default and means point in the direction of the connection)
 - **Label** - a configurable label that is painted at some point along the connector.
 - **PlainArrow** - an Arrow shaped as a triangle, with no foldback.
@@ -153,13 +154,13 @@ Provides a text label to decorate Connectors with.  The available constructor ar
 
 - **label** - The text to display.  You can provide a function here instead of plain text: it is passed the Connection as an argument, and it should return a String.
 - **cssClass** - Optional css class to use for the Label.  This is now preferred over using the `labelStyle` parameter.
-- **labelStyle** - (deprecated, use cssClass instead) Optional arguments for the label's appearance.  Valid entries in this JS object are:
-  - font - a font string in a format suitable for the Canvas element
-  - fillStyle - the color to fill the label's background with. Optional.
-  - color - the color of the label's text. Optional.
-  - padding - optional padding for the label. This is expressed as a proportion of the width of the label, not in pixels or ems.
-  - borderWidth - optional width in pixels for the label's border. Defaults to 0.
-  - borderStyle - optional. The color to paint the border, if there is one.
+- **labelStyle** - Optional arguments for the label's appearance.  Valid entries in this JS object are:
+  - **font** - a font string in a format suitable for the Canvas element
+  - **fillStyle** - the color to fill the label's background with. Optional.
+  - **color** - the color of the label's text. Optional.
+  - **padding** - optional padding for the label. This is expressed as a proportion of the width of the label, not in pixels or ems.
+  - **borderWidth** - optional width in pixels for the label's border. Defaults to 0.
+  - **borderStyle** - optional. The color to paint the border, if there is one.
 - **location** - As for Arrow Overlay.  Where, either proportionally from 0 to 1 inclusive, or as an absolute offset from either source or target, the label should appear.
 
 The Label overlay offers two methods - `getLabel` and `setLabel` - for accessing/manipulating its content dynamically:
@@ -212,7 +213,7 @@ These methods support passing in a Function instead of a String, and jsPlumb wil
 
 <a name="type-custom"></a>
 ###### Custom
-The Custom Overlay allows you to create your own Overlays, which jsPlumb will position for you.  You need to implement one method - `create(component)` -which is passed the component on which the Overlay is located as an argument, and which returns either a DOM element or a valid selector from the underlying library:
+The Custom Overlay allows you to create your own Overlays, which jsPlumb will position for you.  You need to implement one method - `create(component)` - which is passed the component on which the Overlay is located as an argument, and which returns either a DOM element or a valid selector from the underlying library:
 
 <pre>
 var conn = jsPlumb.connect({
