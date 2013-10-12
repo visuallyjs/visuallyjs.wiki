@@ -32,11 +32,13 @@ The Bezier connector.
 Contains library-specific helper methods.  jsPlumb ships with three of these - one each for jQuery, MooTools and YUI3. See below for information on how to create a new library implementation.
 - **jsBezier-0.X-min.js**
 These are the Bezier curve functions; they are maintained in a separate project called [jsBezier](https://github.com/sporritt/jsBezier).
+- **jsplumb-geom-0.x.js**
+Various geometry functions used by jsPlumb that were extracted to a [separate project](https://github.com/sporritt/jsplumb-geom) because they might be useful for other people.
 
 These files are packaged together to form the scripts that people use, of which there are two for each supported library:
 
-  - **jquery.jsPlumb-1.5.0.js**
-  - **jquery.jsPlumb-1.5.0-min.js**
+  - **jquery.jsPlumb-1.5.3.js**
+  - **jquery.jsPlumb-1.5.3-min.js**
 
 
 Instructions for running a build can be found [here](Build).
