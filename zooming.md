@@ -20,11 +20,11 @@ Let's say we have some `div` called `drawing`, and we're going to use that as th
 Now to set the zoom to 0.75, say, we change the `transform` property accordingly. Remember that `transform` is one of those properties that have several vendor prefix versions, so there are several ways to do what I've got here, and, given that you're probably a computer programmer, you've most likely got a favourite.  But anyway, here's something.
 
     $("#drawing").css({
-        "-webkit-transform","scale(0.75)",
-        "-moz-transform","scale(0.75)",
-        "-ms-transform","scale(0.75)",
-        "-o-transform","scale(0.75)",
-        "transform","scale(0.75)"
+        "-webkit-transform":"scale(0.75)",
+        "-moz-transform":"scale(0.75)",
+        "-ms-transform":"scale(0.75)",
+        "-o-transform":"scale(0.75)",
+        "transform":"scale(0.75)"
     });
     
 #### jsPlumb.setZoom
