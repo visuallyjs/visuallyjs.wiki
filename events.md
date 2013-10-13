@@ -2,17 +2,18 @@
 jsPlumb supports binding to several different events on Connections, Endpoints and Overlays, and also on the jsPlumb object itself.  
 
 - [jsPlumb Events](#jsPlumbEvents)
-
-      - [connection](#evt-connection)
-      - [connectionDetached](#evt-connection-detached)
-      - [connectionMoved](#evt-connection-moved)
-      - [click](#evt-click)
-      - [dblclick](#evt-dlbclick)
-      - [endpointClick](#evt-endpoint-click)
-      - [endpointDblClick](#evt-endpoint-dblclick)
-      - [contextmenu](#evt-contextmenu)
-      - [beforeDrop](#evt-beforedrop)
-      - [beforeDetach](#evt-beforedetach)
+<ul>
+      <li>[connection](#evt-connection)</li>
+      <li>[connectionDetached](#evt-connection-detached)</li>
+      <li>[connectionMoved](#evt-connection-moved)</li>
+      <li>[click](#evt-click)</li>
+      <li>[dblclick](#evt-dlbclick)</li>
+      <li>[endpointClick](#evt-endpoint-click)</li>
+      <li>[endpointDblClick](#evt-endpoint-dblclick)</li>
+      <li>[contextmenu](#evt-contextmenu)</li>
+      <li>[beforeDrop](#evt-beforedrop)</li>
+      <li>[beforeDetach](#evt-beforedetach)</li>
+</ul>
 - [Connection Events](#connectionEvents)
 - [Endpoint Events](#endpointEvents)
 - [Overlay Events](#overlayEvents)
