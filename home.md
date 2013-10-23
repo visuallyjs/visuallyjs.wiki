@@ -97,13 +97,14 @@ YUI supports touch events out of the box.
 You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  To handle this, you should bind to the `ready` event on jsPlumb (or the instance of jsPlumb you are working with):			
 
 ```javascript
-  jsPlumb.bind("ready", function() {
-    ...			
-    // your jsPlumb related init code goes here
-    ...
-  });
+jsPlumb.bind("ready", function() {
+  ...			
+  // your jsPlumb related init code goes here
+  ...
+});
 ```    
-	
+
+
 There's a helper method that can save you a few precious characters:
 
 ```javascript
@@ -112,9 +113,9 @@ jsPlumb.ready(function() {
     // your jsPlumb related init code goes here
     ...
 });
-
 ```    
-		
+
+
 If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
 <a name="multiple"></a>
