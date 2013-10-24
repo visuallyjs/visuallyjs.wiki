@@ -1,4 +1,19 @@
-## Changes between 1.5.2 and 1.5.3
+
+## 1.5.4
+
+### Changes between 1.5.3 and 1.5.4
+
+#### Issues
+- **105** - Blank endpoint cleanup fails
+- **116** - Assign anchors wont connect
+- **117** - Assign anchors fail on source
+
+#### New Functionality
+
+- `"Assign"` anchors now work with the makeSource method.
+
+## 1.5.3
+### Changes between 1.5.2 and 1.5.3
 
 #### Backwards Compatibility
 
@@ -36,7 +51,8 @@
     `[ [ [ 1,0,0,1], [1,1,1,1] ], { selector:function() { ... } } ]`
 
 
-## Changes between 1.5.1 and 1.5.2
+## 1.5.2
+### Changes between 1.5.1 and 1.5.2
 
 #### Backwards Compatibility
 
@@ -52,7 +68,8 @@
 
 - An issue that caused the SVG renderer to paint overlays before the connector was ready when the types API was used was also fixed.
 
-## Changes between 1.5.0 and 1.5.1
+## 1.5.1
+### Changes between 1.5.0 and 1.5.1
 
 #### Issues
 
@@ -60,8 +77,8 @@
 - **82** - Blank endpoint doesn't cleanup properly
 - **83** - for connections made with makeTarget originalEvent is not set
 
-
-## Changes between 1.4.1 and 1.5.0
+## 1.5.0
+### Changes between 1.4.1 and 1.5.0
 
 Release 1.5.0 contains several bugfixes and one or two minor enhancements, but the biggest change since 1.4.1 is the way jsPlumb handles inheritance internally - it has switched from a 'module pattern' architecture to a prototypal-based setup.  The module pattern is good for information hiding, but it makes objects bigger, and its far easier to leak memory with that sort of arrangement than it is with a prototypal inheritance scheme. 
 
