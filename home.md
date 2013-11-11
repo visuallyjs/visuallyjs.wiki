@@ -289,6 +289,20 @@ jsPlumb.draggable($(".someClass"));
 
 This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
 
+##### Required CSS
+
+You must set `position:absolute` on elements that you intend to be draggable.  The reasoning for this is that all libraries implement dragging by manipulating the `left` and `top` properties of some element's `style` attribute.
+
+When you position an element `absolute`, these `left`/`top` values are taken to mean _with respect to the origin of this element's offsetParent_, and the `offsetParent` is the first ancestor of the element that has `position:relative` set on it, or the body if no such ancestor is found.
+
+When you position an element `relative`, the `left`/`top` values are taken to mean _move the element from its normal position by these amounts_, where _normal position_ is dependent on document flow. You might have a test case or two in which relative positioning appears to work; for each of these you could create several others where it does not. 
+
+You cannot trust relative positioning with dragging, and, despite popular opinion, jQuery's draggable method does not "work" with it at all, it just might seem to at times.
+
+
+##### Container CSS
+A further consideration is that if you are using the `Container` concept - and I strongly suggest that you do - then the container you choose should have `position:relative` set on it, because it is the origin of that element that jsPlumb will use to compute the placement of the artefacts it adds to the DOM.
+
 ##### Drag Containment
 A common request is for the ability to contain the area within which an element may be dragged. For jQuery this is as simple as providing a `containment` parameter:
 
