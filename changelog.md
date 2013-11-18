@@ -7,10 +7,18 @@
 - **105** - Blank endpoint cleanup fails
 - **116** - Assign anchors wont connect
 - **117** - Assign anchors fail on source
+- **127** - Docs on making elements draggable should note required CSS
+- **128** - expose original event on `connectionDragStop` callback
+- **129** - connection event fired twice by makeTarget with parent option.
 
 #### New Functionality
 
-- `"Assign"` anchors now work with the makeSource method.
+- `"Assign"` anchors now work with the `makeSource` method.
+- The `connectionDragStop` event now supplies the original event as the second argument to the callback function.
+
+#### Miscellaneous
+
+  - fixed an issue causing SVG gradients to fail when a BASE tag is present in the document.
 
 ## 1.5.3
 ### Changes between 1.5.2 and 1.5.3
