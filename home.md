@@ -236,7 +236,7 @@ In general, the default behaviour means that you cannot do things like this:
       e1 = jsPlumb.addEndpoint("container1");
   jsPlumb.connect({ source:e0, target:e1 });
 </script>
-```    
+```
 	
 now 'e0' and 'e1' have the same parent - the **body** element. 
 				 
