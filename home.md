@@ -103,9 +103,9 @@ You should not start making calls to jsPlumb until the DOM has been initialized 
 
 ```javascript
 jsPlumb.bind("ready", function() {
-  ...			
+  ...  			
   // your jsPlumb related init code goes here
-  ...
+  ...  
 });
 ```
 
@@ -118,7 +118,7 @@ jsPlumb.ready(function() {
     // your jsPlumb related init code goes here
     ...
 });
-```    
+```
 
 If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
