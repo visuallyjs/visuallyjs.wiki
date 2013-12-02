@@ -40,7 +40,9 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 ###### text/html
 If you're serving your pages with content type `text/html`, as most people are, then you should use this doctype:
 
-    <!doctype html>
+```html
+<!doctype html>
+```
     
 This gives you Standards mode in all browsers and access to HTML5.
 
@@ -48,8 +50,8 @@ This gives you Standards mode in all browsers and access to HTML5.
 If you're serving `application/xhtml+xml` then you need to include the VML namespace in the `html` element:
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <html xmlns='http://www.w3.org/1999/xhtml' xmlns:v="urn:schemas-microsoft-com:vml">
+<?xml version="1.0" encoding="UTF-8"?>
+  <html xmlns='http://www.w3.org/1999/xhtml' xmlns:v="urn:schemas-microsoft-com:vml">
 ```
     
 Don't forget that in IE<9, XHTML is not supported.  
@@ -60,10 +62,11 @@ Don't forget that in IE<9, XHTML is not supported.
 - jQuery 1.3.x or higher. jsPlumb has been tested with everything up to 2.x. Remember that jQuery 2.x does not support IE<9.
 - jQuery UI 1.7.x or higher (if you wish to support drag and drop). Always remember to check that the versions of jQuery and jQuery UI you are using are compatible.
   
-<pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/jquery.jsPlumb-1.5.3-min.js "&gt;&lt;/script&gt;
-</pre>  		
+```html
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
+<script src="PATH_TO/jquery.jsPlumb-1.5.4-min.js "></script>
+```
 
 ###### Touch Events
 There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://touchpunch.furf.com/]].  You need to include it in your page after both jQuery and jQueryUI.
@@ -72,11 +75,12 @@ There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://tou
 
   - MooTools Core 1.2.4 or higher. jsPlumb has been tested with 1.2.4 and 1.3.3.
   - Drag.Move from MooTools More 1.2.4.4 or higher (if you wish to support drag and drop).
-				
-<pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/mootools/1.3.3/mootools-yui-compressed.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/mootools.jsPlumb-1.5.3-min.js "&gt;&lt;/script&gt;
-</pre>
+
+```html
+<script src="http://ajax.googleapis.com/ajax/libs/mootools/1.3.3/mootools-yui-compressed.js"></script>
+<script src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"></script>
+<script src="PATH_TO/mootools.jsPlumb-1.5.3-min.js "></script>
+```
 
 ###### Touch Events
 There is currently no solution to enable touch events with MooTools and jsPlumb. At least, none that I know of right now.  Maybe The Google can help you with this.
@@ -84,9 +88,10 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
 ##### YUI3
   - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
 
-<pre>&lt;script type="text/javascript" src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.5.3-min.js "&gt;&lt;/script&gt;
-</pre>
+```html
+<script src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
+<script src="PATH_TO/yui.jsPlumb-1.5.3-min.js "></script>
+```
 
 ###### Touch Events
 YUI supports touch events out of the box.
