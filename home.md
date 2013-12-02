@@ -109,6 +109,7 @@ jsPlumb.bind("ready", function() {
 });
 ```
 
+
 There's a helper method that can save you a few precious characters:
 
 ```javascript
