@@ -221,7 +221,7 @@ In general, the default behaviour means that you cannot do things like this:
     
   jsPlumb.connect({ source:e0, target:e1 });
 </script>
-```		
+```
 
 ...because the elements created for `e0` and `e1` would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the `container` divs (and then quite possibly throw away the `node` divs):  		
 
