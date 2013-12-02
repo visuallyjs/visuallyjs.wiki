@@ -107,7 +107,7 @@ jsPlumb.bind("ready", function() {
   // your jsPlumb related init code goes here
   ...
 });
-```    
+```
 
 There's a helper method that can save you a few precious characters:
 
