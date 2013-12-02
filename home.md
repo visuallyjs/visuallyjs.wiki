@@ -109,7 +109,6 @@ jsPlumb.bind("ready", function() {
 });
 ```    
 
-
 There's a helper method that can save you a few precious characters:
 
 ```javascript
@@ -119,7 +118,6 @@ jsPlumb.ready(function() {
     ...
 });
 ```    
-
 
 If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
