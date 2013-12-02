@@ -263,7 +263,7 @@ jsPlumb.addEndpoint(someDiv, { endpoint options });
 jsPlumb.Defaults.Container = "containerId";
 ...
 jsPlumb.connect({ source:someDiv, target:someOtherDiv });
-```	
+```
 		
 - Pass a container to use into a `jsPlumb.connect` call, using a selector.  The elements created in this example will be children of the element with id "containerId":	
 
