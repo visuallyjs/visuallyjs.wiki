@@ -1,3 +1,10 @@
+## 1.5.5
+
+### Changes between 1.5.4 and 1.5.5
+
+#### Issues
+
+- **138** - allow for connection type to be derived from connection params AND endpoint params.
 
 ## 1.5.4
 
