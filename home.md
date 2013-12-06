@@ -320,7 +320,7 @@ jsPlumb.draggable($("someSelector"), {
 
 jQuery offers a `revert` option that you can use to instruct it to revert a drag under some condition. This is rendered in the UI as an animation that returns the drag object from its current location to wherever it started out. It's a nice feature.
 
-Unfortunately, the animation that runs the revert does not offer any lifecycle callback methods - no 'step', no 'complete', etc - so its not possible for jsPlumb to know that the revert animation is taking place, meaning jsPlumb "doesn't work", as it were, with the revert option.
+Unfortunately, the animation that runs the revert does not offer any lifecycle callback methods - no "`step`", no "`complete`", etc - so it's not possible for jsPlumb to know that the revert animation is taking place, meaning jsPlumb "doesn't work", as it were, with the revert option.
     
 ###### YUI
 
