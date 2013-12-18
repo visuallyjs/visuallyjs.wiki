@@ -13,6 +13,7 @@ jsPlumb supports binding to several different events on Connections, Endpoints a
       <li>[contextmenu](#evt-contextmenu)</li>
       <li>[beforeDrop](#evt-beforedrop)</li>
       <li>[beforeDetach](#evt-beforedetach)</li>
+      <li>[zoom](#evt-zoom)</li>
 </ul>
 - [Connection Events](#connectionEvents)
 - [Endpoint Events](#endpointEvents)
