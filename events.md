@@ -132,6 +132,10 @@ If you return false (or nothing) from this callback, the new Connection is abort
 ##### beforeDetach(connection)
 This event is fired when a Connection is about to be detached, for whatever reason. Your callback function is passed the Connection that the user has just detached. Returning false from this interceptor aborts the Connection detach.
 
+<a name="evt-zoom"></a>
+##### zoom(value)
+Notification the current zoom was changed.
+
 <a name="connectionEvents"></a>
 ### Connection Events
 To bind to an event on a Connection, you also use the `bind` method:
