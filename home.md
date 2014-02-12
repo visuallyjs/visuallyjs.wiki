@@ -4,7 +4,7 @@ jsPlumb provides a means for a developer to visually connect elements on their w
 
 jsPlumb can be used with jQuery, MooTools or YUI3 (or another library of your choice if you feel like implementing an adapter for it).
 
-The latest version is 1.5.5.
+The latest version is 1.6.0.
 
 ## Required Imports and Basic Setup
 
@@ -230,7 +230,7 @@ In addition, whenever the mouse is hovering over an Endpoint or Connection, that
 ### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates. If you want a TL;DR version, then it boils down to this:
 
-- Everything is added to the document body unless you specify a Container, in which case everything is added to the specified Container
+- Everything is added to the document body unless you specify a Container, in which case everything is added to the specified Container.
 - It is strongly recommended that you set a Container.
 
 Let's discuss this in more detail.
@@ -239,7 +239,7 @@ Early versions of jsPlumb added everything to the **body** element. This has the
 
 Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are on the body, this does not happen!   
 
-It is also quite uncommon for jsPlumb to be used in a page in which the diagram is contained within some element that should show scrollbars when its content overflows. Appending elements to the document body prevents this from occurring automatically.
+It is also quite common for jsPlumb to be used in a page in which the diagram is contained within some element that should show scrollbars when its content overflows. Appending elements to the document body prevents this from occurring automatically.
 
 #### Container
 
@@ -282,10 +282,12 @@ var j = jsPlumb.getInstance({
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
 
+##### Container CSS
+The container you choose should have `position:relative` set on it, because it is the origin of that element that jsPlumb will use to compute the placement of the artefacts it adds to the DOM, and jsPlumb uses absolute positioning.
 
 <a name="dragging"></a>
 ### Element Dragging
-A common feature of interfaces using jsPlumb is that the elements are draggable.  You should use `jsPlumb.draggable`:
+A common feature of interfaces using jsPlumb is that the elements are draggable.  You should use `jsPlumb.draggable` to configure this:
 
 ```javascript
 jsPlumb.draggable("elementId");
@@ -301,9 +303,11 @@ jsPlumb.draggable($(".someClass"));
 
 This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
 
+If you absolutely cannot use `jsPlumb.draggable`, you will have to arrange to repaint the drag element manually, via `jsPlumb.repaint`.
+
 ##### Required CSS
 
-You **must** set `position:absolute` on elements that you intend to be draggable.  The reasoning for this is that all libraries implement dragging by manipulating the `left` and `top` properties of some element's `style` attribute.
+You **must** set `position:absolute` on elements that you intend to be draggable.  The reasoning for this is that all libraries implement dragging by manipulating the `left` and `top` properties of an element's `style` attribute.
 
 When you position an element `absolute`, these `left`/`top` values are taken to mean _with respect to the origin of this element's offsetParent_, and the `offsetParent` is the first ancestor of the element that has `position:relative` set on it, or the body if no such ancestor is found.
 
@@ -311,12 +315,12 @@ When you position an element `relative`, the `left`/`top` values are taken to me
 
 You cannot trust relative positioning with dragging, and, despite popular opinion, jQuery's draggable method does not "work" with it at all, it just might seem to at times.
 
-
-##### Container CSS
-A further consideration is that if you are using the `Container` concept - and I strongly suggest that you do - then the container you choose should have `position:relative` set on it, because it is the origin of that element that jsPlumb will use to compute the placement of the artefacts it adds to the DOM.
-
 ##### Drag Containment
-A common request is for the ability to contain the area within which an element may be dragged. For jQuery this is as simple as providing a `containment` parameter:
+A common request is for the ability to contain the area within which an element may be dragged. This is supported in every adapter (to a certain extent) except MooTools.
+
+###### jQuery
+
+For jQuery this is as simple as providing a `containment` parameter:
 
 ```javascript
 jsPlumb.draggable($("someSelector"), {
@@ -329,6 +333,15 @@ jsPlumb.draggable($("someSelector"), {
 jQuery offers a `revert` option that you can use to instruct it to revert a drag under some condition. This is rendered in the UI as an animation that returns the drag object from its current location to wherever it started out. It's a nice feature.
 
 Unfortunately, the animation that runs the revert does not offer any lifecycle callback methods - no "`step`", no "`complete`", etc - so it's not possible for jsPlumb to know that the revert animation is taking place, meaning jsPlumb "doesn't work", as it were, with the revert option.
+
+###### DOM Adapter
+The "no library" version of jsPlumb offers support for containing a dragged element within the bounds of its parent:
+
+```javascript
+jsPlumb.draggable("someElement", {
+   constrain:true
+});
+```
     
 ###### YUI
 
