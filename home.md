@@ -16,6 +16,7 @@ I strongly encourage you to read this entire page. There are a few things you ne
   - [Required Imports](#imports)
   - [Initializing jsPlumb](#initializing)
   - [Multiple jsPlumb Instances](#multiple)
+  - [Method Arguments](#arguments)
   - [Element Ids](#ids)
   - [Z-Index Considerations](#zindex)
   - [Where does jsPlumb add elements?](#container)
@@ -58,14 +59,18 @@ Don't forget that in IE<9, XHTML is not supported.
 
 <a name="imports"></a>
 ### Required Imports
+
+##### DOM Adapter
+No required imports.
+
 ##### jQuery
 - jQuery 1.3.x or higher. jsPlumb has been tested with everything up to 2.x. Remember that jQuery 2.x does not support IE<9.
 - jQuery UI 1.7.x or higher (if you wish to support drag and drop). Always remember to check that the versions of jQuery and jQuery UI you are using are compatible.
   
 ```html
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
-<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
-<script src="PATH_TO/jquery.jsPlumb-1.5.4-min.js "></script>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
+<script src="PATH_TO/jquery.jsPlumb-1.6.0-min.js "></script>
 ```
 
 ###### Touch Events
@@ -73,13 +78,13 @@ There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://tou
 			
 ##### MooTools
 
-  - MooTools Core 1.2.4 or higher. jsPlumb has been tested with 1.2.4 and 1.3.3.
-  - Drag.Move from MooTools More 1.2.4.4 or higher (if you wish to support drag and drop).
+  - MooTools Core 1.4.0 or higher.
+  - Drag.Move from MooTools More 1.4.0.1 or higher (if you wish to support drag and drop).
 
 ```html
-<script src="http://ajax.googleapis.com/ajax/libs/mootools/1.3.3/mootools-yui-compressed.js"></script>
-<script src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"></script>
-<script src="PATH_TO/mootools.jsPlumb-1.5.3-min.js "></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/mootools/1.4.5/mootools-core-full-compat-yc.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/mootools-more/1.4.0.1/mootools-more-yui-compressed.min.js"></script>
+<script src="PATH_TO/mootools.jsPlumb-1.6.0-min.js "></script>
 ```
 
 ###### Touch Events
@@ -89,8 +94,8 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
   - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
 
 ```html
-<script src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
-<script src="PATH_TO/yui.jsPlumb-1.5.3-min.js "></script>
+<script src="//yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
+<script src="PATH_TO/yui.jsPlumb-1.6.0-min.js "></script>
 ```
 
 ###### Touch Events
@@ -124,7 +129,7 @@ If you bind to the `ready` event after jsPlumb has already been initialized, you
 
 <a name="multiple"></a>
 ### Multiple jsPlumb instances
-jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
+jsPlumb is registered on the browser's window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
 
 ```javascript
 var firstInstance = jsPlumb.getInstance();
@@ -178,15 +183,36 @@ Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if a
                      
 - `jsPlumb.setIdChanged(oldId, newId)`  Use this if you have already changed the element's ID, and you just want jsPlumb to update its references.
 
+<a name="arguments"></a>
+### Method Arguments
+Almost every method in jsPlumb that operates on elements supports multiple formats for specifying the element(s) on which to operate.
+
+#### Selectors/NodeLists
+In each of jQuery, MooTools and YUI3 there is the concept of a "selector" - a list of elements conforming to some CSS path spec. How you get a selector depends on the library in question. For instance, in jQuery you use `$(".myClass")`, where MooTools has `$$(".myClass")` and YUI3 has `Y.all(".myClass")`.  YUI and MooTools also have a single element selector, equivalent to `document.getElementById`; a discussion of the relative engineering merit of these libraries compared to jQuery is, however, outside the scope of this documentation...
+
+jsPlumb supports selectors as arguments for elements.
+
+When using the DOM adapter, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll(".myClass")`.
+
+#### Element Ids
+Passing a single string as argument will cause jsPlumb to treat that string as an element id.
+
+#### Elements
+You can pass DOM elements as arguments.  This should hopefully not surprise you.
+
+#### Arrays
+You can also pass an array of any or all of these types in combination.
+
+
 <a name="zindex"></a>
 ### Z-index Considerations
 You need to pay attention to the z-indices of the various parts of your UI when using jsPlumb, in particular to ensure that the elements that jsPlumb adds to the DOM do not overlay other parts of the interface. 
 
-jsPlumb adds an element to the DOM for each Endpoint, Connector and Overlay. So for a Connection having visible Endpoints at each end and a label in the middle, jsPlumb adds four elements to the DOM.  The actual elements it adds depend on the renderer in use (Canvas/SVG/VML).			
+jsPlumb adds an element to the DOM for each Endpoint, Connector and Overlay. So for a Connection having visible Endpoints at each end and a label in the middle, jsPlumb adds four elements to the DOM.  The actual elements it adds depend on the renderer in use (SVG/VML).			
 
 To help you organise z-indices correctly, jsPlumb adds a CSS class to each type of element it adds. They are as follows:		
 		
-<table style="color:black;font-size:90%;">
+<table style="color:black;font-size:90%;width:100%;">
   <tr><td><strong>Component</strong></td><td><strong>Class</strong></td></tr>
   <tr><td>Endpoint</td><td>_jsPlumb_endpoint</td></tr>
   <tr><td>Connector</td><td>_jsPlumb_connector</td></tr>
@@ -245,7 +271,7 @@ now 'e0' and 'e1' have the same parent - the **body** element.
 
 You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
 
-**It is recommended** that you do this.
+**It is strongly recommended** that you do this.
 
 Some examples:
 		
@@ -253,6 +279,14 @@ Some examples:
 
 ```javascript
 jsPlumb.Defaults.Container = $("body");
+...
+jsPlumb.addEndpoint(someDiv, { endpoint options });
+```
+
+- Set a container to use as the default container, using Plain Old DOM:
+
+```javascript
+jsPlumb.Defaults.Container = document.body;
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
@@ -265,10 +299,20 @@ jsPlumb.Defaults.Container = "containerId";
 jsPlumb.connect({ source:someDiv, target:someOtherDiv });
 ```
 		
-- Pass a container to use into a `jsPlumb.connect` call, using a selector.  The elements created in this example will be children of the element with id "containerId":	
+- Pass a container to use into a `jsPlumb.connect` call, using a jQuery selector.  The elements created in this example will be children of the element with id "containerId":	
 
 ```javascript
 jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId") });
+```
+
+- Pass a container to use into a `jsPlumb.connect` call, using an element id.  The elements created in this example will be children of the element with id "containerId":  
+
+```javascript
+jsPlumb.connect({ 
+  source:someDiv, 
+  target:someOtherDiv, 
+  container:"containerId"   
+});
 ```
 
 - Pass a container to use into a `jsPlumb.addEndpoint` call, using an element id. The element created in this example will be a child of the element with id "containerId":		
