@@ -1,26 +1,41 @@
 ## 1.6.0
 
-Version 1.6.0 is a major release of jsPlumb. With this version ships a "no library" adapter - a version of jsPlumb that relies on no external libraries, and which has a few features that the  other library adapters do not.
+Version 1.6.0 is a major release of jsPlumb. With this version ships a "no library" adapter - a version of jsPlumb that relies on no external libraries, and which has a few features that the  other library adapters do not. We're calling this the "DOM Adapter".
 
 ### Changes between 1.5.5 and 1.6.0
 
-There is no support for the canvas renderer in jsPlumb 1.6.0.
+#### Backwards Compatibility
+
+- There is no support for the canvas renderer in jsPlumb 1.6.0.
+- The way in which library adapters inject their functionality into jsPlumb has changed. This will affect very few people; contact jsPlumb if you need help with this.
 
 #### Issues
 
+- **143** - SVG gradient fails when page url already contains a hash
+- **153** - jsPlumb.animate no longer supports jQuery selectors
+- **157** - connectionMoved event not fired (when using makeTarget)
+- **162** - when two anchor points are in identical positions, flowchart connector fails.
+- **164** - makeSource fails when used in conjunction with uniqueEndpoint
+
 #### New Functionality
 
-##### "No Library" Adapter
+##### DOM Adapter
 
 It isn't actually true to say that this adapter has no external dependencies; it actually relies on a couple of new projects written specifically for this ([Mottle](https://github.com/jsplumb/mottle) for events, and [Katavorio](https://github.com/jsplumb/katavorio) for drag/drop support. However, these dependencies are wrapped into the concatenated jsPlumb 1.6.0 JS file.
 
 ###### Multiple element dragging
 
-The 'no library' adapter supports dragging (and dropping!) multiple elements at once.
+The DOM adapter supports dragging (and dropping!) multiple elements at once.
 
 ###### Multiple drag/drop scopes
 
 Also supported are multiple scopes for each draggable/droppable element.
+
+#### Miscellaneous
+
+- Events now have `this` set correctly
+- Added qUnit tests for DOM, YUI and MooTools adapters
+- Various YUI and MooTools methods were upgraded to support passing in an element list (`setId` for one)
 
 ## 1.5.5
 
