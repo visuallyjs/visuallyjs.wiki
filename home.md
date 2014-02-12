@@ -339,9 +339,9 @@ The "no library" version of jsPlumb offers support for containing a dragged elem
 
 ```javascript
 jsPlumb.draggable("someElement", {
-   constrain:true
+   containment:true
 });
-```
+```    
     
 ###### YUI
 
