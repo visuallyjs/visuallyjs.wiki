@@ -247,7 +247,7 @@ You can - and **should** - instruct jsPlumb to use some element as the parent of
 
 Some examples:
 		
-- Set a container to use as the default container, using a jQuery selector (you can supply MooTools/YUI selectors if that's the library you're using), and then add an Endpoint.  The canvas (or SVG/VML element) created will be a child of the document body:
+- Set a container to use as the default container, using a jQuery selector (you can supply MooTools/YUI selectors if that's the library you're using), and then add an Endpoint.  The related UI artefact will be a child of the document body:
 
 ```javascript
 jsPlumb.Defaults.Container = $("body");
