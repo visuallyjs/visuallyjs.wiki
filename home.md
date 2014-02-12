@@ -408,7 +408,7 @@ jsPlumb.connect({
   target:"somewhere else"
 });
 
-jsPlumb.draggable("container");
+jsPlumb.draggable($(".childType1"));
 ```
 
 Now if you manipulate the DOM in such a way that the internal layout of the `container` node is changed, you need to tell jsPlumb:    
