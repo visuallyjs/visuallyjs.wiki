@@ -8,6 +8,9 @@ Version 1.6.0 is a major release of jsPlumb. With this version ships a "no libra
 
 - There is no support for the canvas renderer in jsPlumb 1.6.0.
 - The way in which library adapters inject their functionality into jsPlumb has changed. This will affect very few people; contact jsPlumb if you need help with this.
+- All elements added by jsPlumb are appended to the current "Container", which defaults to the document body. This differs
+   from previous versions, in which if there was no Container set then jsPlumb would append elements to the parent of a connection's source endpoint. For this reason it is now more than ever recommended that you set a Container.	 
+- The `container` parameter on `addEndpoint` or `connect` calls is no longer supported.
 
 #### Issues
 
