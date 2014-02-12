@@ -1,3 +1,27 @@
+## 1.6.0
+
+Version 1.6.0 is a major release of jsPlumb. With this version ships a "no library" adapter - a version of jsPlumb that relies on no external libraries, and which has a few features that the  other library adapters do not.
+
+### Changes between 1.5.5 and 1.6.0
+
+There is no support for the canvas renderer in jsPlumb 1.6.0.
+
+#### Issues
+
+#### New Functionality
+
+##### "No Library" Adapter
+
+It isn't actually true to say that this adapter has no external dependencies; it actually relies on a couple of new projects written specifically for this ([Mottle](https://github.com/jsplumb/mottle) for events, and [Katavorio](https://github.com/jsplumb/katavorio) for drag/drop support. However, these dependencies are wrapped into the concatenated jsPlumb 1.6.0 JS file.
+
+###### Multiple element dragging
+
+The 'no library' adapter supports dragging (and dropping!) multiple elements at once.
+
+###### Multiple drag/drop scopes
+
+Also supported are multiple scopes for each draggable/droppable element.
+
 ## 1.5.5
 
 ### Changes between 1.5.4 and 1.5.5
