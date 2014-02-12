@@ -1,6 +1,6 @@
 ## Building
 
-jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you just need [Grunt](https://github.com/gruntjs/grunt).  
+jsPlumb consists of several scripts in development, which are concatenated together when it comes time to release.  You can run this yourself on the source - you need [Grunt](https://github.com/gruntjs/grunt) and [Jekyll](http://jekyllrb.com/).  
 
 
 ### Building jsPlumb
