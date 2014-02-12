@@ -22,7 +22,6 @@ It is a good idea to read this entire page. There are a few things you need to k
   - [Where does jsPlumb add elements?](#container)
   - [Dragging](#dragging)
   - [Performance](#performance)
-  - [Skeleton Page](#boilerplate)
 
 <a name="browser"></a>
 ### Browser Compatibility
