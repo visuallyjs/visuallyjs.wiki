@@ -61,7 +61,10 @@ Don't forget that in IE<9, XHTML is not supported.
 ### Required Imports
 
 ##### DOM Adapter
-No required imports.
+No required imports. 
+
+###### Touch events
+Touch events are supported out of the box.
 
 ##### jQuery
 - jQuery 1.3.x or higher. jsPlumb has been tested with everything up to 2.x. Remember that jQuery 2.x does not support IE<9.
@@ -194,14 +197,16 @@ jsPlumb supports selectors as arguments for elements.
 
 When using the DOM adapter, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll(".myClass")`.
 
+You will see **selector** referred to in many places in the jsPlumb documentation. Just think of it as a list of elements that match some CSS spec.
+
 #### Element Ids
 Passing a single string as argument will cause jsPlumb to treat that string as an element id.
 
 #### Elements
-You can pass DOM elements as arguments.  This should hopefully not surprise you.
+You can pass DOM elements as arguments.  This will probably not surprise you.
 
 #### Arrays
-You can also pass an array of any or all of these types in combination.
+You can also pass an array of any or all of the types we just listed. The contents of the array can be mixed - they do not have to be all one type.
 
 
 <a name="zindex"></a>
@@ -223,55 +228,22 @@ In addition, whenever the mouse is hovering over an Endpoint or Connection, that
 
 <a name="container"></a>
 ### Where does jsPlumb add elements?  	
-It's important to understand where in the DOM jsPlumb will add any elements it creates, as it has a bearing on the markup you can use with jsPlumb.
+It's important to understand where in the DOM jsPlumb will add any elements it creates. If you want a TL;DR version, then it boils down to this:
+
+- Everything is added to the document body unless you specify a Container, in which case everything is added to the specified Container
+- It is strongly recommended that you set a Container.
+
+Let's discuss this in more detail.
 		
-Early versions of jsPlumb added everything to the end of the **body** element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are  on the body, this does not happen!   
+Early versions of jsPlumb added everything to the **body** element. This has the advantage of being the most flexible arrangement in terms of supporting which elements can be connected, but in certain use cases produced unexpected results. 
 
-For this reason, jsPlumb's default behaviour is now to attach Endpoint elements to the parent of the element the Endpoint is attached to (**not** the actual element the Endpoint is attached to), and to attach Connector elements to the parent of the source Endpoint in the Connection. This results in all the elements of the Connection being siblings inside the same parent node, which jsPlumb requires, for various reasons arising from the trade off between doing lots of maths and the performance of the whole thing.
+Consider the arrangement where you have some connected elements in a tab: you would expect jsPlumb to add elements inside the tab, so that when the user switches tabs and the current one is hidden, all the jsPlumb stuff is hidden too.  But when the elements are on the body, this does not happen!   
 
-In general, the default behaviour means that you cannot do things like this:
+It is also quite uncommon for jsPlumb to be used in a page in which the diagram is contained within some element that should show scrollbars when its content overflows. Appending elements to the document body prevents this from occurring automatically.
 
-```html
-<body>
-  <div id="container0">
-    <div id="node0"></div>
-  </div>
-  <div id="container1">
-    <div id="node1"></div>
-  </div>
-</body>
-    
-<script type="text/javascript">    
-  var e0 = jsPlumb.addEndpoint("node0"),
-      e1 = jsPlumb.addEndpoint("node1");
-    
-  jsPlumb.connect({ source:e0, target:e1 });
-</script>
-```
-
-...because the elements created for `e0` and `e1` would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the `container` divs (and then quite possibly throw away the `node` divs):  		
-
-```html
-<body>
-  <div id="container0"></div>
-  <div id="container1"></div>
-</body>
-
-<script type="text/javascript">
-  var e0 = jsPlumb.addEndpoint("container0"),
-      e1 = jsPlumb.addEndpoint("container1");
-  jsPlumb.connect({ source:e0, target:e1 });
-</script>
-```
-	
-now 'e0' and 'e1' have the same parent - the **body** element. 
-				 
-	
 #### Container
 
-You can instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property, or you can set a `container` parameter on calls to `addEndpoint` or `connect` (if this is set and a default is also set, this default value is actually used.  This may seem counter-intuitive, and could of course be changed if there is feedback from the community that this would be a good idea). 
-
-**It is strongly recommended** that you do this.
+You can - and **should** - instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property.
 
 Some examples:
 		
@@ -286,7 +258,8 @@ jsPlumb.addEndpoint(someDiv, { endpoint options });
 - Set a container to use as the default container, using Plain Old DOM:
 
 ```javascript
-jsPlumb.Defaults.Container = document.body;
+var someElement = document.getElementById("foo");
+jsPlumb.Defaults.Container = someElement;
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
@@ -298,36 +271,27 @@ jsPlumb.Defaults.Container = "containerId";
 ...
 jsPlumb.connect({ source:someDiv, target:someOtherDiv });
 ```
-		
-- Pass a container to use into a `jsPlumb.connect` call, using a jQuery selector.  The elements created in this example will be children of the element with id "containerId":	
+
+- Get a new instance of jsPlumb and specify the container to use in the constructor params:
 
 ```javascript
-jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId") });
-```
-
-- Pass a container to use into a `jsPlumb.connect` call, using an element id.  The elements created in this example will be children of the element with id "containerId":  
-
-```javascript
-jsPlumb.connect({ 
-  source:someDiv, 
-  target:someOtherDiv, 
-  container:"containerId"   
+var j = jsPlumb.getInstance({
+  container:"foo"
 });
+...
+jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
 
-- Pass a container to use into a `jsPlumb.addEndpoint` call, using an element id. The element created in this example will be a child of the element with id "containerId":		
-
-```javascript
-jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
-```
 
 <a name="dragging"></a>
 ### Element Dragging
-A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable`:
+A common feature of interfaces using jsPlumb is that the elements are draggable.  You should use `jsPlumb.draggable`:
 
 ```javascript
 jsPlumb.draggable("elementId");
 ```
+
+...because if you don't, jsPlumb won't know that an element has been dragged, and it won't repaint the element.
 
 You can also pass a selector from your library in to this method:
 
@@ -339,7 +303,7 @@ This method is just a wrapper for the underlying library's draggable functionali
 
 ##### Required CSS
 
-You must set `position:absolute` on elements that you intend to be draggable.  The reasoning for this is that all libraries implement dragging by manipulating the `left` and `top` properties of some element's `style` attribute.
+You **must** set `position:absolute` on elements that you intend to be draggable.  The reasoning for this is that all libraries implement dragging by manipulating the `left` and `top` properties of some element's `style` attribute.
 
 When you position an element `absolute`, these `left`/`top` values are taken to mean _with respect to the origin of this element's offsetParent_, and the `offsetParent` is the first ancestor of the element that has `position:relative` set on it, or the body if no such ancestor is found.
 
