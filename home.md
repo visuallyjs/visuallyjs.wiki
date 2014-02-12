@@ -8,7 +8,7 @@ The latest version is 1.6.0.
 
 ## Required Imports and Basic Setup
 
-I strongly encourage you to read this entire page. There are a few things you need to know about integrating jsPlumb with your UI.
+It is a good idea to read this entire page. There are a few things you need to know about integrating jsPlumb with your UI.
 
   1. [Browser Compatibility](#browser)
   - [Setup](#setup)
