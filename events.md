@@ -155,7 +155,7 @@ These are the Connection events to which you can bind a listener:
                                             
 - `mouseenter(connection, originalEvent)` - notification the mouse entered the Connection's path.
                                            
-- `mouseexit(connection, originalEvent)` - notification the mouse exited the Connection's path.
+- `mouseleave(connection, originalEvent)` - notification the mouse exited the Connection's path.
                                           
 - `mousedown(connection, originalEvent)` - notification the mouse button was pressed on the Connection's path.
                                          
@@ -180,7 +180,7 @@ These are the Endpoint events to which you can bind a listener:
                                         
 - `mouseenter(endpoint, originalEvent)` - notification the mouse entered the Endpoint.
                                       
-- `mouseexit(endpoint, originalEvent)` - notification the mouse exited the Endpoint.
+- `mouseleave(endpoint, originalEvent)` - notification the mouse exited the Endpoint.
                                       
 - `mousedown(endpoint, originalEvent)` - notification the mouse button was pressed on the Endpoint.
                                       
