@@ -1,6 +1,6 @@
 ## 1.6.0
 
-Version 1.6.0 is a major release of jsPlumb. With this version ships a "no library" adapter - a version of jsPlumb that relies on no external libraries, and which has a few features that the  other library adapters do not. We're calling this the "DOM Adapter".
+Version 1.6.0 is a major release of jsPlumb. With this version ships a "vanilla" version - it relies on no external libraries, and also has a few features that the other library adapters do not (see below). 
 
 ### Changes between 1.5.5 and 1.6.0
 
@@ -8,17 +8,21 @@ Version 1.6.0 is a major release of jsPlumb. With this version ships a "no libra
 
 - There is no support for the canvas renderer in jsPlumb 1.6.0.
 - The way in which library adapters inject their functionality into jsPlumb has changed. This will affect very few people; contact jsPlumb if you need help with this.
-- All elements added by jsPlumb are appended to the current "Container", which defaults to the document body. This differs
-   from previous versions, in which if there was no Container set then jsPlumb would append elements to the parent of a connection's source endpoint. For this reason it is now more than ever recommended that you set a Container.	 
+- All elements added by jsPlumb are appended to the current "Container", which defaults to the document body. This differs from previous versions, in which if there was no Container set then jsPlumb would append elements to the parent of a connection's source endpoint. For this reason it is now more than ever recommended that you set a Container.	 
 - The `container` parameter on `addEndpoint` or `connect` calls is no longer supported.
 
 #### Issues
 
-- **143** - SVG gradient fails when page url already contains a hash
-- **153** - jsPlumb.animate no longer supports jQuery selectors
-- **157** - connectionMoved event not fired (when using makeTarget)
-- **162** - when two anchor points are in identical positions, flowchart connector fails.
-- **164** - makeSource fails when used in conjunction with uniqueEndpoint
+  - **91**  - Old ID is being used on events after setId
+  - **143** - SVG gradient fails when page url already contains a hash
+  - **153** - jsPlumb.animate no longer supports jQuery selectors
+  - **157** - connectionMoved event not fired (when using makeTarget)
+  - **162** - Connector 'Flowchart' occurs an error.
+  - **164** - makeSource fails when used in conjunction with uniqueEndpoint
+  - **173** - jsPlumb.setDraggable([element_id],false); fails
+  - **177** - Flowchart straight Line
+  - **202** - Spurious mouse events in connector with outline
+  - **203** - hoverClass on endpoints doesn't work
 
 #### New Functionality
 
@@ -34,11 +38,18 @@ The DOM adapter supports dragging (and dropping!) multiple elements at once.
 
 Also supported are multiple scopes for each draggable/droppable element.
 
+###### Using Vanilla jsPlumb with jQuery
+
+Even if you have jQuery in the page you can use vanilla jsPlumb; it will accept jQuery selectors as arguments. Keep in mind that you won't get jQuery selectors out of it, though - any methods that return an Element will return plain DOM Elements and you'll need to turn them in jQuery selectors yourself.
+
 #### Miscellaneous
 
 - Events now have `this` set correctly
-- Added qUnit tests for DOM, YUI and MooTools adapters
+- Added qUnit tests for Vanilla, YUI and MooTools adapters
 - Various YUI and MooTools methods were upgraded to support passing in an element list (`setId` for one)
+- Added setSource/setTarget methods, allowing you to retarget a Connection programmatically.
+- Reduced the amount of functionality that is delegated to a support library
+- Rewrote the way support libraries are integrated
 
 ## 1.5.5
 
