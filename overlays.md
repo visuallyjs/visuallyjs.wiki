@@ -91,7 +91,7 @@ Another example, this time with an absolute location of 50 pixels from the sourc
     jsPlumb.addEndpoint("someDiv", {
       ...
       overlays:[
-        [ "Label", { label:"foo", id:"label", location[-0.5, -0.5] } ]
+        [ "Label", { label:"foo", id:"label", location:[-0.5, -0.5] } ]
       ],
       connectorOverlays:[ 
         [ "Arrow", { width:10, length:30, location:1, id:"arrow" } ],
