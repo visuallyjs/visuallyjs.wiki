@@ -19,7 +19,8 @@ An `Anchor` models the notion of where on an element a `Connector` should connec
 					
 <a name="static"></a>
 #### Static Anchors
-jsPlumb has nine default anchor locations you can use to specify where the Connectors connect to elements: these are the four corners of an element, the center of the element, and the midpoint of each edge of the element:  			
+jsPlumb has nine default anchor locations you can use to specify where the Connectors connect to elements: these are the four corners of an element, the center of the element, and the midpoint of each edge of the element:  		
+	
 - `Top` (also aliased as `TopCenter`)
 - `TopRight`
 - `Right` (also aliased as `RightMiddle`)
@@ -28,6 +29,7 @@ jsPlumb has nine default anchor locations you can use to specify where the Conne
 - `BottomLeft`
 - `Left` (also aliased as `LeftMiddle`)
 - `TopLeft`
+- `Center`
 			
 Each of these string representations is just a wrapper around the underlying array-based syntax  `[x, y, dx, dy]`, where `x` and `y `are coordinates in the interval `[0,1]` specifying the position of the anchor, and `dx` and `dy` are coordinates in the interval `[-1, 1]` specifying the orientation of the curve incident to the anchor. For example, `[0, 0.5, -1, 0]` defines a `LeftCenter` anchor with a connector curve that emanates leftward from the anchor. Similarly, `[0.5, 0, 0, -1]` defines a `CenterTop` anchor with a connector curve emanating upwards.	
 
