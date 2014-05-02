@@ -305,9 +305,12 @@ You can also pass a selector from your library in to this method:
 jsPlumb.draggable($(".someClass"));
 ```
 
-This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
+This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below). 
 
 If you absolutely cannot use `jsPlumb.draggable`, you will have to arrange to repaint the drag element manually, via `jsPlumb.repaint`.
+
+###### Vanilla jsPlumb 
+In vanilla jsPlumb, drag support is provided by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio). Katavorio supports drag containment and constraining elements to a grid, as well as drag/drop of multiple elements.
 
 ##### Required CSS
 
@@ -338,8 +341,8 @@ jQuery offers a `revert` option that you can use to instruct it to revert a drag
 
 Unfortunately, the animation that runs the revert does not offer any lifecycle callback methods - no "`step`", no "`complete`", etc - so it's not possible for jsPlumb to know that the revert animation is taking place, meaning jsPlumb "doesn't work", as it were, with the revert option.
 
-###### DOM Adapter
-The "no library" version of jsPlumb offers support for containing a dragged element within the bounds of its parent:
+###### Vanilla
+Vanilla jsPlumb offers support for containing a dragged element within the bounds of its parent:
 
 ```javascript
 jsPlumb.draggable("someElement", {
