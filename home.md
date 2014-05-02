@@ -2,9 +2,10 @@
 
 jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG in modern browsers, and VML on IE 8 and below. 
 
-jsPlumb can be used with jQuery, MooTools or YUI3 (or another library of your choice if you feel like implementing an adapter for it).
+The latest version is 1.6.0. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
 
-The latest version is 1.6.0.
+jQuery/MooTools/YUI adapter versions are still shipped in 1.6.x, but unless you have a specific need to use one of them, vanilla jsPlumb is recommended.
+
 
 ## Required Imports and Basic Setup
 
@@ -59,8 +60,12 @@ Don't forget that in IE<9, XHTML is not supported.
 <a name="imports"></a>
 ### Required Imports
 
-##### DOM Adapter
+##### Vanilla
 No required imports. 
+
+```html
+<script src="PATH_TO/dom.jsPlumb-1.6.0-min.js "></script>
+```
 
 ###### Touch events
 Touch events are supported out of the box.
@@ -194,7 +199,7 @@ In each of jQuery, MooTools and YUI3 there is the concept of a "selector" - a li
 
 jsPlumb supports selectors as arguments for elements.
 
-When using the DOM adapter, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll(".myClass")`.
+When using vanilla jsPlumb, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll(".myClass")`.
 
 You will see **selector** referred to in many places in the jsPlumb documentation. Just think of it as a list of elements that match some CSS spec.
 
