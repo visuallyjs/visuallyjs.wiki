@@ -39,7 +39,7 @@ You now need to tell jsPlumb about the new zoom level:
 Maybe you'd like to just grab this:
 
 ```javascript
-window.setZoom = function(zoom, instance, el, transformOrigin) {
+window.setZoom = function(zoom, instance, transformOrigin, el) {
   transformOrigin = transformOrigin || [ 0.5, 0.5 ];
   el = el || instance.Defaults.Container;
   var p = [ "webkit", "moz", "ms", "o" ],
