@@ -10,7 +10,7 @@ No issues
 
 #### Issues
 
-No issues
+- **206** Fix documentation error about jsPlumb.Defaults.Endpoints
 
 #### New Functionality
 
