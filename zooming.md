@@ -43,7 +43,7 @@ window.setZoom = function(zoom, instance, el, transformOrigin) {
   transformOrigin = transformOrigin || [ 0.5, 0.5 ];
   el = el || instance.Defaults.Container;
   var p = [ "webkit", "moz", "ms", "o" ],
-      s = "scale(" + z + ")",
+      s = "scale(" + zoom + ")",
       oString = (transformOrigin[0] * 100) + "% " + (transformOrigin[1] * 100) + "%";
 
   for (var i = 0; i < p.length; i++) {
@@ -54,7 +54,7 @@ window.setZoom = function(zoom, instance, el, transformOrigin) {
   el.style["transform"] = s;
   el.style["transformOrigin"] = oString;
 
-  instance.setZoom(z);    
+  instance.setZoom(zoom);    
 };
 ``` 
 
