@@ -60,6 +60,7 @@ window.setZoom = function(zoom, instance, el, transformOrigin) {
 
 **Notes**
 
+- This is not a jQuery function. It does not, amazingly, even know jQuery exists.
 - `el` must be a plain DOM element. If you've got a jQuery selector, pass in `el[0]`. You don't have to pass in `el`; if you do not, it uses the Container from the jsPlumb instance. But note that in that case, you should not have used a jQuery selector for the Container. It must always be a plain DOM element.
 - `transformOrigin` is optional; it defaults to [0.5, 0.5] - the middle of the element (this is the browser default too)
 - `instance` is an instance of jsPlumb - either `jsPlumb`, the static instance, or some instance you got through `jsPlumb.newInstance(...)`.
