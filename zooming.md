@@ -36,17 +36,30 @@ You now need to tell jsPlumb about the new zoom level:
     
 #### A Helper Function
 
-If you're using jQuery, maybe you'd like to just grab this:
+Maybe you'd like to just grab this:
 
 ```javascript
-var setZoom = function(z, el) {
-  var p = [ "-webkit-", "-moz-", "-ms-", "-o-", "" ],
-      s = "scale(" + z + ")";
-            
-  for (var i = 0; i < p.length; i++)
-    el.css(p[i] + "transform", s);
-            
-  jsPlumb.setZoom(z);    
+window.setZoom = function(zoom, el, instance, transformOrigin) {
+  transformOrigin = transformOrigin || [ 0.5, 0.5 ];
+  var p = [ "webkit", "moz", "ms", "o", "" ],
+      s = "scale(" + z + ")",
+      oString = (transformOrigin[0] * 100) + "% " + (transformOrigin[1] * 100) + "%";
+
+  for (var i = 0; i < p.length; i++) {
+    el.style[p[i] + "Transform"] = s;
+    el.style[p[i] + "TransformOrigin"] = oString;
+  }
+
+  el.style["transform"] = s;
+  el.style["transformOrigin"] = oString;
+
+  instance.setZoom(z);    
 };
-```
-    
+``` 
+
+**Notes**
+
+- `el` must be a plain DOM element. If you've got a jQuery selector, pass in `el[0]`.
+- `transformOrigin` is optional; it defaults to [0.5, 0.5] - the middle of the element (this is the browser default too)
+- `instance` is an instance of jsPlumb - either `jsPlumb`, the static instance, or some instance you got through `jsPlumb.newInstance(...)`.
+- `zoom` is a decimal where 1 means 100%.
