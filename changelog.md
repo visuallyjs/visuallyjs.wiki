@@ -1,21 +1,20 @@
 ## 1.6.1
 
-This is a minor release in which a few issues related to zooming have been fixed, and now jsPlumb offers a zoom function as part of its API.
+This is a minor release in which a few issues related to zooming have been fixed.
 
 ### Changes between 1.6.0 and 1.6.1
 
 #### Backwards Compatibility
 
-- The `setZoom` function now manipulates CSS3 transforms on the current Container, meaning the UI's zoom is now actually changed by this method. This is distinct from previous versions, in which `setZoom` was just an advisory for jsPlumb; it was used to adjust various offset values, but no changes were applied to the DOM itself by jsPlumb.  The original `setZoom` function is now available (but deprecated) as `setZoomValue`
+No issues
 
 #### Issues
 
-See **Backwards Compatibility**.
-
+No issues
 
 #### New Functionality
 
-See **Backwards Compatibility**.
+Better handling of zooming in vanilla jsPlumb.
 
 
 ## 1.6.0
