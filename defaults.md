@@ -48,7 +48,7 @@ jsPlumb.Defaults.PaintStyle = {
     
 jsPlumb.Defaults.DragOptions = { cursor: "crosshair" };
     
-jsPlumb.Default.Endpoints = [ [ "Dot", 7 ], [ "Dot", 11 ] ];
+jsPlumb.Defaults.Endpoints = [ [ "Dot", { radius:7 } ], [ "Dot", { radius:11 } ] ];
     
 jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822" }];
 ```
@@ -65,12 +65,13 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
   - **Anchor**  - this will be used as the Anchor for any Endpoint for which no Anchor is declared - this applies to both the source and/or target of any Connection.
                                                                                                     
-
   - **Anchors** - default source and target Anchors for Connections.
 
   - **Connector** - The default Connector to use.
 
   - **ConnectionsDetachable** - Whether or not Connections are detachable by default using the mouse.
+
+  - **Container** - The element to use as the parent for all artefacts added by jsPlumb. It is highly recommended you set this.  Future versions of jsPlumb will mandate that you do so. See [here](home#container) for a discussion of this.
 
   - **DoNotThrowErrors** - Whether or not jsPlumb will actually throw an exception if an Anchor, Endpoint or Connector that does not exist is requested.
 
@@ -142,7 +143,7 @@ jsPlumb.getInstance({
     strokeStyle: 'rgba(200,0,0,100)'
   },
   DragOptions : { cursor: "crosshair" },
-  Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
+  Endpoints : [ [ "Dot", { radius:7 } ], [ "Dot", { radius:11 } ] ],
   EndpointStyles : [
     { fillStyle:"#225588" }, 
     { fillStyle:"#558822" }
