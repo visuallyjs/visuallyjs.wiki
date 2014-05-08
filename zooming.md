@@ -42,7 +42,7 @@ Maybe you'd like to just grab this:
 window.setZoom = function(zoom, instance, el, transformOrigin) {
   transformOrigin = transformOrigin || [ 0.5, 0.5 ];
   el = el || instance.Defaults.Container;
-  var p = [ "webkit", "moz", "ms", "o", "" ],
+  var p = [ "webkit", "moz", "ms", "o" ],
       s = "scale(" + z + ")",
       oString = (transformOrigin[0] * 100) + "% " + (transformOrigin[1] * 100) + "%";
 
