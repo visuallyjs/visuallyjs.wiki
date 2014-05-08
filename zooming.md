@@ -39,8 +39,9 @@ You now need to tell jsPlumb about the new zoom level:
 Maybe you'd like to just grab this:
 
 ```javascript
-window.setZoom = function(zoom, el, instance, transformOrigin) {
+window.setZoom = function(zoom, instance, el, transformOrigin) {
   transformOrigin = transformOrigin || [ 0.5, 0.5 ];
+  el = el || instance.Defaults.Container;
   var p = [ "webkit", "moz", "ms", "o", "" ],
       s = "scale(" + z + ")",
       oString = (transformOrigin[0] * 100) + "% " + (transformOrigin[1] * 100) + "%";
@@ -59,7 +60,7 @@ window.setZoom = function(zoom, el, instance, transformOrigin) {
 
 **Notes**
 
-- `el` must be a plain DOM element. If you've got a jQuery selector, pass in `el[0]`.
+- `el` must be a plain DOM element. If you've got a jQuery selector, pass in `el[0]`. You don't have to pass in `el`; if you do not, it uses the Container from the jsPlumb instance. But note that in that case, you should not have used a jQuery selector for the Container. It must always be a plain DOM element.
 - `transformOrigin` is optional; it defaults to [0.5, 0.5] - the middle of the element (this is the browser default too)
 - `instance` is an instance of jsPlumb - either `jsPlumb`, the static instance, or some instance you got through `jsPlumb.newInstance(...)`.
 - `zoom` is a decimal where 1 means 100%.
