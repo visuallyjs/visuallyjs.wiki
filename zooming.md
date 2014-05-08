@@ -11,9 +11,9 @@ Changing zoom requires that you do two things:
 
 You need to identify some element that is the parent of all of your nodes and the jsPlumb artefacts. This is probably fairly obvious. What you might not know about, though, is the `Container` concept in jsPlumb.  If you don't, I'd encourage you to go [[read this page|home#container]] just quickly, because the best thing to do is to correctly configure a `Container` and then manipulate the `transform` property of that element.
 
-Let's say we have some `div` called `drawing`, and we're going to use that as the `Container`:
+Let's say we have some `div` whose id is `drawing`, and we're going to use that as the `Container`:
 
-    jsPlumb.Defaults.Container = $("#drawing");
+    jsPlumb.Defaults.Container = "drawing";
     
 #### CSS `transform` property    
     
@@ -38,13 +38,15 @@ You now need to tell jsPlumb about the new zoom level:
 
 If you're using jQuery, maybe you'd like to just grab this:
 
-    var setZoom = function(z, el) {
-        var p = [ "-webkit-", "-moz-", "-ms-", "-o-", "" ],
-            s = "scale(" + z + ")";
+```javascript
+var setZoom = function(z, el) {
+  var p = [ "-webkit-", "-moz-", "-ms-", "-o-", "" ],
+      s = "scale(" + z + ")";
             
-        for (var i = 0; i < p.length; i++)
-            el.css(p[i] + "transform", s);
+  for (var i = 0; i < p.length; i++)
+    el.css(p[i] + "transform", s);
             
-        jsPlumb.setZoom(z);    
-    };
+  jsPlumb.setZoom(z);    
+};
+```
     
