@@ -343,32 +343,11 @@ Notice again that the second argument is the same as the second argument to an `
 <a name="sourcefilter"></a>
 ##### Specifying drag source area
 
-Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. Why two?  The second one didn't occur to me until later. The first one will probably be discontinued at some stage.
-
-##### Supplying a 'parent' parameter
-
-In this code snippet, note the `parent` parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, `someDiv` (the value of this parameter may be a String id or a selector).
-
-    jsPlumb.makeSource("someConnectionSourceDiv", {
-      paintStyle:{ fillStyle:"yellow" },
-      endpoint:"Blank",
-      anchor:"BottomCenter",
-      parent:"someDiv"
-    });
-
-If you just want to say "use the parent of this element", you can supply "parent":
-
-    jsPlumb.makeSource("someConnectionSourceDiv", {
-      paintStyle:{ fillStyle:"yellow" },
-      endpoint:"Blank",
-      anchor:"BottomCenter",
-      parent:"parent"
-    });
-
-This was the original way of handling the `makeSource` drag conundrum in jsPlumb, but it's not as good as supplying a `filter` parameter, which is discussed below. The main problem is that when you use this mechanism you don't actually register the makeSource call on the element you want; instead you register it on some child of that element and supply the element you're really configuring as **parent**.  It's just not quite 'right', conceptually.
+Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. 
 
 ##### Supplying a `filter` parameter
-The second way to handle the drag problem makes much more sense:you supply a 'filter' parameter to the makeSource call, which can be either a function object or a selector. Consider this markup:
+
+This is the preferred way to handle the problem, but it works only in jQuery and Vanilla jsPlumb. How it works is that you supply a `filter` parameter to the makeSource call, which can be either a function object or a selector. Consider this markup:
 
 ```html
 <div id="foo">
@@ -418,32 +397,61 @@ jsPlumb.makeSource("foo", {
 
 In this example, if the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
 
+##### Supplying a `parent` parameter
+
+This was the original solution to the dragging problem, but it isn't as good as the filter solution we just discussed. However, if you are using MooTools or YUI then only this option will work for you.
+
+In this code snippet, note the `parent` parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, `someDiv` (the value of this parameter may be a String id or a selector).
+
+```javascript
+jsPlumb.makeSource("someConnectionSourceDiv", {
+  paintStyle:{ fillStyle:"yellow" },
+  endpoint:"Blank",
+  anchor:"BottomCenter",
+  parent:"someDiv"
+});
+```
+
+If you just want to say "use the parent of this element", you can supply "parent":
+
+```javascript
+jsPlumb.makeSource("someConnectionSourceDiv", {
+  paintStyle:{ fillStyle:"yellow" },
+  endpoint:"Blank",
+  anchor:"BottomCenter",
+  parent:"parent"
+});
+```
+
 ##### Endpoint options with makeSource
 There are many things you can set in an Endpoint options object; for a thorough list see the API documentation for Endpoint.  
 
 Here's an example of specifying that you want an Arrow overlay halfway along any Connection dragged from this Endpoint:
 
-    var exampleGreyEndpointOptions = {
-      endpoint:"Rectangle",
-      paintStyle:{ width:25, height:21, fillStyle:'#666' },
-      isSource:true,
-      connectorStyle : { strokeStyle:"#666" },
-      isTarget:true,
-      connectorOverlays: [ [ "Arrow", { location:0.5 } ] ]
-    };
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:'#666' },
+  isSource:true,
+  connectorStyle : { strokeStyle:"#666" },
+  isTarget:true,
+  connectorOverlays: [ [ "Arrow", { location:0.5 } ] ]
+};
+```
 
 This is an Endpoint that moves around the element it is attached to dependent on the location of other elements in the connections it is attached to (a 'dynamic' anchor):
 
-    var exampleGreyEndpointOptions = {
-      endpoint:"Rectangle",
-      paintStyle:{ width:25, height:21, fillStyle:'#666' },
-      isSource:true,
-      connectorStyle : { strokeStyle:"#666" },
-      isTarget:true,
-      connectorOverlays: [ [ "Arrow", { location:0.5 } ] ]
-      anchor:[ "TopCenter","RightMiddle","BottomCenter","LeftMiddle" ]
-    };
-
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:'#666' },
+  isSource:true,
+  connectorStyle : { strokeStyle:"#666" },
+  isTarget:true,
+  connectorOverlays: [ [ "Arrow", { location:0.5 } ] ]
+  anchor:[ "TopCenter","RightMiddle","BottomCenter","LeftMiddle" ]
+};
+```
 
 ##### Testing if an element is a target or source
 You can test if some element has been made a connection source or target using these methods:
@@ -461,7 +469,7 @@ You can toggle the state of some source or target using these methods:
 
 The return value from these methods is the current jsPlumb instance, allowing you to chain them:
 
-    jsPlumb.setTargetEnabled("aDivId").setSourceEnabled($(".aSelector"));
+`jsPlumb.setTargetEnabled("aDivId").setSourceEnabled($(".aSelector"));`
 
 Note that if you call either of these methods on an element that was not originally configured as a target or source, nothing will happen.
 
@@ -470,7 +478,8 @@ You can check the enabled state of some target or source using these methods:
 - `isTargetEnabled(some id, selector or DOM element)`
 - `isSourceEnabled(some id, selector or DOM element)`
 
-##### Canceling previous makeTarget and/or makeSource calls
+##### Canceling previous `makeTarget` and/or `makeSource` calls
+
 jsPlumb offers four methods to let you cancel previous `makeTarget` or `makeSource` calls. Each of these methods returns the current jsPlumb instance, and so can be chained:
 
 - `unmakeTarget(some id, selector or DOM element)`
@@ -487,7 +496,7 @@ These last two are analogous to the `removeEveryConnection` and `deleteEveryEndp
 ##### Drag Options
 These are options that will be passed through to the supporting library's drag API.  jsPlumb passes everything you supply here through, inserting wrapping functions if necessary for the various lifecycle events that jsPlumb needs to know about.  So if, for example, you pass a function to be called when dragging starts, jsPlumb will wrap that function with a function that does what jsPlumb needs to do, then call yours.
 
-At the time of writing, jsPlumb supports jQuery, MooTools and YUI3, and each of those libraries uses different terminology.  In addition, jQuery's API is more fully featured, providing easy support for setting the zIndex and opacity of elements being dragged, as well as the 'scope' for a drag/drop (allowing you to specify more than one type of drag/drop pair), and hover classes for when a draggable is on the move or over a droppable. If you're using jQuery you can of course just supply these values on the dragOptions; to make it easier, jsPlumb's MooTools and YUI3 adapters recognize  these options and add appropriate callbacks for you.  
+At the time of writing, jsPlumb supports jQuery, MooTools and YUI3, as well as having its own built-in support (actually supplied by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio), and each of those libraries uses different terminology.  In addition, jQuery's API is more fully featured, providing easy support for setting the zIndex and opacity of elements being dragged, as well as the 'scope' for a drag/drop (allowing you to specify more than one type of drag/drop pair), and hover classes for when a draggable is on the move or over a droppable. If you're using jQuery you can of course just supply these values on the dragOptions; to make it easier, jsPlumb's MooTools and YUI3 adapters recognize  these options and add appropriate callbacks for you.  The best drag library to use, though, is Katavorio, which is bundled in vanilla jsPlumb from 1.6.0 onwards: it supports everything jQuery drag supports, as well as multiple scopes and multiple element dragging.
 
 Given that the options here are library-specific, and they are all well-documented, we're going to discuss just the three drag options that behave the same way in all (see below for hoverClass):
 
@@ -495,12 +504,12 @@ Given that the options here are library-specific, and they are all well-document
 - **zIndex** - the zIndex of an element that is being dragged.
 - **scope** - the scope of the draggable.  can only be dropped on a droppable with the same scope.  this is discussed below.
 
-For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable), [MooTools](http://mootools.net/docs/more/Drag/Drag.Move), or [YUI3](http://developer.yahoo.com/yui/3/dd) docs.	
+For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable), [MooTools](http://mootools.net/docs/more/Drag/Drag.Move), [YUI3](http://developer.yahoo.com/yui/3/dd), or [Katavorio](https://github.com/jsplumb/katavorio) docs.	
 	
 ##### Drop Options
-Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  MooTools does not have drop options like jQuery and YUI3 do; droppable functionality in MooTools is actually implemented by the Drag.Move class - the one used to initialise a draggable.  But when you setup an Endpoint in jsPlumb you should ignore that fact, and treat droppables like you would in jQuery or YUI3.  jsPlumb wires everything up for you under the hood.
+Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  MooTools does not have drop options like jQuery, Katavorio and YUI3 do; droppable functionality in MooTools is actually implemented by the Drag.Move class - the one used to initialise a draggable.  But when you setup an Endpoint in jsPlumb you should ignore that fact, and treat droppables like you would in jQuery, Karavorio or YUI3.  jsPlumb wires everything up for you under the hood.
 
-There are three jQuery droppable options that jsPlumb treats as shortcuts in MooTools and YUI3, for the sake of consistency:
+There are three jQuery/Katavorio droppable options that jsPlumb treats as shortcuts in MooTools and YUI3, for the sake of consistency:
 
 - **hoverClass** - the CSS class to attach to the droppable when a draggable is hovering over it.
 - **activeClass** - the CSS class to attach to the droppable when a draggable is, um, being dragged.
@@ -511,35 +520,38 @@ For more information about drop options when using jQuery, see [here](http://doc
 ##### Drag and Drop Scope
 jsPlumb borrowed the concept of 'scope' from jQuery's drag/drop implementation: the notion of which draggables can be dropped on which droppables.  In jsPlumb you can provide a 'scope' entry when creating an Endpoint.  Here's the example grey Endpoint example with 'scope' added:
 
-    var exampleGreyEndpointOptions = {
-      endpoint:"Rectangle",
-      paintStyle:{ width:25, height:21, fillStyle:"#666" },
-      isSource:true,
-      connectionStyle : { strokeStyle:"#666" },
-      isTarget:true,
-      scope:"exampleGreyConnection"
-    };
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:"#666" },
+  isSource:true,
+  connectionStyle : { strokeStyle:"#666" },
+  isTarget:true,
+  scope:"exampleGreyConnection"
+};
+```
 		
 If you do not provide a 'scope' entry, jsPlumb uses a default scope.  Its value is accessible through this method:
 
-    jsPlumb.getDefaultScope();
+`jsPlumb.getDefaultScope();`
 
 If you want to change it for some reason you can do so with this method:
 
-    jsPlumb.setDefaultScope("mySpecialDefaultScope");
+`jsPlumb.setDefaultScope("mySpecialDefaultScope");`
 
 You can also, should you want to, provide the scope value separately on the drag/drop options, like this:
 
-    var exampleGreyEndpointOptions = {
-      endpoint:"Rectangle",
-      paintStyle:{ width:25, height:21, fillStyle:'#666' },
-      isSource:true,
-      connectionStyle : { strokeStyle:"#666" },
-      isTarget:true,
-      dragOptions:{ scope:"dragScope" },
-      dropOptions:{ scope:"dropScope" }
-    };
-
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:'#666' },
+  isSource:true,
+  connectionStyle : { strokeStyle:"#666" },
+  isTarget:true,
+  dragOptions:{ scope:"dragScope" },
+  dropOptions:{ scope:"dropScope" }
+};
+```
 
 <a name="disconnectreconnect"></a>
 ##### Disconnecting and Reconnecting
@@ -548,42 +560,37 @@ By default, jsPlumb will allow you to detach connections from either Endpoint by
 Some examples should help explain:	  
 
 - Create a Connection that is detachable using the mouse, from either Endpoint, and which does not reattach:
-<pre>
-jsPlumb.connect({ source:"someElement", target:"someOtherElement" });
-</pre>		
+
+`jsPlumb.connect({ source:"someElement", target:"someOtherElement" });`
+
 
 - Create a Connection that is not detachable using the mouse:
-<pre>
-jsPlumb.connect({ source:"someElement", target:"someOtherElement", detachable:false });
-</pre>		
+
+`jsPlumb.connect({ source:"someElement", target:"someOtherElement", detachable:false });`
 
 - Create a Connection that is detachable using the mouse and which reattaches on drop:
-<pre>
-jsPlumb.connect({ source:"someElement", target:"someOtherElement", reattach:true });
-</pre>		
+
+`jsPlumb.connect({ source:"someElement", target:"someOtherElement", reattach:true });`
 
 This behaviour can also be controlled using jsPlumb defaults:
-<pre>
+
+```
 jsPlumb.importDefaults({
   ConnectionsDetachable:true,
   ReattachConnections:true
 });
-</pre>		
+```
 
-The default value of ConnectionsDetachable is **true**, and the default value of ReattachConnections is **false**,
-so in actual fact those defaults are kind of pointless. But you probably get the point.
+The default value of ConnectionsDetachable is **true**, and the default value of ReattachConnections is **false**, so in actual fact those defaults are kind of pointless. But you probably get the idea.
 
 ##### Setting detachable/reattach on Endpoints
-Endpoints support the 'detachable' and 'reattach' parameters too. If you create an Endpoint and mark 'detachable:false', then
-all Connections made from that Endpoint will not be detachable.  However, since there are two Endpoints involved in any
-Connection, jsPlumb takes into account the 'detachable' and 'reattach' parameters from both Endpoints when establishing
-a Connection. If either Endpoint declares either of these values as true, jsPlumb assumes the value to be true.  It is possible
-that in a future version of jsPlumb the concepts of detachable and reattach could be made more granular, through the
+
+Endpoints support the `detachable` and `reattach` parameters too. If you create an Endpoint and mark `detachable:false`, then all Connections made from that Endpoint will not be detachable.  However, since there are two Endpoints involved in any Connection, jsPlumb takes into account the `detachable` and `reattach` parameters from both Endpoints when establishing a Connection. If either Endpoint declares either of these values as true, jsPlumb assumes the value to be true.  It is possible that in a future version of jsPlumb the concepts of detachable and reattach could be made more granular, through the
 introduction of parameters like `sourceDetachable`/`targetReattach` etc.
 
 ##### Dropping a dragged Connection on another Endpoint
-If you drag a Connection from its target Endpoint you can then drop it on another suitable target Endpoint - suitable meaning
-that it is of the correct scope and it is not full.  If you try to drop a Connection on another target that is full, the drop will be aborted and then the same rules will apply as if you had dropped the Connection in whitespace: if 'reattach' is set, the Connection will reattach, otherwise it will be removed.
 
-You can drag a Connection from its source Endpoint, but you can only drop it back on its source Endpoint - if you try to drop it on any other source or target Endpoint jsPlumb will treat the drop as if it happened in whitespace. Note that there is an issue with the hoverClass parameter when dragging a source Endpoint: target Endpoints are assigned the hover class, as if you could drop there. But you cannot; this is caused by how jsPlumb uses the underlying library's drag and drop, and is something that will be addressed in a future release.
+If you drag a Connection from its target Endpoint you can then drop it on another suitable target Endpoint - suitable meaning that it is of the correct scope and it is not full.  If you try to drop a Connection on another target that is full, the drop will be aborted and then the same rules will apply as if you had dropped the Connection in whitespace: if `reattach` is set, the Connection will reattach, otherwise it will be removed.
+
+You can drag a Connection from its source Endpoint, but you can only drop it back on its source Endpoint - if you try to drop it on any other source or target Endpoint jsPlumb will treat the drop as if it happened in whitespace. Note that there is an issue with the `hoverClass` parameter when dragging a source Endpoint: target Endpoints are assigned the hover class, as if you could drop there. But you cannot; this is caused by how jsPlumb uses the underlying library's drag and drop, and is something that will be addressed in a future release.
 	
