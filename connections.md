@@ -345,7 +345,7 @@ Notice again that the second argument is the same as the second argument to an `
 
 Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. Why two?  The second one didn't occur to me until later. The first one will probably be discontinued at some stage.
 
-###### Supplying a 'parent' parameter
+##### Supplying a 'parent' parameter
 
 In this code snippet, note the `parent` parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, `someDiv` (the value of this parameter may be a String id or a selector).
 
@@ -367,29 +367,56 @@ If you just want to say "use the parent of this element", you can supply "parent
 
 This was the original way of handling the `makeSource` drag conundrum in jsPlumb, but it's not as good as supplying a `filter` parameter, which is discussed below. The main problem is that when you use this mechanism you don't actually register the makeSource call on the element you want; instead you register it on some child of that element and supply the element you're really configuring as **parent**.  It's just not quite 'right', conceptually.
 
-###### Supplying a `filter` parameter
+##### Supplying a `filter` parameter
 The second way to handle the drag problem makes much more sense:you supply a 'filter' parameter to the makeSource call, which can be either a function object or a selector. Consider this markup:
 
-    <div id="foo">
-      FOO
-      <button>click me</button>
-    <div>
+```html
+<div id="foo">
+  <span>FOO</span>
+  <button>click me</button>
+<div>
+```
 
-Suppose we do not want to interfere with the operation of the "click me" button. We can supply a filter to the makeSource call to do so:
+Let's suppose we do not want to interfere with the operation of the "click me" button. 
 
-    jsPlumb.makeSource("foo", {
-      filter:":not(button)"
-    });
+###### Selector Filter 
 
-or
+We can supply a selector filter to the `makeSource` call to do so:
 
-    jsPlumb.makeSource("foo", {
-      filter:function(event, element) {
-        return event.target.tagName !== "BUTTON";
-      }
-    });
+```javascript
+jsPlumb.makeSource("foo", {
+  filter:":not(button)"
+});
+```
 
-In this second example, if the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
+Valid values for a filter selector are [as per the spec](http://www.w3.org/TR/css3-selectors/). 
+
+###### Negating a Selector Filter
+
+One of the limitations of CSS3 selectors is that the contents of a `:not` selector are restricted to what are called __simple selectors__. What this means is that only one item may appear inside a `:not`, eg. `:not(.someClass)`, `:not(button)` etc. You cannot, however, do something like this: `:not(.myClass button)`.  
+
+To allow for these sorts of negation selectors, you can set the `filterNegate:true` flag and re-write your selector:
+
+```javascript
+jsPlumb.makeSource("foo", {
+  filter:"span",
+  filterNegate:true
+});
+```
+
+###### Filter Function
+
+Alternatively, you can supply a function as the filter:
+
+```javascript
+jsPlumb.makeSource("foo", {
+  filter:function(event, element) {
+    return event.target.tagName !== "BUTTON";
+  }
+});
+```
+
+In this example, if the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
 
 ##### Endpoint options with makeSource
 There are many things you can set in an Endpoint options object; for a thorough list see the API documentation for Endpoint.  
