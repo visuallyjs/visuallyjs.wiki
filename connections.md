@@ -374,12 +374,12 @@ Valid values for a filter selector are [as per the spec](http://www.w3.org/TR/cs
 
 One of the limitations of CSS3 selectors is that the contents of a `:not` selector are restricted to what are called __simple selectors__. What this means is that only one item may appear inside a `:not`, eg. `:not(.someClass)`, `:not(button)` etc. You cannot, however, do something like this: `:not(.myClass button)`.  
 
-To allow for these sorts of negation selectors, you can set the `filterNegate:true` flag and re-write your selector:
+To allow for these sorts of negation selectors, you can set the `filterExclude:true` flag and re-write your selector:
 
 ```javascript
 jsPlumb.makeSource("foo", {
   filter:"span",
-  filterNegate:true
+  filterExclude:true
 });
 ```
 
