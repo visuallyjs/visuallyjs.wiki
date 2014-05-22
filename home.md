@@ -77,7 +77,7 @@ Touch events are supported out of the box.
 ```html
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
 <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
-<script src="PATH_TO/jquery.jsPlumb-1.6.1-min.js "></script>
+<script src="PATH_TO/jquery.jsPlumb-1.6.2-min.js "></script>
 ```
 
 ###### Touch Events
@@ -91,7 +91,7 @@ There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://tou
 ```html
 <script src="//cdnjs.cloudflare.com/ajax/libs/mootools/1.4.5/mootools-core-full-compat-yc.min.js"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/mootools-more/1.4.0.1/mootools-more-yui-compressed.min.js"></script>
-<script src="PATH_TO/mootools.jsPlumb-1.6.1-min.js "></script>
+<script src="PATH_TO/mootools.jsPlumb-1.6.2-min.js "></script>
 ```
 
 ###### Touch Events
@@ -102,7 +102,7 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
 
 ```html
 <script src="//yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
-<script src="PATH_TO/yui.jsPlumb-1.6.0-min.js "></script>
+<script src="PATH_TO/yui.jsPlumb-1.6.2-min.js "></script>
 ```
 
 ###### Touch Events
