@@ -2,7 +2,7 @@
 
 jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG in modern browsers, and VML on IE 8 and below. 
 
-The latest version is 1.6.1. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
+The latest version is 1.6.2. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
 
 jQuery/MooTools/YUI adapter versions are still shipped in 1.6.x, but unless you have a specific need to use one of them, vanilla jsPlumb is recommended.
 
@@ -64,7 +64,7 @@ Don't forget that in IE<9, XHTML is not supported.
 No required imports. 
 
 ```html
-<script src="PATH_TO/dom.jsPlumb-1.6.1-min.js "></script>
+<script src="PATH_TO/dom.jsPlumb-1.6.2-min.js "></script>
 ```
 
 ###### Touch events
@@ -234,8 +234,10 @@ In addition, whenever the mouse is hovering over an Endpoint or Connection, that
 ### Where does jsPlumb add elements?  	
 It's important to understand where in the DOM jsPlumb will add any elements it creates. If you want a TL;DR version, then it boils down to this:
 
-- Everything is added to the document body unless you specify a Container, in which case everything is added to the specified Container.
-- It is strongly recommended that you set a Container.
+- It is strongly recommended that you set a Container before you begin plumbing.
+- A Container is some element that jsPlumb will use as the parent for all of the artefacts it adds to the UI. Typically, you would make this the parent element of the nodes you are connecting.
+- If you do not specify a Container, jsPlumb will infer that the Container should be the `offsetParent` of the first element on which you call `addEndpoint`, `makeSource` or `makeTarget`, or the `offsetParent` of the source element in the first `connect` - whichever happens first.
+
 
 Let's discuss this in more detail.
 		
@@ -247,14 +249,16 @@ It is also quite common for jsPlumb to be used in a page in which the diagram is
 
 #### Container
 
-You can - and **should** - instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `jsPlumb.Defaults.Container` property.
+You can - and **should** - instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `setContainer` method in jsPlumb, or by providing the Container in the parameters to `jsPlumb.getInstance` call.
+
+**Important** This is a change from previous versions of jsPlumb. In previous versions of jsPlumb you could assign the Container directly via the `jsPlumb.Defaults.Container` property. You can still do this - we're in Javascript here of course, it's a free-for-all - but it will be ignored.
 
 Some examples:
 		
-- Set a container to use as the default container, using a jQuery selector (you can supply MooTools/YUI selectors if that's the library you're using), and then add an Endpoint.  The related UI artefact will be a child of the document body:
+- Set a Container to use as the default Container, using a jQuery selector, and then add an Endpoint.  The related UI artefact will be a child of the document body:
 
 ```javascript
-jsPlumb.Defaults.Container = $("body");
+jsPlumb.setContainer($("body"));
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
@@ -262,8 +266,7 @@ jsPlumb.addEndpoint(someDiv, { endpoint options });
 - Set a container to use as the default container, using Plain Old DOM:
 
 ```javascript
-var someElement = document.getElementById("foo");
-jsPlumb.Defaults.Container = someElement;
+jsPlumb.setContainer(document.getElementById("foo"));
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 ```
@@ -271,7 +274,7 @@ jsPlumb.addEndpoint(someDiv, { endpoint options });
 - Set a container to use as the default container, using an element id, and then connect two elements.  The elements created in this example will be children of the element with id "containerId":
 
 ```javascript
-jsPlumb.Defaults.Container = "containerId";
+jsPlumb.setContainer("containerId");
 ...
 jsPlumb.connect({ source:someDiv, target:someOtherDiv });
 ```
@@ -291,10 +294,10 @@ The container you choose should have `position:relative` set on it, because it i
 
 <a name="dragging"></a>
 ### Element Dragging
-A common feature of interfaces using jsPlumb is that the elements are draggable.  You should use `jsPlumb.draggable` to configure this:
+A common feature of interfaces using jsPlumb is that the elements are draggable.  You should use `jsPlumbInstance.draggable` to configure this:
 
 ```javascript
-jsPlumb.draggable("elementId");
+myInstanceOfJsPlumb.draggable("elementId");
 ```
 
 ...because if you don't, jsPlumb won't know that an element has been dragged, and it won't repaint the element.
@@ -302,12 +305,14 @@ jsPlumb.draggable("elementId");
 You can also pass a selector from your library in to this method:
 
 ```javascript
-jsPlumb.draggable($(".someClass"));
+myInstanceOfJsPlumb.draggable($(".someClass"));
 ```
 
 This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below). 
 
 If you absolutely cannot use `jsPlumb.draggable`, you will have to arrange to repaint the drag element manually, via `jsPlumb.repaint`.
+
+**Note** `jsPlumb` is an instance of the `jsPlumbInstance` class. If you are working with your own instances of jsPlumb, be sure to call the `draggable` method on those instances, not the global instance.
 
 ###### Vanilla jsPlumb 
 In vanilla jsPlumb, drag support is provided by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio). Katavorio supports drag containment and constraining elements to a grid, as well as drag/drop of multiple elements.
