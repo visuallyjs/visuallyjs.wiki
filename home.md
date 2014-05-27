@@ -2,7 +2,7 @@
 
 jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG in modern browsers, and VML on IE 8 and below. 
 
-The latest version is 1.6.2. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
+The latest version is 1.6.3. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
 
 jQuery/MooTools/YUI adapter versions are still shipped in 1.6.x, but unless you have a specific need to use one of them, vanilla jsPlumb is recommended.
 
@@ -64,7 +64,7 @@ Don't forget that in IE<9, XHTML is not supported.
 No required imports. 
 
 ```html
-<script src="PATH_TO/dom.jsPlumb-1.6.2-min.js "></script>
+<script src="PATH_TO/dom.jsPlumb-1.6.3-min.js "></script>
 ```
 
 ###### Touch events
@@ -77,7 +77,7 @@ Touch events are supported out of the box.
 ```html
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
 <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
-<script src="PATH_TO/jquery.jsPlumb-1.6.2-min.js "></script>
+<script src="PATH_TO/jquery.jsPlumb-1.6.3-min.js "></script>
 ```
 
 ###### Touch Events
@@ -91,7 +91,7 @@ There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://tou
 ```html
 <script src="//cdnjs.cloudflare.com/ajax/libs/mootools/1.4.5/mootools-core-full-compat-yc.min.js"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/mootools-more/1.4.0.1/mootools-more-yui-compressed.min.js"></script>
-<script src="PATH_TO/mootools.jsPlumb-1.6.2-min.js "></script>
+<script src="PATH_TO/mootools.jsPlumb-1.6.3-min.js "></script>
 ```
 
 ###### Touch Events
@@ -102,7 +102,7 @@ There is currently no solution to enable touch events with MooTools and jsPlumb.
 
 ```html
 <script src="//yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
-<script src="PATH_TO/yui.jsPlumb-1.6.2-min.js "></script>
+<script src="PATH_TO/yui.jsPlumb-1.6.3-min.js "></script>
 ```
 
 ###### Touch Events
