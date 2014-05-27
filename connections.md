@@ -4,7 +4,14 @@
 - [Drag and Drop Connections](#draganddrop)  		
 - [Elements as sources and targets](#sourcesandtargets)
   - [Sources](#makesource)    
+      - [Specifying drag source area](#sourcefilter)
+      - [Endpoint options](#makeSourceOptions)
   - [Targets](#maketarget)
+      - [Preventing Loopback Connections](#loopback)
+      - [Unique Endpoint per Target](#uniqueEndpoint)
+      - [Deleting Endpoints on Detach](#deleteOnDetach)
+      - [Detaching connections made with the mouse](#detachMouse)
+      - [Target Anchors positions with makeTarget](#targetAnchorPositions)
 
 <a name="programmatic"></a>
 #### Programmatic Connections
@@ -183,18 +190,31 @@ Notice in the `endpointOptions` object above there is a parameted called `isTarg
 
 `makeTarget` also supports the `maxConnections` and `onMaxConnections` parameters, as `makeSource` does, but note that `onMaxConnections` is passed one extra parameter than its corresponding callback from `makeSource` - the Connection the user tried to drop:</p>
 
-    jsPlumb.makeTarget("aTargetDiv", { 
-      isTarget:true, 
-      maxConnections:5,
-      endpoint:"Rectangle", 
-      paintStyle:{ fillStyle:"gray" },
-      maxConnections:3,
-      onMaxConnections:function(info, originalEvent) {
-    	console.log("user tried to drop connection", info.connection, "on element", info.element, "with max connections", info.maxConnections);
-      }
-    };
+```js
+jsPlumb.makeTarget("aTargetDiv", { 
+  isTarget:true, 
+  maxConnections:5,
+  endpoint:"Rectangle", 
+  paintStyle:{ fillStyle:"gray" },
+  maxConnections:3,
+  onMaxConnections:function(info, originalEvent) {
+    console.log("user tried to drop connection", info.connection, "on element", info.element, "with max connections", info.maxConnections);
+  }
+};
+```
 
-		
+<a id="loopback"></a>
+##### Preventing Loopback Connections
+
+In vanilla jsPlumb only, you can instruct jsPlumb to prevent loopback connections without having to resort to a [[beforeDrop interceptor|interceptors]]. You do this by setting `allowLoopback:false` on the parameters passed to the `makeTarget` method:
+
+```js
+jsPlumb.makeTarget("foo", {
+  allowLoopback:false
+});
+```
+
+<a id="uniqueEndpoint"></a>
 ##### Unique Endpoint per Target
 
 jsPlumb will create a new Endpoint using the supplied information every time a new Connection is established on the target element, by default, but you can override this behaviour and tell jsPlumb that it should create at most one Endpoint, which it should attempt to use for subsequent Connections:
@@ -209,7 +229,8 @@ jsPlumb will create a new Endpoint using the supplied information every time a n
 
 Here, the `uniqueEndpoint` parameter tells jsPlumb that there should be at most one Endpoint on this element.  Notice that `maxConnections` is not set: the default is 1, so in this setup we have told jsPlumb that `aTargetDiv` can receive one Connection and no more.
 
-##### Deleting Endpoints on Detach
+<a id="deleteOnDetach"></a>
+##### de
 By default, any Endpoints created using makeTarget have `deleteEndpointsOnDetach` set to true, which means that once all Connections to that Endpoint are removed, the Endpoint is deleted.  You can override this by setting the flag to true on the `makeTarget` call:
 
     var endpointOptions = { 
@@ -224,6 +245,7 @@ By default, any Endpoints created using makeTarget have `deleteEndpointsOnDetach
 
 In this setup we have told jsPlumb to create an Endpoint the first time `aTargetElement` receives a Connection, and to not delete it even if there are no longer any Connections to it.  The created Endpoint will be reused for subsequent Connections, and can support a maximum of 5.
 
+<a id="detachMouse"></a>
 ##### Detaching connections made with the mouse
 As with `jsPlumb.connect`, Connections made with the mouse after setting up Endpoints with one of the functions we've just covered will be, by default, detachable.  You can prevent this in the jsPlumb defaults, as previously mentioned:
 
@@ -254,10 +276,10 @@ And you can also set this on a per-endpoint (or source/target) level, like in th
 
 Note that in the jsPlumb defaults, by convention each word in a parameter is capitalised ("ConnectionsDetachable"), whereas for a call to one of these methods, we use camel case ("connectionsDetachable").
 
+<a id="targetAnchorPositions"></a>
 ##### Target Anchors positions with makeTarget
 When using the `makeTarget` method, jsPlumb allows you to provide a callback function to be used to determine
-the appropriate location of a target Anchor for every new Connection dropped on the given target.  It may be the
-case that you want to take some special action rather than just relying on one of the standard Anchor mechanisms.
+the appropriate location of a target Anchor for every new Connection dropped on the given target.  It may be the case that you want to take some special action rather than just relying on one of the standard Anchor mechanisms.
 
 This is achieved through an extended Anchor syntax (note that this syntax is **not supported** in the `jsPlumb.addEndpoint` method) that supplies a "positionFinder" to the anchor specification.  jsPlumb provides two of these by default; you can register your own on jsPlumb and refer to them by name, or just supply a function. Here's a few examples:
 
@@ -284,7 +306,7 @@ jsPlumb.makeTarget("someElement", {
 
 The Grid position finder takes a `grid` parameter that defines the size of the grid required. [3,3] means 3 rows and 3 columns.
 
-##### Supplying your own position finder
+###### Supplying your own position finder
 To supply your own position finder to jsPlumb you first need to create the callback function. First let's take a look at what the source code for the `Grid` position finder looks like:
 
 <pre>
@@ -423,6 +445,7 @@ jsPlumb.makeSource("someConnectionSourceDiv", {
 });
 ```
 
+<a id="makeSourceOptions"></a>
 ##### Endpoint options with makeSource
 There are many things you can set in an Endpoint options object; for a thorough list see the API documentation for Endpoint.  
 
