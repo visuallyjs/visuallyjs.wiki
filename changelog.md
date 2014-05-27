@@ -1,3 +1,20 @@
+## `.6.3
+
+### Changes between 1.6.2 and 1.6.3
+
+#### Backwards Compatibility
+
+- No issues
+
+### New Functionality
+
+- added optional `allowLoopback` boolean parameter to vanilla jsPlumb's `makeTarget` method. 
+
+### Issues
+
+- None
+
+
 ## 1.6.2
 
 
