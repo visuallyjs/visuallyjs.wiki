@@ -1,6 +1,6 @@
 ## Styling via CSS
 
-Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, as previously discussed, but due to the fact that the Canvas renderer is completely unaware of CSS, and also that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on versions of IE earlier than 9.
+Using CSS to style the artefacts that jsPlumb creates is a lot more flexible than using `paintStyle` or `hoverPaintStyle`, but due to the fact that you cannot style things like stroke color or line width in VML, it's only really useful for SVG.  Of course, if you know your users won't be using VML then it's a great choice - and nowadays that is just a question of whether or not you will have any users on versions of IE earlier than 9.
 
 On this page we'll first run through the default CSS classes that jsPlumb attaches, followed by a quick explanation for how to attach your own, and then we'll discuss how to style SVG (and then how you *would* style VML, if it were supported)
 
@@ -22,12 +22,12 @@ By default, jsPlumb adds a specific class to each of the three types of elements
 
 In a simple UI, you can set appropriate z-index values for these classes. The jsPlumb demo pages, for instance, typically use a class of `.window` for the nodes in each demo page, and the z-index of the UI is controlled with CSS rules like this:
 
-<pre>
+```css
 .window { z-index:20; }
 ._jsPlumb_connector { z-index:4; }
 ._jsPlumb_endpoint { z-index:5; }
 ._jsPlumb_overlay { z-index:6; }
-</pre>
+```
 
 ### Interactive CSS Classes
 jsPlumb assigns these classes on both Connectors and Endpoints when specific user interactivity occurs:
@@ -38,40 +38,46 @@ jsPlumb assigns these classes on both Connectors and Endpoints when specific use
 <tr><td>Element Dragging</td><td>_jsPlumb_element_dragging</td><td>elementDraggingClass</td><td>Assigned to all Connections whose source or target element is currently being dragged, and to their Endpoints.</td></tr>
 <tr><td>Source Element Dragging</td><td>_jsPlumb_source_element_dragging</td><td>sourceElementDraggingClass</td><td>Assigned to all Connections whose source element is being dragged, and to their Endpoints</td></tr>
 <tr><td>Target Element Dragging</td><td>_jsPlumb_target_element_dragging</td><td>targetElementDraggingClass</td><td>Assigned to all Connections whose target element is being dragged, and to their Endpoints</td></tr>
-<tr><td>Anchor Class</td><td>_jsPlumb_endpoint_anchor_***</td><td>endpointAnchorClassPrefix</td><td>Assigned to Endpoints, and their associated elements, that have either a static Anchor with an associated class, or a Dynamic Anchor whose individual locations have an associated CSS class. The `***` suffix in the class name above is the associated class.  Note that this class is added to both the artefact that jsPlumb creates and also the element on which the Endpoint resides, so you will normally have to build a selector with more criteria than just this class in order to target things properly. See the documentation regarding Anchors for a discussion of this.</td></tr>
+<tr><td>Anchor Class</td><td>***_jsPlumb_endpoint_anchor_***</td><td>endpointAnchorClassPrefix</td><td>Assigned to Endpoints, and their associated elements, that have either a static Anchor with an associated class, or a Dynamic Anchor whose individual locations have an associated CSS class. The `***` suffix in the class name above is the associated class.  Note that this class is added to both the artefact that jsPlumb creates and also the element on which the Endpoint resides, so you will normally have to build a selector with more criteria than just this class in order to target things properly. See the documentation regarding Anchors for a discussion of this.</td></tr>
 <tr><td>Drop Allowed on Endpoint</td><td>_jsPlumb_endpoint_drop_allowed</td><td>endpointDropAllowedClass</td><td>Assigned to an Endpoint when another Endpoint is hovering over it and a drop would be allowed</td></tr>
 <tr><td>Drop Forbidden on Endpoint</td><td>_jsPlumb_endpoint_drop_forbidden</td><td>endpointDropForbiddenClass</td><td>Assigned to an Endpoint when another Endpoint is hovering over it and a drop would not be allowed</td></tr>
 <tr><td>Connection Hover</td><td>_jsPlumb_source_hover</td><td>hoverSourceClass</td><td>Assigned to the source element in a Connection when the mouse is hovering over the Connection</td></tr>
 <tr><td>Connection Hover</td><td>_jsPlumb_target_hover</td><td>hoverTargetClass</td><td>Assigned to the target element in a Connection when the mouse is hovering over the Connection</td></tr>
-<tr><td>Drag</td><td>_jsPlumb_drag_select</td><td>dragSelectClass</td><td>Assigned to the document body whenever a drag is in progress. Mostly for MooTools/YUI, it allows you to ensure document selection is disabled - see [[here|home#dragSelection]]</td></tr>
+<tr><td>Drag</td><td>_jsPlumb_drag_select</td><td>dragSelectClass</td><td>Assigned to the document body whenever a drag is in progress. Mostly for MooTools/YUI, it allows you to ensure document selection is disabled - see [here](home#dragSelection)</td></tr>
 </table>
 
 **Note** the last two classes work in conjunction with the `checkDropAllowed` interceptor that you can register on jsPlumb. For more information about interceptors, see [[here|interceptors]], but in a nutshell you just provide a function that takes the two Endpoints and a Connection as argument, and returns whether not a drop would be allowed:
 
-    jsPlumb.bind("checkDropAllowed", function(params) {
-      // Here you have access to:
-      // params.sourceEndpoint
-      // params.targetEndpoint
-      // params.connection
+```javascript
+jsPlumb.bind("checkDropAllowed", function(params) {
+  // Here you have access to:
+  // params.sourceEndpoint
+  // params.targetEndpoint
+  // params.connection
       
-      return true; // or false.  in this case we say drop is allowed.
-    });
+  return true; // or false.  in this case we say drop is allowed.
+});
+```
     
 ### Preventing selection while dragging
 MooTools and YUI3 do not prevent the default browser behaviour of selecting DOM elements when dragging, so jsPlumb puts a class on the body that you can use to disable it yourself:
 
-    _jsPlumb_drag_select
+```css
+_jsPlumb_drag_select
+```
     
 A suitable value for this (from the jsPlumb demos) is:
 
-    ._jsPlumb_drag_select {
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        -khtml-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;    
-    }
+```css
+._jsPlumb_drag_select {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;    
+}
+```
 
 ### Custom CSS Classes
 
@@ -93,26 +99,32 @@ These parameters should be supplied as a String; they will be appended as-is to 
 
 SVG connections in jsPlumb consist of a parent `svg` element, inside of which there are one or more `path` elements, depending on whether or not you have specified an `outlineStyle`.  To target the path element for some connection, you need a rule like this:
 
-    svg path {
-      stroke:red;
-    }
+```css
+svg path {
+  stroke:red;
+}
+```
     
 Hooking this up to the custom class mechanism, you might do something like this:    
 
-    jsPlumb.connect({
-        source:"someElement",
-        target:"someOtherElement",
-        cssClass:"redLine"
-    });
+```javascript
+jsPlumb.connect({
+  source:"someElement",
+  target:"someOtherElement",
+  cssClass:"redLine"
+});
+```
 
 CSS:
 
-    svg.redLine path {
-        stroke:red;
-        stroke-width:3;
-    }
+```css
+svg.redLine path {
+  stroke:red;
+  stroke-width:3;
+}
+```
 
-You might be thinking to yourself, why have the `svg` and `path` elements in this?  In fact they are  perhaps not required: they're just there to call out the fact that this is a style on an SVG connector.
+You might be thinking to yourself, why have the `svg` and `path` elements in this?  In fact they are perhaps not required: they're just there to call out the fact that this is a style on an SVG connector.
 
 #### Endpoints
 SVG Endpoints created by jsPlumb consist of a `div`, inside of which is an `svg` parent element, inside of which there is some shape, the tag name of which depends on the type of Endpoint:
@@ -125,25 +137,30 @@ SVG Endpoints created by jsPlumb consist of a `div`, inside of which is an `svg`
 
 So you can choose, when writing CSS rules for these, whether or not you specify the shape exactly, or just leave it up to a wildcard:
 
-    jsPlumb.addEndpoint("someElement", {
-        cssClass:"aRedEndpoint",
-        endpoint:"Dot"
-    });
+```javascript
+jsPlumb.addEndpoint("someElement", {
+  cssClass:"aRedEndpoint",
+  endpoint:"Dot"
+});
+```
 
 CSS:
 
-    .aRedEndpoint svg circle {
-        fill:red;
-        stroke:yellow;
-    }
+```css
+.aRedEndpoint svg circle {
+  fill:red;
+  stroke:yellow;
+}
+```
 
 ...or:
 
-    .aRedEndpoint svg * {
-        fill:red;
-        stroke:yellow;
-    }
-
+```css
+.aRedEndpoint svg * {
+  fill:red;
+  stroke:yellow;
+}
+```
 
 For a full discussion of the properties you can configure on an SVG element via CSS, I refer you to [the SVG spec](http://www.w3.org/TR/SVG/styling.html#StylingWithCSS).
 
