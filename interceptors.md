@@ -1,9 +1,9 @@
 ### Interceptors
 Interceptors are basically event handlers from which you can return a value that tells jsPlumb to abort what it is that it was doing.  There are currently two interceptors supported - `beforeDrop`, which is called when the user has dropped a Connection onto some target, and `beforeDetach`, which is called when the user is attempting to detach a Connection. 
 
-Interceptors can be registered via the `bind` method on jsPlumb just like any other event listeners, and they can also be passed in to the `jsPlumb.addEndpoint`, `jsPlumb.makeSource` and `jsPlumb.makeTarget` methods.  
+Interceptors can be registered via the `bind` method on an instance of jsPlumb just like any other event listeners, and they can also be passed in to the `addEndpoint`, `makeSource` and `makeTarget` methods.  
 
-Note that binding `beforeDrop` (as an example) on jsPlumb itself is like a catch-all: it will be called every time a Connection is dropped on _any_ Endpoint, unless that Endpoint has its own `beforeDrop` interceptor. But passing a beforeDrop callback into an Endpoint constrains that callback to just the Endpoint in question.  		
+Note that binding `beforeDrop` (as an example) on a jsPlumb instance itself is like a catch-all: it will be called every time a Connection is dropped on _any_ Endpoint, unless that Endpoint has its own `beforeDrop` interceptor. But passing a beforeDrop callback into an Endpoint constrains that callback to just the Endpoint in question.  		
 
 #### beforeDrop
 This event is fired when a new or existing connection has been dropped. Your callback is passed a JS object with these fields:
