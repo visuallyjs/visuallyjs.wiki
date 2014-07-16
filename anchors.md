@@ -10,6 +10,7 @@
   - [Continuous Anchors](#continuous)
     - [Continuous Anchor Faces](#continuousfaces)
   - [Associating CSS classes with Anchors](#css)
+    - [Changing the anchor class prefix](#anchorprefix)
 
 <a name="intro"></a>
 ### Introduction
@@ -176,9 +177,9 @@ Note in this example I specified only "anchor", rather than "anchors" - jsPlumb 
 
 ```javascript
 jsPlumb.connect({
-	source:someDiv,
-	target:someOtherDiv,
-	anchors:["BottomCenter", "Continuous"]
+  source:someDiv,
+  target:someOtherDiv,
+  anchors:["Bottom", "Continuous"]
 });
 ```
 
@@ -188,8 +189,8 @@ Note also that Continuous Anchors can be specified on `addEndpoint` calls:
 
 ```javascript
 jsPlumb.addEndpoint(someDiv, {
-	anchor:"Continuous",
-	paintStyle:{ fillStyle:"red" }
+  anchor:"Continuous",
+  paintStyle:{ fillStyle:"red" }
 });
 ```
 
@@ -197,13 +198,13 @@ jsPlumb.addEndpoint(someDiv, {
 
 ```javascript
 jsPlumb.makeSource(someDiv, {
-	anchor:"Continuous",
-	paintStyle:{ fillStyle:"red" }
+  anchor:"Continuous",
+  paintStyle:{ fillStyle:"red" }
 });
 
 jsPlumb.makeTarget(someDiv, {
-	anchor:"Continuous",
-	paintStyle:{ fillStyle:"red" }
+  anchor:"Continuous",
+  paintStyle:{ fillStyle:"red" }
 });
 ```
 
@@ -219,7 +220,7 @@ By default, a Continuous anchor will choose points from all four faces of the el
 
 ```javascript
 jsPlumb.makeSource(someDiv, {
-    anchor:["Continuous", { faces:["top", "left"] } ]
+    anchor:["Continuous", { faces:[ "top", "left" ] } ]
 });
 ```
 
@@ -299,6 +300,7 @@ and
 bar
 ```
     
+<a name="anchorprefix"></a>
 ##### Changing the anchor class prefix
 
 The prefix used with anchor classes is stored as the jsPlumb member `endpointAnchorClass`.  You can change this to whatever you like on some instance of jsPlumb:
