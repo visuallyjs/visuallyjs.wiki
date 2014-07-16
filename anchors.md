@@ -3,8 +3,12 @@
   1. [Introduction](#intro)
   - [Static Anchors](#static)
   - [Dynamic Anchors](#dynamic)
+    - [Default Dynamic Anchor](#dynamicdefault)
+    - [Location Selection](#dynamiclocation)
   - [Perimeter Anchors](#perimeter)
+    - [Perimeter Anchor Rotation](#perimeterrotation)
   - [Continuous Anchors](#continuous)
+    - [Continuous Anchor Faces](#continuousfaces)
   - [Associating CSS classes with Anchors](#css)
 
 <a name="intro"></a>
@@ -31,10 +35,10 @@ jsPlumb has nine default anchor locations you can use to specify where the Conne
 - `TopLeft`
 - `Center`
 			
-Each of these string representations is just a wrapper around the underlying array-based syntax  `[x, y, dx, dy]`, where `x` and `y `are coordinates in the interval `[0,1]` specifying the position of the anchor, and `dx` and `dy` are coordinates in the interval `[-1, 1]` specifying the orientation of the curve incident to the anchor. For example, `[0, 0.5, -1, 0]` defines a `LeftCenter` anchor with a connector curve that emanates leftward from the anchor. Similarly, `[0.5, 0, 0, -1]` defines a `CenterTop` anchor with a connector curve emanating upwards.	
+Each of these string representations is just a wrapper around the underlying array-based syntax  `[x, y, dx, dy]`, where `x` and `y `are coordinates in the interval `[0,1]` specifying the position of the anchor, and `dx` and `dy`,which specify the orientation of the curve incident to the anchor, can have a value of 0, 1 or -1. For example, `[0, 0.5, -1, 0]` defines a `Left` anchor with a connector curve that emanates leftward from the anchor. Similarly, `[0.5, 0, 0, -1]` defines a `Top` anchor with a connector curve emanating upwards.	
 
 ```javascript
-jsPlumb.connect({...., anchor:"BottomCenter", ... });
+jsPlumb.connect({...., anchor:"Bottom", ... });
 ```
 
 is identical to:
@@ -53,7 +57,7 @@ jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1, 0, 50 ], ... });
 #### Dynamic Anchors
 These are Anchors that can be positioned in one of a number of locations, choosing the one that is most appropriate each time something moves or is painted in the UI.
 
-There is no special syntax for creating a DynamicAnchor; you just provide an array of individual Static Anchor specifications, eg:
+There is no special syntax for creating a Dynamic Anchor; you just provide an array of individual Static Anchor specifications, eg:
 
 ```javascript
 var dynamicAnchors = [ [ 0.2, 0, 0, -1 ],  [ 1, 0.2, 1, 0 ], 
@@ -62,6 +66,16 @@ var dynamicAnchors = [ [ 0.2, 0, 0, -1 ],  [ 1, 0.2, 1, 0 ],
 jsPlumb.connect({...., anchor:dynamicAnchors, ... });
 ```
 
+Note that you can mix the types of these individual Static Anchor specifications:
+
+```javascript
+var dynamicAnchors = [ [ 0.2, 0, 0, -1 ],  [ 1, 0.2, 1, 0 ], 
+			   "Top", "Bottom" ];
+
+jsPlumb.connect({...., anchor:dynamicAnchors, ... });
+```
+
+<a name="dynamicdefault"></a>
 ##### Default Dynamic Anchor
 jsPlumb provides a dynamic anchor called `AutoDefault` that chooses from `Top`, `Right`, `Bottom` and `Left`:
 
@@ -69,6 +83,7 @@ jsPlumb provides a dynamic anchor called `AutoDefault` that chooses from `Top`, 
 jsPlumb.connect({...., anchor:"AutoDefault", ... });
 ```
 
+<a name="dynamiclocation"></a>
 ##### Location Selection
 The algorithm that decides which location to choose just calculates which location is closest to the center of the other element in the Connection.  It is possible that future versions of jsPlumb could support more sophisticated choice algorithms, if the need arose.
 
@@ -127,6 +142,7 @@ jsPlumb.connect({
 });
 ```
 
+<a name="perimeterrotation"></a>
 ##### Perimeter Anchor Rotation
 You can supply a `rotation` value to a Perimeter anchor - an example can be seen in <a href="../jquery/perimeterAnchorsDemo.html" target="_blank">this demo</a>. Here's how you would use it:
 
@@ -196,7 +212,8 @@ jsPlumb.makeTarget(someDiv, {
 ```javascript
 jsPlumb.Defaults.Anchor = "Continuous";
 ```
-                
+      
+<a name="continuousfaces"></a>          
 ##### Continuous Anchor Faces
 By default, a Continuous anchor will choose points from all four faces of the element on which it resides.  You can control this behaviour, though, with the `faces` parameter on the anchor spec:
 
