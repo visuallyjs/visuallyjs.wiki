@@ -18,6 +18,6 @@ jQuery offers a `revert` option that you can use to instruct it to revert a drag
 
 Unfortunately, the animation that runs the revert does not offer any lifecycle callback methods - no 'step', no 'complete', etc - so its not possible for jsPlumb to know that the revert animation is taking place.
 
-#### DOM Adapter supported properties
+#### Vanilla jsPlumb supported properties
 
-The DOM adapter supports only `left` and `top` properties in the animate method.
+The adapter used by vanilla jsPlumb (from 1.6.0 onwards) supports only `left` and `top` properties in the animate method.
