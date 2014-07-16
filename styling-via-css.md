@@ -14,10 +14,10 @@ By default, jsPlumb adds a specific class to each of the three types of elements
 
 <table width="90%" class="table" style="align:left;font-size:12px;">
 <tr><th>Component</th><th>CSS Class</th><th>jsPlumb Member</th></tr>
-<tr><td>Connector</td><td>\_jsPlumb\_connector</td><td>connectorClass</td></tr>
-<tr><td>Endpoint</td><td>\_jsPlumb\_endpoint</td><td>endpointClass</td></tr>
-<tr><td>Endpoint when full</td><td>\_jsPlumb\_endpoint_full</td><td>endpointFullClass</td></tr>
-<tr><td>Overlay</td><td>\_jsPlumb\_overlay</td><td>overlayClass</td></tr>
+<tr><td>Connector</td><td>_jsPlumb_connector</td><td>connectorClass</td></tr>
+<tr><td>Endpoint</td><td>_jsPlumb_endpoint</td><td>endpointClass</td></tr>
+<tr><td>Endpoint when full</td><td>_jsPlumb_endpoint_full</td><td>endpointFullClass</td></tr>
+<tr><td>Overlay</td><td>_jsPlumb_overlay</td><td>overlayClass</td></tr>
 </table>
 
 In a simple UI, you can set appropriate z-index values for these classes. The jsPlumb demo pages, for instance, typically use a class of `.window` for the nodes in each demo page, and the z-index of the UI is controlled with CSS rules like this:
