@@ -1,7 +1,7 @@
 ## Querying jsPlumb
 
 - **Connections**
-  - [[Selecting and operating on a list of Connections|#select]] 
+  - [Selecting and operating on a list of Connections](#select)
     - [[Iterating through results](#selectIterate)
     - [[Other properties/functions](#selectOther)
   - [[getConnections|#getConnections]] Retrieving static Connection lists
