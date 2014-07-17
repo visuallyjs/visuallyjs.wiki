@@ -1,15 +1,15 @@
 ## Querying jsPlumb
 
-- #### Connections
+- ####Connections
   - [**select**](#select) Selecting and operating on a list of Connections
   - [**getConnections**](#getConnections) Retrieving static Connection lists
     - [Examples](#getConnectionsExamples)
-- #### Endpoints
+- ####Endpoints
 
 ### Connections
 There are two ways of retrieving connection information from jsPlumb. `getConnections` is the original method; this method has since been supplanted by `jsPlumb.select`, a much more versatile variant (although which, admittedly, uses getConnections internally).
 
-<a id="getConnections"></a>
+<a name="getConnections"></a>
 #### getConnections
 			
 ##### Retrieving connections for a single scope
