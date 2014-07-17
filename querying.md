@@ -1,123 +1,15 @@
 ## Querying jsPlumb
 
-- ####Connections
-  - [**select**](#select) Selecting and operating on a list of Connections
-  - [**getConnections**](#getConnections) Retrieving static Connection lists
+- **Connections**
+  - [[Selecting and operating on a list of Connections|#select]] 
+    - [[Iterating through results](#selectIterate)
+    - [[Other properties/functions](#selectOther)
+  - [[getConnections|#getConnections]] Retrieving static Connection lists
     - [Examples](#getConnectionsExamples)
-- ####Endpoints
+- **Endpoints**
 
 ### Connections
 There are two ways of retrieving connection information from jsPlumb. `getConnections` is the original method; this method has since been supplanted by `jsPlumb.select`, a much more versatile variant (although which, admittedly, uses getConnections internally).
-
-<a name="getConnections"></a>
-#### getConnections
-			
-##### Retrieving connections for a single scope
-To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
-
-```javascript
-var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
-```
-
-Compare this with:
-
-```javascript
-var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
-```
-
-##### More advanced filtering
-getConnections optionally takes a JS object specifying filter parameters, of which there are three:
-
-- **scope** - the scope(s) of the connection type(s) you wish to retrieve
-- **source** - limits the returned connections to those that have this source id
-- **target** - limits the returned connections to those that have this target id
-
-Each of these three parameters may be supplied as a string, which for source and target is an element id and for scope is the name of the scope, or a list of strings.  Also, you can pass "*" in as the value for any of these - a wildcard, meaning any value.  See the examples below.
-
-**Important:** The return value of a call to getConnection using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
-
-```javascript
-jsPlumb.getConnections({
-  scope:["someScope", "someCustomScope"]
-});
-```
-
-would result in this output:			
-
-```javascript
-{
-  "someScope" : [ 1..n Connections ],
-  "someCustomScope": [ 1..m Connections ]
-}
-```
-
-This has tripped up many a developer who has been reluctant to take the time to read the documentation.  
-
-There is an optional second parameter that tells getConnections to flatten its output and just return you an array.  The previous example with this parameter would look like this:
-
-```javascript
-jsPlumb.getConnections({
-  scope:["someScope", "someCustomScope"]
-}, true);
-```
-
-...and would result in this output:			
-
-    [ 1..n Connections ]
-
-<a id="getConnections"></a>
-The following examples show the various ways you can get connection information:
-
-- Get all connections:	
-<pre>
-jsPlumb.getAllConnections();
-</pre>
-- Get all connections for the default scope only(return value is a list):
-<pre>
-jsPlumb.getConnections();
-</pre>
-- Get all connections for the given scope (return value is a list):	
-<pre>
-jsPlumb.getConnections({scope:"myTestScope"});</pre>
-- Get all connections for the given scopes (return value is a map of scope names to connection lists):	
-<pre>
-jsPlumb.getConnections({
-        scope:["myTestScope", "yourTestScope"]
-});
-</pre>
-- Get all connections for the given source (return value is a map of scope names to connection lists):
-<pre>
-jsPlumb.getConnections({
-        source:"mySourceElement"
-});
-</pre>
-- Get all connections for the given sources (return value is a map of scope names to connection lists):	
-<pre>
-jsPlumb.getConnections({
-        source:["mySourceElement", "yourSourceElement"]
-});
-</pre>
-- Get all connections for the given target (return value is a map of scope names to connection lists):
-<pre>
-jsPlumb.getConnections({
-        target:"myTargetElement"
-});
-</pre>
-- Get all connections for the given source and targets (return value is a map of scope names to connection lists):
-<pre>
-jsPlumb.getConnections({
-        source:"mySourceElement", 
-        target:["target1", "target2"]
-});
-</pre>
-- Get all connections for the given scope, with the given source and target (return value is a list of connections):
-<pre>
-jsPlumb.getConnections({
-        scope:'myScope", 
-        source:"mySourceElement", 
-        target:"myTargetElement"
-});
-</pre>
 
 <a id="select"></a>
 #### jsPlumb.select
@@ -196,8 +88,10 @@ jsPlumb.select().addClass("foo bar");
 - Select all Connections and remove the class "foo" from them :
 <pre>
 jsPlumb.select().removeClass("foo");
-</pre>                                 
-##### .each iterator
+</pre>           
+
+<a name="selectIterate"></a>                      
+##### Iterating through results
 The return value of jsPlumb.select has a `.each` function that allows you to iterate through the list, performing an operation on each one:
 <pre>
 jsPlumb.select({scope:"foo"}).each(function(connection) {
@@ -211,9 +105,120 @@ jsPlumb.select({scope:"foo"}).each(function(connection) {
 }).setHover(true);
 </pre>
 
+<a name="selectOther"></a>
 ##### Other properties/functions
 - **length** - this member reports the number of Connections in the selection
 - **get(idx)** - this function allows you to retrieve a Connection from the selection
+
+<a name="getConnections"></a>
+#### getConnections
+			
+##### Retrieving connections for a single scope
+To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
+
+```javascript
+var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
+```
+
+Compare this with:
+
+```javascript
+var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
+```
+
+##### More advanced filtering
+getConnections optionally takes a JS object specifying filter parameters, of which there are three:
+
+- **scope** - the scope(s) of the connection type(s) you wish to retrieve
+- **source** - limits the returned connections to those that have this source id
+- **target** - limits the returned connections to those that have this target id
+
+Each of these three parameters may be supplied as a string, which for source and target is an element id and for scope is the name of the scope, or a list of strings.  Also, you can pass "*" in as the value for any of these - a wildcard, meaning any value.  See the examples below.
+
+**Important:** The return value of a call to getConnection using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
+
+```javascript
+jsPlumb.getConnections({
+  scope:["someScope", "someCustomScope"]
+});
+```
+
+would result in this output:			
+
+```javascript
+{
+  "someScope" : [ 1..n Connections ],
+  "someCustomScope": [ 1..m Connections ]
+}
+```
+
+This has tripped up many a developer who has been reluctant to take the time to read the documentation.  
+
+There is an optional second parameter that tells getConnections to flatten its output and just return you an array.  The previous example with this parameter would look like this:
+
+```javascript
+jsPlumb.getConnections({
+  scope:["someScope", "someCustomScope"]
+}, true);
+```
+
+...and would result in this output:			
+
+    [ 1..n Connections ]
+
+<a name="getConnectionsExamples"></a>
+The following examples show the various ways you can get connection information:
+
+- Get all connections:	
+```
+jsPlumb.getAllConnections();
+```
+- Get all connections for the default scope only(return value is a list):
+<pre>
+jsPlumb.getConnections();
+</pre>
+- Get all connections for the given scope (return value is a list):	
+<pre>
+jsPlumb.getConnections({scope:"myTestScope"});</pre>
+- Get all connections for the given scopes (return value is a map of scope names to connection lists):	
+<pre>
+jsPlumb.getConnections({
+        scope:["myTestScope", "yourTestScope"]
+});
+</pre>
+- Get all connections for the given source (return value is a map of scope names to connection lists):
+<pre>
+jsPlumb.getConnections({
+        source:"mySourceElement"
+});
+</pre>
+- Get all connections for the given sources (return value is a map of scope names to connection lists):	
+<pre>
+jsPlumb.getConnections({
+        source:["mySourceElement", "yourSourceElement"]
+});
+</pre>
+- Get all connections for the given target (return value is a map of scope names to connection lists):
+<pre>
+jsPlumb.getConnections({
+        target:"myTargetElement"
+});
+</pre>
+- Get all connections for the given source and targets (return value is a map of scope names to connection lists):
+<pre>
+jsPlumb.getConnections({
+        source:"mySourceElement", 
+        target:["target1", "target2"]
+});
+</pre>
+- Get all connections for the given scope, with the given source and target (return value is a list of connections):
+<pre>
+jsPlumb.getConnections({
+        scope:'myScope", 
+        source:"mySourceElement", 
+        target:"myTargetElement"
+});
+</pre>
 
 ### Selecting Endpoints
 `jsPlumb.selectEndpoints` provides a fluid interface for working with lists of Endpoints.
