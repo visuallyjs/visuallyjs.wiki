@@ -7,7 +7,7 @@
     - [Examples](#selectExamples)
     - [Iterating through results](#selectIterate)
     - [Other properties/functions](#selectOther)
-  - [getConnections](#getConnections) Retrieving static Connection lists
+  - [Retrieving static Connection lists](#getConnections)
     - [Examples](#getConnectionsExamples)
 - **Endpoints**
 
