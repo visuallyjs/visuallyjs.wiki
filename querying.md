@@ -1,22 +1,25 @@
 ## Querying jsPlumb
 
 - **Connections**
-  - [[Selecting and operating on a list of Connections|#select]]
-    - [[Setter operations|#selectSetters]]
-    - [[Getter operations|#selectGetters]]
-    - [[Iterating through results|#selectIterate]]
-    - [[Other properties/functions|#selectOther]]
-  - [[getConnections|#getConnections]] Retrieving static Connection lists
-    - [[Examples|#getConnectionsExamples)]]
+  - [Selecting and operating on a list of Connections](#select)
+    - [Setter operations](#selectSetters)
+    - [Getter operations](#selectGetters)
+    - [Examples](#selectExamples)
+    - [Iterating through results](#selectIterate)
+    - [Other properties/functions](#selectOther)
+  - [getConnections](#getConnections) Retrieving static Connection lists
+    - [Examples](#getConnectionsExamples)
 - **Endpoints**
 
 ### Connections
 There are two ways of retrieving connection information from jsPlumb. `getConnections` is the original method; this method has since been supplanted by `jsPlumb.select`, a much more versatile variant (although which, admittedly, uses getConnections internally).
 
-<a id="select"></a>
+<a name="select"></a>
 #### jsPlumb.select
 This function provides a fluid interface for working with lists of Connections.  The syntax used to specify which Connections you want is identical to that which you use for getConnections, but the return value is an object that supports most operations that you can perform on a Connection, and which is also chainable, for setter methods. Certain getter methods are also supported, but these are not chainable; they return an array consisting of all the Connections in the selection along with the return value for that Connection.
 
+<a name="selectSetters"></a>
+##### Setter Operations
 This is the full list of setter operations supported by jsPlumb.select:
 
 - addClass
@@ -47,6 +50,8 @@ This is the full list of setter operations supported by jsPlumb.select:
 
 Each of these operations returns a selector that can be chained.
 
+<a name="selectGetters"></a>
+##### Getter Operations
 These is the full list of getter operations supported by jsPlumb.select:
 
 - getLabel
@@ -62,7 +67,8 @@ These is the full list of getter operations supported by jsPlumb.select:
 
 Each of these operations returns an array whose entries are [ value, Connection ] arrays, where `value` is the return value from the given Connection.  Remember that the return values from a getter are not chainable, but a getter may be called at the end of a chain of setters.
 
-Some examples:
+<a name="selectExamples"></a>
+##### Examples
 			
 - Select all Connections and set their hover state to be false:
 <pre>
