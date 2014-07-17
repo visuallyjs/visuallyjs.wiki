@@ -1,11 +1,13 @@
 ## Querying jsPlumb
 
 - **Connections**
-  - [Selecting and operating on a list of Connections](#select)
-    - [[Iterating through results](#selectIterate)
-    - [[Other properties/functions](#selectOther)
+  - [[Selecting and operating on a list of Connections|#select]]
+    - [[Setter operations|#selectSetters]]
+    - [[Getter operations|#selectGetters]]
+    - [[Iterating through results|#selectIterate]]
+    - [[Other properties/functions|#selectOther]]
   - [[getConnections|#getConnections]] Retrieving static Connection lists
-    - [Examples](#getConnectionsExamples)
+    - [[Examples|#getConnectionsExamples)]]
 - **Endpoints**
 
 ### Connections
