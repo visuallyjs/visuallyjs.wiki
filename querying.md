@@ -1,5 +1,11 @@
 ## Querying jsPlumb
 
+- #### Connections
+  - [**select**](#select) Selecting and operating on a list of Connections
+  - [**getConnections**](#getConnections) Retrieving static Connection lists
+    - [Examples](#getConnectionsExamples)
+- #### Endpoints
+
 ### Connections
 There are two ways of retrieving connection information from jsPlumb. `getConnections` is the original method; this method has since been supplanted by `jsPlumb.select`, a much more versatile variant (although which, admittedly, uses getConnections internally).
 
@@ -9,12 +15,15 @@ There are two ways of retrieving connection information from jsPlumb. `getConnec
 ##### Retrieving connections for a single scope
 To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
 
-    var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
+```javascript
+var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
+```
 
 Compare this with:
 
-    var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
-
+```javascript
+var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
+```
 
 ##### More advanced filtering
 getConnections optionally takes a JS object specifying filter parameters, of which there are three:
@@ -27,29 +36,36 @@ Each of these three parameters may be supplied as a string, which for source and
 
 **Important:** The return value of a call to getConnection using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
 
-    jsPlumb.getConnections({
-        scope:["someScope", "someCustomScope"]
-    });
+```javascript
+jsPlumb.getConnections({
+  scope:["someScope", "someCustomScope"]
+});
+```
 
 would result in this output:			
 
-    {
-	      "someScope" : [ 1..n Connections ],
-	      "someCustomScope": [ 1..m Connections ]
-    }
+```javascript
+{
+  "someScope" : [ 1..n Connections ],
+  "someCustomScope": [ 1..m Connections ]
+}
+```
 
 This has tripped up many a developer who has been reluctant to take the time to read the documentation.  
 
 There is an optional second parameter that tells getConnections to flatten its output and just return you an array.  The previous example with this parameter would look like this:
 
-    jsPlumb.getConnections({
-        scope:["someScope", "someCustomScope"]
-    }, true);
+```javascript
+jsPlumb.getConnections({
+  scope:["someScope", "someCustomScope"]
+}, true);
+```
 
 ...and would result in this output:			
 
     [ 1..n Connections ]
 
+<a id="getConnections"></a>
 The following examples show the various ways you can get connection information:
 
 - Get all connections:	
