@@ -1,7 +1,7 @@
 ## Querying jsPlumb
 
 - **Connections**
-  - [Selecting and operating on a list of Connections](#select)
+  - [jsPlumb.select - Selecting and operating on a list of Connections](#select)
     - [Setter operations](#selectSetters)
     - [Getter operations](#selectGetters)
     - [Examples](#selectExamples)
@@ -12,7 +12,6 @@
 - **Endpoints**
 
 ### Connections
-There are two ways of retrieving connection information from jsPlumb. `getConnections` is the original method; this method has since been supplanted by `jsPlumb.select`, a much more versatile variant (although which, admittedly, uses getConnections internally).
 
 <a name="select"></a>
 #### jsPlumb.select
@@ -52,7 +51,7 @@ Each of these operations returns a selector that can be chained.
 
 <a name="selectGetters"></a>
 ##### Getter Operations
-These is the full list of getter operations supported by jsPlumb.select:
+This is the full list of getter operations supported by `jsPlumb.select`:
 
 - getLabel
 - getOverlay
@@ -71,13 +70,16 @@ Each of these operations returns an array whose entries are [ value, Connection 
 ##### Examples
 			
 - Select all Connections and set their hover state to be false:
-<pre>
+
+```javascript
 jsPlumb.select().setHover(false);
-</pre>
+```
+
 - Select all Connections from "d1" and remove all Overlays:
-<pre>
+```
 jsPlumb.select({source:"d1"}).removeAllOverlays();
-</pre>
+```
+
 - Select all connections in scope "foo" and set their paint style to be a thick blue line:
 <pre>
 jsPlumb.select({scope:"foo"}).setPaintStyle({
