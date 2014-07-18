@@ -8,8 +8,15 @@
     - [Iterating through results](#selectIterate)
     - [Other properties/functions](#selectOther)
   - [Retrieving static Connection lists](#getConnections)
+    - [Retrieving connections for a single scope](#getConnectionsSingleScope)
+    - [Filtering by source, target and/or scope](#getConnectionsAdvanced)
     - [Examples](#getConnectionsExamples)
 - **Endpoints**
+  - [Selecting and operating on a list of Endpoints](#selectEndpoints)
+  - [Setter Methods](#selectEndpointsSetters)
+  - [Getter Methods](#selectEndpointsGetters)
+  - [Other Methods/Properties](#selectEndpointsOther)
+  - [Examples](#selectEndpointsExamples)
 
 ### Connections
 
@@ -128,10 +135,13 @@ jsPlumb.select({scope:"foo"}).each(function(connection) {
 - **get(idx)** - this function allows you to retrieve a Connection from the selection
 
 <a name="getConnections"></a>
-#### getConnections
+#### Retrieving static Connection lists
+
+As well as the `select` method, jsPlumb has another method that can be used to retrieve static lists of Connections - `getConnections`. The return value of this method is not chainable and does not offer operations on the Connections in the way that the return value of `select` does.
 			
+<a name="getConnectionsSingleScope"></a>
 ##### Retrieving connections for a single scope
-To do this, you call getConnections with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
+To do this, you call `getConnections` with either no arguments, in which case jsPlumb uses the default scope, or with a string specifying one scope
 
 ```javascript
 var connectionList = jsPlumb.getConnections(); // you get a list of Connection objects that are in the default scope.
@@ -143,8 +153,9 @@ Compare this with:
 var connectionList = jsPlumb.getConnections("myScope");     // you get a list of Connection objects that are in "myScope".
 ```
 
-##### More advanced filtering
-getConnections optionally takes a JS object specifying filter parameters, of which there are three:
+<a name="getConnectionsAdvanced"></a>
+##### Filtering by source, target and/or scope
+`getConnections` optionally takes a JS object specifying filter parameters, of which there are three:
 
 - **scope** - the scope(s) of the connection type(s) you wish to retrieve
 - **source** - limits the returned connections to those that have this source id
@@ -152,7 +163,7 @@ getConnections optionally takes a JS object specifying filter parameters, of whi
 
 Each of these three parameters may be supplied as a string, which for source and target is an element id and for scope is the name of the scope, or a list of strings.  Also, you can pass "*" in as the value for any of these - a wildcard, meaning any value.  See the examples below.
 
-**Important:** The return value of a call to getConnection using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
+**Important:** The return value of a call to `getConnection` using a JS object as parameter varies on how many scopes you defined.  If you defined only a single scope then jsPlumb returns you a list of Connections in that scope.  Otherwise the return value is a dictionary whose keys are  scope names, and whose values are lists of Connections. For example, the following call:
 
 ```javascript
 jsPlumb.getConnections({
@@ -191,53 +202,61 @@ The following examples show the various ways you can get connection information:
 jsPlumb.getAllConnections();
 ```
 - Get all connections for the default scope only(return value is a list):
-<pre>
+```javascript
 jsPlumb.getConnections();
-</pre>
+```
 - Get all connections for the given scope (return value is a list):	
-<pre>
+```javascript
 jsPlumb.getConnections({scope:"myTestScope"});</pre>
+```
+
 - Get all connections for the given scopes (return value is a map of scope names to connection lists):	
-<pre>
+```javascript
 jsPlumb.getConnections({
         scope:["myTestScope", "yourTestScope"]
 });
-</pre>
+```
+
 - Get all connections for the given source (return value is a map of scope names to connection lists):
-<pre>
+```javascript
 jsPlumb.getConnections({
         source:"mySourceElement"
 });
-</pre>
+```
+
 - Get all connections for the given sources (return value is a map of scope names to connection lists):	
-<pre>
+```javascript
 jsPlumb.getConnections({
         source:["mySourceElement", "yourSourceElement"]
 });
-</pre>
+```
+
 - Get all connections for the given target (return value is a map of scope names to connection lists):
-<pre>
+```javascript
 jsPlumb.getConnections({
         target:"myTargetElement"
 });
-</pre>
+```
+
 - Get all connections for the given source and targets (return value is a map of scope names to connection lists):
-<pre>
+```javascript
 jsPlumb.getConnections({
         source:"mySourceElement", 
         target:["target1", "target2"]
 });
-</pre>
+```
+
 - Get all connections for the given scope, with the given source and target (return value is a list of connections):
-<pre>
+```javascript
 jsPlumb.getConnections({
         scope:'myScope", 
         source:"mySourceElement", 
         target:"myTargetElement"
 });
-</pre>
+```
 
-### Selecting Endpoints
+<a name="selectEndpoints"></a>
+### Selecting and operating on a list of Endpoints
 `jsPlumb.selectEndpoints` provides a fluid interface for working with lists of Endpoints.
 
 The syntax used to specify which Endpoints you want is identical to that which you use for `jsPlumb.select`, and the return value is an object that supports most operations that you can perform on an Endpoint (and which is also chainable, for setter methods). Certain getter methods are also supported, but these are not chainable; they return an array consisting of all the Endpoints in the selection along with the return value for that Endpoint.	
@@ -249,7 +268,9 @@ Four parameters are supported by selectEndpoints - each of these except `scope` 
 - **target** - element(s) to get target endpoints from
 - **scope** - scope(s) for endpoints to retrieve					
             
-This is the full list of setter operations supported by jsPlumb.selectEndpoints: 
+<a name="selectEndpointsSetters"></a>
+#### Setter Operations
+This is the full list of setter operations supported by `jsPlumb.selectEndpoints`: 
 
 - addClass                
 - removeClass
@@ -277,7 +298,9 @@ This is the full list of setter operations supported by jsPlumb.selectEndpoints:
 
 Each of these operations returns a selector that can be chained.
 
-This is the full list of getter operations supported by jsPlumb.select:     
+<a name="selectEndpointsGetters"></a>
+#### Getter Operations
+This is the full list of getter operations supported by `jsPlumb.selectEndpoints`:     
 
 - getLabel
 - getOverlay
@@ -291,55 +314,62 @@ This is the full list of getter operations supported by jsPlumb.select:
 
 Each of these operations returns an array whose entries are `[ value, Endpoint ]` arrays, where 'value' is the return value from the given Endpoint. Remember that the return values from a getter are not chainable, but a getter may be called at the end of a chain of setters.
 
-Other methods (not chainable):
+<a name="selectEndpointsOther"></a>
+#### Other methods/properties (not chainable):
 
-- delete - deletes the Endpoints in the selection
-- detachAll - detaches all Connections from the Endpoints in the selection          
+- **delete** - deletes the Endpoints in the selection
+- **detachAll** - detaches all Connections from the Endpoints in the selection          
+- **length** - this member reports the number of Endpoints in the selection
+- **get(idx)** - this function allows you to retrieve an Endpoint from the selection
 
-Some examples:
+<a name="selectEndpointsExamples"></a>
+#### Examples
 
 - Select all Endpoints and set their hover state to be false:
-<pre>
+```javascript
 jsPlumb.selectEndpoints().setHover(false);
-</pre>
+```
+
 - Select all source Endpoints on "d1" and remove all Overlays:
-<pre>
+```javascript
 jsPlumb.selectEndpoints({source:"d1"}).removeAllOverlays();
-</pre>
+```
+
 - Select all source Endpoints on "d1" and add the classes "foo" and "bar" to them :
-<pre>
+```javascript
 jsPlumb.selectEndpoints({source:"d1"}).addClass("foo bar");
-</pre>
+```
+
 - Select all source Endpoints on "d1" and remove the class "foo" from them :
-<pre>
+```javascript
 jsPlumb.selectEndpoints({source:"d1"}).removeClass("foo");
-</pre>
+```
+
 - Select all Endpoints in scope "foo" and set their fill style to be blue:
-<pre>
+```javascript
 jsPlumb.selectEndpoints({ scope:"foo" }).setPaintStyle({ fillStyle:"blue" });
-</pre>
+```
+
 - Select all Endpoints from "d1" and detach their Connections:
-<pre>
+```javascript
 jsPlumb.selectEndpoints({source:"d1"}).detachAll();
-</pre>
+```
 
 ##### `.each` iterator
 The return value of jsPlumb.selectEndpoints also has a `.each` function that allows you to iterate through the list, performing an operation on each one:
-<pre>
+```javascript
 jsPlumb.selectEndpoints({scope:"foo"}).each(function(endpoint) {
 	
 		// do something 
 });
-</pre>
+```
+
 `.each` is itself chainable:
-<pre>
+
+```javascript
 jsPlumb.selectEndpoints({scope:"foo"}).each(function(endpoint) {
 	
 		// do something 
 
 }).setHover(true);
-</pre>
-
-##### Other properties/functions
-- **length** - this member reports the number of Endpoints in the selection
-- **get(idx)** - this function allows you to retrieve an Endpoint from the selection
+```
