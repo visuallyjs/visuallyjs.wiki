@@ -1,7 +1,7 @@
 ## Querying jsPlumb
 
 - **Connections**
-  - [jsPlumb.select - Selecting and operating on a list of Connections](#select)
+  - [Selecting and operating on a list of Connections](#select)
     - [Setter operations](#selectSetters)
     - [Getter operations](#selectGetters)
     - [Examples](#selectExamples)
@@ -14,8 +14,8 @@
 ### Connections
 
 <a name="select"></a>
-#### jsPlumb.select
-This function provides a fluid interface for working with lists of Connections.  The syntax used to specify which Connections you want is identical to that which you use for getConnections, but the return value is an object that supports most operations that you can perform on a Connection, and which is also chainable, for setter methods. Certain getter methods are also supported, but these are not chainable; they return an array consisting of all the Connections in the selection along with the return value for that Connection.
+#### Selecting and operating on a list of Connections
+The `jsPlumb.select` function provides a fluid interface for working with lists of Connections.  The syntax used to specify which Connections you want is identical to that which you use for `getConnections`, but the return value is an object that supports most operations that you can perform on a Connection, and which is also chainable, for setter methods. Certain getter methods are also supported, but these are not chainable; they return an array consisting of all the Connections in the selection along with the return value for that Connection.
 
 <a name="selectSetters"></a>
 ##### Setter Operations
@@ -76,44 +76,51 @@ jsPlumb.select().setHover(false);
 ```
 
 - Select all Connections from "d1" and remove all Overlays:
-```
+
+```javascript
 jsPlumb.select({source:"d1"}).removeAllOverlays();
 ```
 
 - Select all connections in scope "foo" and set their paint style to be a thick blue line:
-<pre>
+```javascript
 jsPlumb.select({scope:"foo"}).setPaintStyle({
         strokeStyle:"blue", 
         lineWidth:5 
 });
-</pre>
+```
+
 - Select all Connections from "d1" and detach them:
-<pre>
+```javascript
 jsPlumb.select({source:"d1"}).detach();
-</pre>
+```
+
 - Select all Connections and add the classes "foo" and "bar" to them :
-<pre>
+```javascript
 jsPlumb.select().addClass("foo bar");
-</pre>
+```
+
 - Select all Connections and remove the class "foo" from them :
-<pre>
+```javascript
 jsPlumb.select().removeClass("foo");
-</pre>           
+```    
 
 <a name="selectIterate"></a>                      
 ##### Iterating through results
-The return value of jsPlumb.select has a `.each` function that allows you to iterate through the list, performing an operation on each one:
-<pre>
+The return value of `jsPlumb.select` has a `.each` function that allows you to iterate through the list, performing an operation on each one:
+
+```javascript
 jsPlumb.select({scope:"foo"}).each(function(connection) {
 		// do something 
 });
-</pre>
+```
+
 `.each` is itself chainable:
-<pre>
+
+```javascript
 jsPlumb.select({scope:"foo"}).each(function(connection) {	
 		// do something 
 }).setHover(true);
-</pre>
+```
 
 <a name="selectOther"></a>
 ##### Other properties/functions
