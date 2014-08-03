@@ -1,7 +1,5 @@
 ## 1.6.3
 
-* 1.6.3
-
 ### Changes between 1.6.2 and 1.6.3
 
 #### Backwards Compatibility
