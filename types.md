@@ -136,53 +136,54 @@ var c = jsPlumb.connect({
 
 Here are a few examples showing you the full Type API:
 
-
-    jsPlumb.registerConnectionTypes({
-      "foo":{ paintStyle:{ strokeStyle:"yellow", lineWidth:5, cssClass:"foo" } },
-      "bar":{ paintStyle:{ strokeStyle:"blue", lineWidth:10 } },
-      "baz":{ paintStyle:{ strokeStyle:"green", lineWidth:1, cssClass:"${clazz}" } },
-      "boz":{ paintStyle: { strokeStyle:"${color}", lineWidth:"${width}" } }
-    });
+```javascript
+jsPlumb.registerConnectionTypes({
+  "foo":{ paintStyle:{ strokeStyle:"yellow", lineWidth:5, cssClass:"foo" } },
+  "bar":{ paintStyle:{ strokeStyle:"blue", lineWidth:10 } },
+  "baz":{ paintStyle:{ strokeStyle:"green", lineWidth:1, cssClass:"${clazz}" } },
+  "boz":{ paintStyle: { strokeStyle:"${color}", lineWidth:"${width}" } }
+});
 	
-    var c = jsPlumb.connect({ 
-      source:"someDiv", 
-      target:"someOtherDiv", 
-      type:"foo" 
-    });
+var c = jsPlumb.connect({ 
+  source:"someDiv", 
+  target:"someOtherDiv", 
+  type:"foo" 
+});
 	
-    // see what types the connection has.  
-    console.log(c.hasType("foo"));  // -> true
-    console.log(c.hasType("bar"));  // -> false
+// see what types the connection has.  
+console.log(c.hasType("foo"));  // -> true
+console.log(c.hasType("bar"));  // -> false
     	
-    // add type 'bar'
-    c.addType("bar");
+// add type 'bar'
+c.addType("bar");
     	
-    // toggle both types (they will be removed in this case)
-    c.toggleType("foo bar");
+// toggle both types (they will be removed in this case)
+c.toggleType("foo bar");
     	
-    // toggle them back
-    c.toggleType("foo bar");
+// toggle them back
+c.toggleType("foo bar");
     	
-    // getType returns a list of current types.
-    console.log(c.getType()); // -> [ "foo", "bar" ]
+// getType returns a list of current types.
+console.log(c.getType()); // -> [ "foo", "bar" ]
     	
-    // set type to be 'baz' only
-    c.setType("baz");
+// set type to be 'baz' only
+c.setType("baz");
     	
-    // add foo and bar back in
-    c.addType("foo bar");
+// add foo and bar back in
+c.addType("foo bar");
     	
-    // remove baz and bar
-    c.removeType("baz bar");
+// remove baz and bar
+c.removeType("baz bar");
     	
-    // what are we left with? good old foo.
-    console.log(c.getType()); // -> [ "foo" ]
+// what are we left with? good old foo.
+console.log(c.getType()); // -> [ "foo" ]
     	
-    // now let's add 'boz', a parameterized type
-    c.addType("boz", {
-      color:"#456",
-    	width:35
-    });
+// now let's add 'boz', a parameterized type
+c.addType("boz", {
+  color:"#456",
+  width:35
+});
+```
 
 Things to note here are that every method **except hasType** can take a space-delimited list of Types to work with. So types work like CSS classes, basically. I think I might have mentioned that already though.
 
@@ -192,37 +193,39 @@ Endpoints can also be assigned one or more Types, both at creation and programma
 
 The only real differences between Endpoint and Connection Types are the allowed parameters.  Here's the list for Endpoints:
 
-- `paintStyle`
-- `hoverPaintStyle`
-- `maxConnections`
-- `connectorStyle` - paint style for any Connections that use this Endpoint.
-- `connectorHoverStyle` - hover paint style for Connections from this Endpoint.
-- `connector` - a Connector definition, like `StateMachine`, or `[ "Flowchart", { stub:50 } ]`
-- `connectionType` - This allows you to specify the Connection Type for Connections made from this Endpoint.
-- `scope` - remember, Endpoints support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
-- `cssClass` - This works the same as CSS class for Connections: any class assigned by any active type will be written to the UI artefact.
-- `parameters` - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
-- `overlays` - when you have multiple Types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
+- **paintStyle**
+- **hoverPaintStyle**
+- **maxConnections**
+- **connectorStyle** - paint style for any Connections that use this Endpoint.
+- **connectorHoverStyle` - hover paint style for Connections from this Endpoint.
+- **connector** - a Connector definition, like `StateMachine`, or `[ "Flowchart", { stub:50 } ]`
+- **connectionType** - This allows you to specify the Connection Type for Connections made from this Endpoint.
+- **scope** - remember, Endpoints support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
+- **cssClass** - This works the same as CSS class for Connections: any class assigned by any active type will be written to the UI artefact.
+- **parameters** - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
+- **overlays** - when you have multiple Types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
 	
 One thing to be aware of is that the parameters here that are passed to Connections are only passed from a source Endpoint, not targets. Here's an example of using Endpoint Types:
 
-    jsPlumb.registerEndpointTypes({
-      "basic":{			
-        paintStyle:{fillStyle:"blue"}
-      },
-      "selected":{			
-        paintStyle:{fillStyle:"red"}
-      }
-    });
+```javascript
+jsPlumb.registerEndpointTypes({
+  "basic":{			
+    paintStyle:{fillStyle:"blue"}
+  },
+  "selected":{			
+    paintStyle:{fillStyle:"red"}
+  }
+});
   
-    var e = jsPlumb.addEndpoint("someElement", {
-      anchor:"TopMiddle",
-  	  type:"basic"
-    });
+var e = jsPlumb.addEndpoint("someElement", {
+  anchor:"TopMiddle",
+  type:"basic"
+});
     
-    e.bind("click", function() {
-      e.toggleType("selected");
-    });
+e.bind("click", function() {
+  e.toggleType("selected");
+});
+```
 
 So it works the same way as Connection Types.  There are several parameters allowed by an Endpoint Type that affect Connections coming from that Endpoint. Note that this does not affect existing Connections.  It affects only Connections that are created after you set the new Type(s) on an Endpoint.
 
@@ -230,31 +233,36 @@ So it works the same way as Connection Types.  There are several parameters allo
 ### Parameterized Endpoint Types
 You can use parameterized Types for Endpoints just as you can Connections:
 
-    jsPlumb.registerEndpointType("example", {
-    	paintStyle:{ fillStyle:"${color}"}
-    });
+```javascript
+jsPlumb.registerEndpointType("example", {
+  paintStyle:{ fillStyle:"${color}"}
+});
 
-    var e = jsPlumb.addEndpoint("someDiv", { 
-    	type:"example",
-    	data:{ color: "blue" }
-    });
+var e = jsPlumb.addEndpoint("someDiv", { 
+  type:"example",
+  data:{ color: "blue" }
+});
+```
     
 <a name="reapplying"></a>
 ##### Reapplying Types   
 If you have one or more parameterized Types set on some object and you wish for them to change to reflect a change in their underlying data, you can use the `reapplyTypes` function:
 
-    jsPlumb.registerConnectionStyle("boz",{ 
-      paintStyle: { 
-        strokeStyle:"${color}", 
-        lineWidth:"${width}" 
-      } 
-    }
-    var c = jsPlumb.connect({ source:"s", target:"t" });
-    c.addType("boz",{ color:"green", width:23 });
+```javascript
+jsPlumb.registerConnectionType("boz",{ 
+  paintStyle: { 
+    strokeStyle:"${color}", 
+    lineWidth:"${width}" 
+  } 
+});
+
+var c = jsPlumb.connect({ source:"s", target:"t" });
+c.addType("boz",{ color:"green", width:23 });
     
     .. things happen ..
     
-    c.reapplyTypes({ color:"red", width:0 });
+c.reapplyTypes({ color:"red", width:0 });
+```
 
 `reapplyTypes` applies the new parameters to the merged result of all Types currently set on an object.
 
@@ -264,12 +272,14 @@ As mentioned previously, all of the Type operations are supported by the `select
 
 So you can do things like this:
 
-    jsPlumb.selectEndpoints({
-      scope:"terminal"
-    }).toggleType("active");
+```javascript
+jsPlumb.selectEndpoints({
+  scope:"terminal"
+}).toggleType("active");
     	
-    jsPlumb.select({
-      source:"someElement"
-    }).addType("highlighted available");	
+jsPlumb.select({
+  source:"someElement"
+}).addType("highlighted available");	
+```
 
 Obviously, in these examples, `available` and `highlighted` would have previously been registered on jsPlumb using the appropriate register methods.
