@@ -1,5 +1,7 @@
 ## 1.6.3
 
+* 1.6.3
+
 ### Changes between 1.6.2 and 1.6.3
 
 #### Backwards Compatibility
@@ -9,10 +11,21 @@
 ### New Functionality
 
 - added optional `allowLoopback` boolean parameter to vanilla jsPlumb's `makeTarget` method. 
+- when using parameterized types, unmatched values are now replaced with blank strings, rather than being left in place. For instance, if you had label="${foo}", and you passed a blank 'foo' value, you used to see "${foo}". Now you see "".
+- you can set `visible:false` on an overlay spec, to have it initially invisible.
+- added setHoverEnabled method to jsPlumb.
+- added clearTypes method to Connection and Endpoint
+- types now support `cssClass` property. These are merged into an array if multiple types declare a cssClass.
+
 
 ### Issues
 
-- None
+- **222** - Endpoints incorrectly calculated when the anchor faces of source/target are set to left/right
+- **223** - beforeDetach not fired by jsPlumb
+- **224** - endpointStyle of the jsPlumb.connect method does not work
+- **227** - MaxConnections=1 console log error
+- **230** - Endpoints not cleaned up after connector move
+- **236** - makeTarget/makeSource drag issues
 
 
 ## 1.6.2
