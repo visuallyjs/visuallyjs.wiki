@@ -28,34 +28,40 @@ Types are a useful tool when you are building a UI that has connections whose ap
 ### Connection Type
 Probably the easiest way to explain Types is with some code. In this snippet, we'll register a Connection Type on jsPlumb, create a Connection, and then assign the Type to it:
 
-    jsPlumb.registerConnectionType("example", {
-    	paintStyle:{ strokeStyle:"blue", lineWidth:5  },
-    	hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
-    });
+```javascript
+jsPlumb.registerConnectionType("example", {
+  paintStyle:{ strokeStyle:"blue", lineWidth:5  },
+  hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
+});
 
-    var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv" });
-    c.bind("click", function() {
-    	c.setType("example");
-    });	
+var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv" });
+c.bind("click", function() {
+  c.setType("example");
+});	
+```
 
 Another example - a better one, in fact.  Say you have a UI in which you can click to select or deselect Connections, and you want a different appearance for each state.  Connection Types to the rescue!
 
-    jsPlumb.registerConnectionTypes({
-    	"basic": {
-    		paintStyle:{ strokeStyle:"blue", lineWidth:5  },
-    		hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
-    	},
-    	"selected":{
-    		paintStyle:{ strokeStyle:"red", lineWidth:5 },
-    		hoverPaintStyle:{ lineWidth: 7 }
-    	}	
-    });
+```javascript
+jsPlumb.registerConnectionTypes({
+  "basic": {
+    paintStyle:{ strokeStyle:"blue", lineWidth:5  },
+    hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 },
+    cssClass:"connector-normal"
+  },
+  "selected":{
+    paintStyle:{ strokeStyle:"red", lineWidth:5 },
+    hoverPaintStyle:{ lineWidth: 7 },
+    cssClass:"connector-selected"
+  }	
+});
     
-    var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv", type:"basic" });
+var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv", type:"basic" });
     
-    c.bind("click", function() {
-    	c.toggleType("selected");
-    });	
+c.bind("click", function() {
+  c.toggleType("selected");
+});
+```
 
 Notice here how we used a different method -`registerConnectionTypes` - to register a few Types at once.
 
@@ -63,31 +69,34 @@ Notice also the `hoverPaintStyle` for the `selected` Type: it declares only a `l
 
 These examples, of course, use the `jsPlumb.connect` method, but in many UIs Connections are created via drag and drop.  How would you assign that `basic` Type to a Connection created with drag and drop?  You provide it as the Endpoint's `connectorType` parameter, like so:
 
-    var e1 = jsPlumb.addEndpoint("someDiv", {
-        connectorType:"basic",
-        isSource:true
-    });	
+```javascript
+var e1 = jsPlumb.addEndpoint("someDiv", {
+  connectorType:"basic",
+  isSource:true
+});	
 
-    var e2 = jsPlumb.addEndpoint("someOtherDiv", {
-        isTarget:true
-    });
+var e2 = jsPlumb.addEndpoint("someOtherDiv", {
+  isTarget:true
+});
 		
-    //... user then perhaps drags a connection...or we do it programmatically:
+//... user then perhaps drags a connection...or we do it programmatically:
     	
-    var c = jsPlumb.connect({ source:e1, target:e2 });
+var c = jsPlumb.connect({ source:e1, target:e2 });
     	
-    // now c has type 'basic'
-    console.log(c.hasType("basic));   // -> true
+// now c has type 'basic'
+console.log(c.hasType("basic));   // -> true
+```
 
 Note that the second Endpoint we created did not have a `connectorType` parameter - we didn't need it, as the source Endpoint in the Connection had one.  But we could have supplied one, and jsPlumb will use it, but only if the source Endpoint has not declared `connectorType`.  This is the same way jsPlumb treats other Connector parameters such as `paintStyle` etc - the source Endpoint wins.
 
 ##### Supported Parameters in Connection Type objects
-Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, Types act pretty much like CSS classes, so the things that are supported are related to behaviour or appearance. For instance, `source` is not supported: it indicates the source element for some particular Connection and therefore does not make sense inside a type specification: you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
+Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, Types act pretty much like CSS classes, so the things that are supported are related to behaviour or appearance (including the ability to set CSS classes on the UI artefacts). For instance, `source` is not supported: it indicates the source element for some particular Connection and therefore does not make sense inside a type specification: you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
 
 - **detachable** - whether or not the Connection is detachable using the mouse
 - **paintStyle**
 - **hoverPaintStyle**
 - **scope** - remember, Connections support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
+- **cssClass** a class to set on the element used to render the Connection's connector.  Unlike with `scope`, when multiple types assign a CSS class, the UI artefact gets all of them written to it.
 - **parameters** - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
 - **overlays** - when you have multiple types applied to a Connection, you get the union of all the Overlays defined across the various Types. **Note** when you create a Connection using jsPlumb.connect and you provide a 'type', that is equivalent to calling 'addType': you will get the Overlays defined by the Type(s) you set as well as any others you have provided to the constructor.
 
@@ -95,38 +104,43 @@ Not every parameter from a Connection's constructor is supported in a Connection
 ##### Parameterized Connection Types
 Connection Types support parameterized values - values that are derived at runtime by some object you supply. Here's the first example from above, with a parameterized value for `strokeStyle`:
 
-    jsPlumb.registerConnectionType("example", {
-    	paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
-    	hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
-    });
+```javascript
+jsPlumb.registerConnectionType("example", {
+  paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
+  hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
+});
 
-    var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv" });
-    c.bind("click", function() {
-    	c.setType("example", { color:"blue" });
-    });	
+var c = jsPlumb.connect({ source:"someDiv", target:"someOtherDiv" });
+  c.bind("click", function() {
+    c.setType("example", { color:"blue" });
+});	
+```
 
 `setType`, `addType` and `toggleType` all now support this optional second argument.  
 
 You can also use a parameterized Type in a `jsPlumb.connect` call, by supplying a `data` value:
 
-    jsPlumb.registerConnectionType("example", {
-    	paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
-    	hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
-    });
+```javascript
+jsPlumb.registerConnectionType("example", {
+  paintStyle:{ strokeStyle:"${color}", lineWidth:5  },
+  hoverPaintStyle:{ strokeStyle:"red", lineWidth:7 }
+});
 
-    var c = jsPlumb.connect({ 
-    	source:"someDiv", 
-    	target:"someOtherDiv",
-    	type:"example",
-    	data:{ color: "blue" }
-    });
+var c = jsPlumb.connect({ 
+  source:"someDiv", 
+  target:"someOtherDiv",
+  type:"example",
+  data:{ color: "blue" }
+});
+```
 
 Here are a few examples showing you the full Type API:
 
+
     jsPlumb.registerConnectionTypes({
-      "foo":{ paintStyle:{ strokeStyle:"yellow", lineWidth:5 } },
+      "foo":{ paintStyle:{ strokeStyle:"yellow", lineWidth:5, cssClass:"foo" } },
       "bar":{ paintStyle:{ strokeStyle:"blue", lineWidth:10 } },
-      "baz":{ paintStyle:{ strokeStyle:"green", lineWidth:1 } },
+      "baz":{ paintStyle:{ strokeStyle:"green", lineWidth:1, cssClass:"${clazz}" } },
       "boz":{ paintStyle: { strokeStyle:"${color}", lineWidth:"${width}" } }
     });
 	
@@ -186,6 +200,7 @@ The only real differences between Endpoint and Connection Types are the allowed 
 - `connector` - a Connector definition, like `StateMachine`, or `[ "Flowchart", { stub:50 } ]`
 - `connectionType` - This allows you to specify the Connection Type for Connections made from this Endpoint.
 - `scope` - remember, Endpoints support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
+- `cssClass` - This works the same as CSS class for Connections: any class assigned by any active type will be written to the UI artefact.
 - `parameters` - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
 - `overlays` - when you have multiple Types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
 	
