@@ -19,6 +19,7 @@ An Endpoint or Connection can have zero or more Types assigned; they are merged 
 - **removeType**
 - **toggleType**
 - **setType**
+- **clearTypes**
 
 and each of these methods (except `hasType`) takes a space-separated string so you can add several at once.  Support for these methods has been added to the `jsPlumb.select` and `jsPlumb.selectEndpoint` methods, and you can also now specify a `type` parameter to an Endpoint or Connection at create time.
 
@@ -183,6 +184,13 @@ c.addType("boz", {
   color:"#456",
   width:35
 });
+
+console.log(c.getType()); // -> [ "foo", "boz" ]
+
+// now clear all types
+c.clearTypes();
+
+console.log(c.getType()); // -> [  ]
 ```
 
 Things to note here are that every method **except hasType** can take a space-delimited list of Types to work with. So types work like CSS classes, basically. I think I might have mentioned that already though.
