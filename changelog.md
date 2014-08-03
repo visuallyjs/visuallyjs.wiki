@@ -10,12 +10,12 @@
 
 ### New Functionality
 
-- added optional `allowLoopback` boolean parameter to vanilla jsPlumb's `makeTarget` method. 
-- when using parameterized types, unmatched values are now replaced with blank strings, rather than being left in place. For instance, if you had label="${foo}", and you passed a blank 'foo' value, you used to see "${foo}". Now you see "".
-- you can set `visible:false` on an overlay spec, to have it initially invisible.
-- added setHoverEnabled method to jsPlumb.
-- added clearTypes method to Connection and Endpoint
-- types now support `cssClass` property. These are merged into an array if multiple types declare a cssClass.
+- Added optional `allowLoopback` boolean parameter to vanilla jsPlumb's `makeTarget` method. 
+- When using parameterized types, unmatched values are now replaced with blank strings, rather than being left in place. For instance, if you had `label="${foo}"`, and you passed a blank 'foo' value, you used to see `"${foo}"`. Now you see `""`.
+- You can set `visible:false` on an overlay spec, to have it initially invisible.
+- Added `setHoverEnabled` method to jsPlumb.
+- Added `clearTypes` method to Connection and Endpoint
+- Connection and Endpoint types now support `cssClass` property. These are merged into an array if multiple types declare a cssClass.
 
 
 ### Issues
