@@ -197,7 +197,7 @@ The only real differences between Endpoint and Connection Types are the allowed 
 - **hoverPaintStyle**
 - **maxConnections**
 - **connectorStyle** - paint style for any Connections that use this Endpoint.
-- **connectorHoverStyle` - hover paint style for Connections from this Endpoint.
+- **connectorHoverStyle** - hover paint style for Connections from this Endpoint.
 - **connector** - a Connector definition, like `StateMachine`, or `[ "Flowchart", { stub:50 } ]`
 - **connectionType** - This allows you to specify the Connection Type for Connections made from this Endpoint.
 - **scope** - remember, Endpoints support a single scope. So if you have multiple Types applied, you will get the scope from the last Type that defines one.
