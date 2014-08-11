@@ -83,7 +83,7 @@ This is the full list of parameters you can set in a paintStyle object, but note
 - **lineWidth** - width of a Connector's line. An integer.
 - **outlineWidth** - width of the outline for an Endpoint or Connector. An integer.
 - **outlineColor** - color of the outline for an Endpoint or Connector. see fillStyle examples.
-- **dashstyle** - VML and SVG only. This comes from VML, and allows you to create dashed or dotted lines.  It has a better syntax than the equivalent attribute in SVG (`stroke-dasharray`, discussed below), so jsPlumb supports this for both renderers.  The `dashstyle` attribute is specified as an array of strokes and spaces, where each value is some multiple of **the width of the Connector**, and that's where it's better than SVG, which just uses absolute pixel values.
+- **dashstyle** - This comes from VML, and allows you to create dashed or dotted lines.  It has a better syntax than the equivalent attribute in SVG (`stroke-dasharray`, discussed below), so jsPlumb supports this for both renderers.  The `dashstyle` attribute is specified as an array of strokes and spaces, where each value is some multiple of **the width of the Connector**, and that's where it's better than SVG, which just uses absolute pixel values.
 
 [The VML spec](http://www.w3.org/TR/NOTE-VML) is a good place to find valid values for dashstyle. Note that jsPlumb does not support the string values for this attribute ("solid", "dashdot", etc).
 
@@ -164,23 +164,25 @@ In these examples we specified a hover paint style for both the Endpoint we are 
 **Note** that `makeTarget` does not support Connector parameters. It is for creating targets only; Connector parameters will be set by the source Endpoint in any Connections that are made to the element that you turned into a target by using this method.
 	 			 		
 #### Gradients
-The Canvas and SVG renderers both support gradients. The VML renderer does not.  jsPlumb uses its own syntax to define gradients, to abstract out the differences between the syntax required by canvas and that required by SVG.  
+The SVG renderers supports gradients, but the VML renderer does not.  jsPlumb uses its own syntax to define gradients; this was initially to abstract out the differences between the syntax required by canvas and that required by SVG, but in fact since jsPlumb does not support the canvas renderer any more, it is possible that a future release will switch to using the SVG syntax for gradients.
 
 There are two types of gradients available - a `linear` gradient, which consists of colored lines all going in one direction, and a `radial` gradient, which consists of colored circles emanating from one circle to another. Because of their basic shape, jsPlumb supports only linear gradients for Connectors.  But for Endpoints, jsPlumb supports both linear and radial gradients.			
 
 ##### Connector gradients
 To specify a linear gradient to use in a Connector, you must add a `gradient` object to your Connector's `paintStyle`, for instance:
 
-    jsPlumb.connect({
-	      source : "window2",
-	      target : "window3",
-	      paintStyle:{
-		        gradient:{
-			          stops:[[0,"green"], [1,"red"]]
-		        },
-		        lineWidth:15
-	      }
-    });
+```javascript
+jsPlumb.connect({
+  source : "window2",
+  target : "window3",
+  paintStyle:{
+    gradient:{
+      stops:[[0,"green"], [1,"red"]]
+    },
+    lineWidth:15
+  }
+});
+```
 
 Here we have connected window2 to window3 with a 15 pixel wide connector that has a gradient from green to red.
 
@@ -188,30 +190,34 @@ Notice the `gradient` object and the `stops` list inside it - the gradient consi
 
 As mentioned, the stops list can hold an arbitrary number of entries.  Here's an example of a gradient that goes from red to blue to green, and back again through blue to red:
 
-    jsPlumb.connect({
-	      source : 'window2',
-	      target : 'window3',
-	      paintStyle : {
-		        gradient:{
-			          stops:[[0,'red'], [0.33,'blue'], [0.66,'green'], [0.33,'blue'], [1,'red']]
-		        },
-		        lineWidth : 15
-	      }
-    });
+```javascript
+jsPlumb.connect({
+  source : 'window2',
+  target : 'window3',
+  paintStyle : {
+    gradient:{
+      stops:[[0,'red'], [0.33,'blue'], [0.66,'green'], [0.33,'blue'], [1,'red']]
+    },
+    lineWidth : 15
+  }
+});
+```
 
 **Note:** when using the VML renderer, jsPlumb will simply ignore the gradient directive, so it is best to ensure you also supply a `strokeStyle` in your paintStyle object, to give jsPlumb something to fall back on.  If you do not supply a `strokeStyle` your Connectors will be painted black.  The previous example might look like this, for instance:
 
-    jsPlumb.connect({
-	      source : 'window2',
-	      target : 'window3',
-	      paintStyle:{
-		        strokeStyle:'red',
-		        gradient:{
-			          stops:[[0,'red'], [0.33,'blue'], [0.66,'green'], [0.33,'blue'], [1,'red']]
-		        },
-		        lineWidth:15
-	      }
-    });
+```javascript
+jsPlumb.connect({
+  source : 'window2',
+  target : 'window3',
+  paintStyle:{
+    strokeStyle:'red',
+    gradient:{
+      stops:[[0,'red'], [0.33,'blue'], [0.66,'green'], [0.33,'blue'], [1,'red']]
+    },
+    lineWidth:15
+  }
+});
+```
 
 Notice the `strokeStyle:'red'` directive at the beginning of the parameter list in `paintStyle`.
 
@@ -220,29 +226,28 @@ Endpoint gradients are specified using the same syntax as Connector gradients.  
 
 This is an example of an Endpoint gradient that is different for each Endpoint in the Connector.  This comes from the main demo; it is the Connector joining Window 2 to Window 3:
 
-    var w23Stroke = 'rgb(189,11,11)';
-    jsPlumb.connect({
-	      source : 'window2',
-	      target : 'window3',
-	      paintStyle:{
-		        lineWidth:8,
-		        strokeStyle:w23Stroke
-	      },
- 	      anchors:[ [0.3,1,0,1], "TopCenter" ],
- 	      endpoint:"Rectangle",
- 	      endpointStyles:[
- 		        { 
-                gradient : {
-                    stops:[[0, w23Stroke], [1, '#558822']] 
-                } 
-            },
-    	      { 
-                gradient : {
-                    stops:[[0, w23Stroke], [1, '#882255']] 
-                } 
-            }
-        ]
-    });
+```javascript
+var w23Stroke = 'rgb(189,11,11)';
+jsPlumb.connect({
+  source : 'window2',
+  target : 'window3',
+  paintStyle:{
+    lineWidth:8,
+    strokeStyle:w23Stroke
+  },
+  anchors:[ [0.3,1,0,1], "TopCenter" ],
+  endpoint:"Rectangle",
+  endpointStyles:[{ 
+    gradient : {
+      stops:[[0, w23Stroke], [1, '#558822']] 
+    } 
+  },{ 
+    gradient : {
+      stops:[[0, w23Stroke], [1, '#882255']] 
+    } 
+  }]
+});
+```
 
 The first entry in the gradient will be the one that is on the Connector end of the Endpoint.  You can of course have as many color stops as
 you want in this gradient, just like with Connector gradients.
@@ -258,49 +263,53 @@ Radial gradients actually require more data than linear gradients - in a linear 
 
 You can supply your own values for these inside the gradient descriptor:
 
-    var w34Stroke = 'rgba(50, 50, 200, 1)';
-    var w34HlStroke = 'rgba(180, 180, 200, 1)';
-    jsPlumb.connect({
-	      source : 'window3',
-	      target : 'window4',
-        paintStyle:{
-    	     lineWidth:10,
-    	     strokeStyle:w34Stroke
-        },
-        anchors:[ "RightMiddle", "LeftMiddle" ],
-        endpointStyle:{
-    	      gradient : {
-    		        stops:[ [0, w34Stroke], [1, w34HlStroke] ],
-    		        offset:37.5,
-    		        innerRadius:40
-    	      },
-    	      radius:55
-        }
-     });
+```javascript
+var w34Stroke = 'rgba(50, 50, 200, 1)';
+var w34HlStroke = 'rgba(180, 180, 200, 1)';
+jsPlumb.connect({
+  source : 'window3',
+  target : 'window4',
+  paintStyle:{
+    lineWidth:10,
+    strokeStyle:w34Stroke
+  },
+  anchors:[ "RightMiddle", "LeftMiddle" ],
+  endpointStyle:{
+    gradient : {
+      stops:[ [0, w34Stroke], [1, w34HlStroke] ],
+      offset:37.5,
+      innerRadius:40
+    },
+    radius:55
+  }
+});
+```
 
 Here we have instructed jsPlumb to make the gradient's inner radius 10px instead of the default 25/3 = 8 ish pixels, and the offset in each direction will be 5px, instead of the default radius / 2 = 12.5 pixels.
 
 It is also possible to specify the offset and inner radius as percentages - enter the values as strings with a '%' symbol on the end:
 
-    var w34Stroke = 'rgba(50, 50, 200, 1)';
-    var w34HlStroke = 'rgba(180, 180, 200, 1)';
-    jsPlumb.connect({
-	      source : 'window3', 
-	      target : 'window4',
-        paintStyle:{
-            lineWidth:10,
-    	      strokeStyle:w34Stroke
-        },
-	      anchors:[ "RightMiddle", "LeftMiddle" ],
-	      endpointStyle:{
-		        gradient : {
-			          stops:[ [0, w34Stroke], [1, w34HlStroke] ],
-			          offset:'68%',
-			          innerRadius:'73%'
-		       },
-		       radius:25
-	     }
-    });
+```javascript
+var w34Stroke = 'rgba(50, 50, 200, 1)';
+var w34HlStroke = 'rgba(180, 180, 200, 1)';
+jsPlumb.connect({
+  source : 'window3', 
+  target : 'window4',
+  paintStyle:{
+    lineWidth:10,
+    strokeStyle:w34Stroke
+  },
+  anchors:[ "RightMiddle", "LeftMiddle" ],
+  endpointStyle:{
+    gradient : {
+      stops:[ [0, w34Stroke], [1, w34HlStroke] ],
+      offset:'68%',
+      innerRadius:'73%'
+    },
+    radius:25
+  }
+});
+```
 
 This will give roughly the same output as the example above (the percentages are not entirely exact).
 
