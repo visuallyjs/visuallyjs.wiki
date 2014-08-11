@@ -43,6 +43,7 @@ jsPlumb.connect({...., anchor:"Bottom", ... });
 ```
 
 is identical to:
+
 ```javascript
 jsPlumb.connect({...., anchor:[ 0.5, 1, 0, 1 ], ... });
 ```
@@ -91,12 +92,11 @@ The algorithm that decides which location to choose just calculates which locati
 ##### Draggable Connections
 Dynamic Anchors and Draggable Connections can interoperate: jsPlumb locks the position of a dynamic anchor when you start to drag a connection from it, and unlocks it once the connection is either established or abandoned. At that point you may see the position of the dynamic anchor change, as jsPlumb optimises the connection.  
 
-You can see this behaviour in the [draggable connections](http://jsplumbtoolkit.com/jquery/draggableConnectorsDemo.html) demonstration, when you drag a connection from the blue endpoint on window 1 to the blue endpoint on window 3 - the connection is established and then window 1's blue endpoint jumps down to a location that is closer to window 3.
+You can see this behaviour in the [draggable connections](http://jsplumbtoolkit.com/demo/draggableConnectors/dom.html) demonstration, when you drag a connection from the blue endpoint on window 1 to the blue endpoint on window 3 - the connection is established and then window 1's blue endpoint jumps down to a location that is closer to window 3.
 
 <a name="perimeter"></a>
 #### Perimeter Anchors
-These are a form of Dynamic Anchor in which the anchor locations are chosen from the perimeter of some given shape. jsPlumb
-supports six shapes:
+These are a form of Dynamic Anchor in which the anchor locations are chosen from the perimeter of some given shape. jsPlumb supports six shapes:
 
 - `Circle`
 - `Ellipse`
@@ -109,8 +109,8 @@ supports six shapes:
 
 ```javascript
 jsPlumb.addEndpoint("someElement", {
-	endpoint:"Dot",
-	anchor:[ "Perimeter", { shape:"Circle" } ]
+  endpoint:"Dot",
+  anchor:[ "Perimeter", { shape:"Circle" } ]
 });
 ```
 
