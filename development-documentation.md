@@ -7,7 +7,7 @@ The jsPlumb build script converts all the markdown files into html and inserts t
 
 ### API Documentation
 
-API documentation, from release 1.5.0, is being generated with JSDoc, as part of the Grunt build.
+API documentation, from release 1.6.0, is being generated with YUIDoc, as part of the Grunt build.
 
 The build places the API docs in `dist/apidocs`.
 
