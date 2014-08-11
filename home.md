@@ -81,7 +81,7 @@ Touch events are supported out of the box.
 ```
 
 ###### Touch Events
-There is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://touchpunch.furf.com/]].  You need to include it in your page after both jQuery and jQueryUI. It does not, however, work with the `makeSource` functionality in jsPlumb. Better to use vanilla jsPlumb!
+There is a neat plugin you can use for this - [jQuery UI Touch Punch](http://touchpunch.furf.com/).  You need to include it in your page after both jQuery and jQueryUI. It does not, however, work with the `makeSource` functionality in jsPlumb. Better to use vanilla jsPlumb!
 			
 ##### MooTools
 
