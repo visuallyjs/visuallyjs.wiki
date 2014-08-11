@@ -111,7 +111,7 @@ This connection will have a 10x30 Arrow located right at the head of the connect
 
 **Note** in this example that we again use the parameter `connectorOverlays` and not `overlays`.  The `endpoint` parameter to `jsPlumb.makeSource` supports everything you might pass to the second argument of a `jsPlumb.addEndpoint` call:
 
-```
+```javascript
 jsPlumb.makeSource("someDiv", {
   ...
   endpoint:{
