@@ -39,7 +39,6 @@
   - [[Querying jsPlumb|querying]]
   - [[Animation|animation]]
   - [[Utility Functions|utilities]]
-  - [[Loader Support (RequireJS)|loader-support]]
   - Examples
     - [[jsPlumb.connect|connect-examples]]
     - [[Draggable Connections|draggable-connections-examples]]
