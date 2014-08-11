@@ -32,7 +32,7 @@ In a simple UI, you can set appropriate z-index values for these classes. The js
 ### Interactive CSS Classes
 jsPlumb assigns these classes on both Connectors and Endpoints when specific user interactivity occurs:
 <table width="90%" class="table" style="align:left;font-size:12px;">
-<tr><th>Activity</th><th>CSS Class</th><th>jsPlumb Member</th><td>Description</th></tr>
+<tr><th>Activity</th><th>CSS Class</th><th>jsPlumb Member</th><th>Description</th></tr>
 <tr><td>Mouse Hover</td><td>_jsPlumb_hover</td><td>hoverClass</td><td>Assigned to both Connectors and Endpoints when the mouse is hovering over them</td></tr>
 <tr><td>Connection Drag</td><td>_jsPlumb_dragging</td><td>draggingClass</td><td>Assigned to a Connection when it is being dragged (either a new Connection or an existing Connection)</td></tr>
 <tr><td>Element Dragging</td><td>_jsPlumb_element_dragging</td><td>elementDraggingClass</td><td>Assigned to all Connections whose source or target element is currently being dragged, and to their Endpoints.</td></tr>
