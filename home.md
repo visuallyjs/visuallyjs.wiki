@@ -195,11 +195,11 @@ Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if a
 Almost every method in jsPlumb that operates on elements supports multiple formats for specifying the element(s) on which to operate.
 
 #### Selectors/NodeLists
-In each of jQuery, MooTools and YUI3 there is the concept of a "selector" - a list of elements conforming to some CSS path spec. How you get a selector depends on the library in question. For instance, in jQuery you use `$(".myClass")`, where MooTools has `$$(".myClass")` and YUI3 has `Y.all(".myClass")`.  YUI and MooTools also have a single element selector, equivalent to `document.getElementById`; a discussion of the relative engineering merit of these libraries compared to jQuery is, however, outside the scope of this documentation...
+In each of jQuery, MooTools and YUI3 there is the concept of a "selector" - a list of elements conforming to some CSS path spec.  How you get a selector depends on the library in question.  For instance, in jQuery you use `$(".myClass")`, where MooTools has `$$(".myClass")` and YUI3 has `Y.all(".myClass")`.  YUI and MooTools also have a single element selector, equivalent to `document.getElementById`; a discussion of the relative engineering merit of these libraries compared to jQuery is, however, outside the scope of this documentation...
 
 jsPlumb supports selectors as arguments for elements.
 
-When using vanilla jsPlumb, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll(".myClass")`.
+When using vanilla jsPlumb, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll("some selector")`.
 
 You will see **selector** referred to in many places in the jsPlumb documentation. Just think of it as a list of elements that match some CSS spec.
 
@@ -228,7 +228,7 @@ To help you organise z-indices correctly, jsPlumb adds a CSS class to each type 
   <tr><td>Overlay</td><td>_jsPlumb_overlay</td></tr>
 </table>            
                             
-In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [[this page|styling-via-css]].            
+In addition, whenever the mouse is hovering over an Endpoint or Connection, that component is assigned the class `_jsPlumb_hover`. For more information about styling jsPlumb with CSS, see [this page](styling-via-css). 
 
 <a name="container"></a>
 ### Where does jsPlumb add elements?  	
@@ -237,7 +237,6 @@ It's important to understand where in the DOM jsPlumb will add any elements it c
 - It is strongly recommended that you set a Container before you begin plumbing.
 - A Container is some element that jsPlumb will use as the parent for all of the artefacts it adds to the UI. Typically, you would make this the parent element of the nodes you are connecting.
 - If you do not specify a Container, jsPlumb will infer that the Container should be the `offsetParent` of the first element on which you call `addEndpoint`, `makeSource` or `makeTarget`, or the `offsetParent` of the source element in the first `connect` - whichever happens first.
-
 
 Let's discuss this in more detail.
 		
@@ -249,9 +248,9 @@ It is also quite common for jsPlumb to be used in a page in which the diagram is
 
 #### Container
 
-You can - and **should** - instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `setContainer` method in jsPlumb, or by providing the Container in the parameters to `jsPlumb.getInstance` call.
+You can - and **should** - instruct jsPlumb to use some element as the parent of everything jsPlumb adds to the UI through usage of the `setContainer` method in jsPlumb, or by providing the Container in the parameters to a `jsPlumb.getInstance` call.
 
-**Important** This is a change from previous versions of jsPlumb. In previous versions of jsPlumb you could assign the Container directly via the `jsPlumb.Defaults.Container` property. You can still do this - we're in Javascript here of course, it's a free-for-all - but it will be ignored.
+**Important** This is a change from versions of jsPlumb prior to 1.6.2. In versions prior to 1.6.2 you could assign the Container directly via the `jsPlumb.Defaults.Container` property. You can still do this - we're in Javascript here of course, it's a free-for-all - but it will be ignored.
 
 Some examples:
 		
@@ -438,7 +437,7 @@ jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dim
 The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the each library adapter attaches this class to the **body** at drag start:
 
 ```css
-    _jsPlumb_drag_select
+_jsPlumb_drag_select
 ```
     
 The class is removed at drag end. 
@@ -487,7 +486,7 @@ Example usage:
 
 ```javascript
 jsPlumb.doWhileSuspended(function() {
-  // import a billion things here
+  // import here
 });
 ```
     
@@ -495,12 +494,10 @@ By default, this will run a repaint at the end. But you can suppress that, shoul
 
 ```javascript
 jsPlumb.doWhileSuspended(function() {
-  // import a billion things here
+  // import here
 }, true);
 ```
     
-**Note** just in case you take it literally, you should probably _not_ attempt to import a billion things into jsPlumb. You may find that performance suffers a little.    
-
 #### Anchor Types
 Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. 
 
