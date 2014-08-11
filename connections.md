@@ -17,12 +17,14 @@
 #### Programmatic Connections
 The most simple connection you can make with jsPlumb looks like this:
 
-    jsPlumb.connect({source:"element1", target:"element2"});
+```javascript
+jsPlumb.connect({source:"element1", target:"element2"});
+```
 
 In this example we have created a Connection from 'element1' to 'element2'.  Remember that a Connection in jsPlumb consists of two Endpoints, a Connector, and zero or more Overlays.  But this call to 'connect' supplied none of those things, so jsPlumb uses the default values wherever it needs to.  In this case, default values have been used for the following: 
 
 - The type and appearance of each Endpoint in the Connection. jsPlumb's default for this is the "Dot" endpoint, of radius 10, with fill color "#456".
-- The Anchors that define where the Connection's Endpoints appear on each element. The jsPlumb default is `Bottom`
+- The Anchors that define where the Connection's Endpoints appear on each element. The jsPlumb default is `Bottom`.
 - Whether or not each Endpoint can be a source or target for new Connections. The default is false.
 - The type and appearance of the Connection's Connector. The default is a "Bezier" connector of line width 8, and color "#456".
 
@@ -30,13 +32,15 @@ So this call will result in an 8px Bezier, colored "#456", from the bottom cente
 
 Let's beef up this call a little and tell jsPlumb what sort of Endpoints we want, and where we want them:		
 
-    jsPlumb.connect({
-    	source:"element1", 
-    	target:"element2",
-    	anchors:["Right", "Left" ],
-    	endpoint:"Rectangle",
-    	endpointStyle:{ fillStyle: "yellow" }
-    });
+```javascript
+jsPlumb.connect({
+  source:"element1", 
+  target:"element2",
+  anchors:["Right", "Left" ],
+  endpoint:"Rectangle",
+  endpointStyle:{ fillStyle: "yellow" }
+});
+```
 
 This is what we have told jsPlumb we want this time:
 
@@ -48,79 +52,94 @@ This is what we have told jsPlumb we want this time:
 ##### Reusing common settings between jsPlumb.connect calls
 A fairly common situation you will find yourself in is wanting to create a bunch of Connections that have only minor differences between them.  To support that, `jsPlumb.connect` takes an optional second argument. For example:			 
 
-    var common = {
-    	anchors:[ "BottomCenter", "TopCenter" ],
-    	endpoints:["Dot", "Blank" ]
-    };
+```javascript
+var common = {
+  anchors:[ "BottomCenter", "TopCenter" ],
+  endpoints:["Dot", "Blank" ]
+};
 
-    jsPlumb.connect({ source:"someElement", target:"someOtherElement" }, common);
+jsPlumb.connect({ source:"someElement", target:"someOtherElement" }, common);
 
-    jsPlumb.connect({ source:"aThirdElement", target:"yetAnotherElement" }, common);
-
+jsPlumb.connect({ source:"aThirdElement", target:"yetAnotherElement" }, common);
+```
 
 ##### Endpoints created by jsPlumb.connect
 If you supply an element id or selector for either the source or target, jsPlumb.connect will automatically create an Endpoint on the given element.  These automatically created Endpoints are not marked as drag source or targets, and cannot be interacted with.  For some situations this behaviour is perfectly fine, but for more interactive UIs you should set things up using one of the drag and drop methods discussed below.
 
 **Note**: given that `jsPlumb.connect` creates its own Endpoints in some circumstances, in order to avoid leaving orphaned Endpoints around the place, if the Connection is subsequently deleted, these automatically created Endpoints are deleted too.  Should you want to, you can override this behaviour by setting `deleteEndpointsOnDetach` to false in the connect call:
 
-    jsPlumb.connect({ 
-    	source:"aThirdElement", 
-    	target:"yetAnotherElement",
-    	deleteEndpointsOnDetach:false 
-    });
+```javascript
+jsPlumb.connect({ 
+  source:"aThirdElement", 
+  target:"yetAnotherElement",
+  deleteEndpointsOnDetach:false 
+});
+```
 
 <a name="detaching"></a>
 ##### Detaching Connections
 By default, connections made with `jsPlumb.connect` will be detachable via the mouse.  You can prevent this by either setting an appropriate default value:
 
-    jsPlumb.importDefaults({ 
-    	...
-    	ConnectionsDetachable:false
-    	...
-    });
+```javascript
+jsPlumb.importDefaults({ 
+  ...
+  ConnectionsDetachable:false
+  ...
+});
+```
 
 ...or by specifying it on the connect call like this:
 
-    jsPlumb.connect({ 
-    	source:"aThirdElement", 
-    	target:"yetAnotherElement",
-    	detachable:false
-    });
+```javascript
+jsPlumb.connect({ 
+  source:"aThirdElement", 
+  target:"yetAnotherElement",
+  detachable:false
+});
+```
 
 <a name="draganddrop"></a>
 #### Drag and Drop Connections
 To support drag and drop connections, you first need to set a few things up.  Every drag and drop connection needs at least a source Endpoint that the user can drag a connection from. Here's a simple example of how to create an Endpoint:
 
-    var endpointOptions = { isSource:true };
-    var endpoint = jsPlumb.addEndpoint('elementId', endpointOptions);
+```javascript
+var endpointOptions = { isSource:true };
+var endpoint = jsPlumb.addEndpoint('elementId', endpointOptions);
+```
 	
 This Endpoint will act as a source for new Connections, and will use the jsPlumb defaults for its own appearance and that of any Connections that are drawn from it.							
 	
 ###### Tip: use the three-argument addEndpoint method for common data 
 One thing that happens quite often is that you have an Endpoint whose appearance and behaviour is largely the same between usages on different elements, with just a few differences. 
 
-    var exampleGreyEndpointOptions = {
-    	endpoint:"Rectangle",
-    	paintStyle:{ width:25, height:21, fillStyle:'#666' },
-    	isSource:true,
-    	connectorStyle : { strokeStyle:"#666" },
-    	isTarget:true
-    };
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:'#666' },
+  isSource:true,
+  connectorStyle : { strokeStyle:"#666" },
+  isTarget:true
+};
+```
 	
 Notice there is no `anchor` set.  Here we apply it to two elements, at a different location in each:
 
-    jsPlumb.addEndpoint('element1', { 
-        anchor:"BottomCenter" 
-    }, exampleGreyEndpointOptions)); 
+```javascript
+jsPlumb.addEndpoint('element1', { 
+  anchor:"Bottom"
+}, exampleGreyEndpointOptions)); 
 
-    jsPlumb.addEndpoint('element2', { 
-        anchor:"TopCenter" 
-    }, exampleGreyEndpointOptions));		
+jsPlumb.addEndpoint('element2', { 
+  anchor:"Top" 
+}, exampleGreyEndpointOptions));
+```
 
 Now that you have a source Endpoint, you need to either create a target Endpoint on some element, or notify jsPlumb that you wish to make an entire element a drop target.  Let's look at how to attach a target Endpoint first:
 
-    var endpointOptions = { isTarget:true, endpoint:"Rectangle", paintStyle:{ fillStyle:"gray" } };
-    var endpoint = jsPlumb.addEndpoint("otherElementId", endpointOptions);
+```javascript
+var endpointOptions = { isTarget:true, endpoint:"Rectangle", paintStyle:{ fillStyle:"gray" } };
+var endpoint = jsPlumb.addEndpoint("otherElementId", endpointOptions);
+```
 
 This Endpoint, a gray rectangle, has declared that it can act as a drop target for Connections. 
 
@@ -131,46 +150,72 @@ jsPlumb also supports turning entire elements into Connection sources and target
 
 These methods honour the jsPlumb defaults - if, for example you set up the default Anchors to be this:
 
-    jsPlumb.Defaults.Anchors = [ "LeftMiddle", "BottomRight" ];
+```javascript
+jsPlumb.importDefaults({
+  Anchors : [ "Left", "BottomRight" ]
+});
+```
 
-... and then used `makeSource` and `makeTarget` without specifying Anchor locations, jsPlumb would use `LeftMiddle` for the `makeSource` element and `BottomRight` for the `makeTarget` element.
+... and then used `makeSource` and `makeTarget` without specifying Anchor locations, jsPlumb would use `Left` for the `makeSource` element and `BottomRight` for the `makeTarget` element.
 
 A further thing to note about `makeSource` and `makeTarget` is that any prior calls to one of these methods is honoured by subsequent calls to `jsPlumb.connect`. This helps when you're building a UI that uses this functionality at runtime but which loads some initial data, and you want the statically loaded data to have the same appearance and behaviour as dynamically created Connections (obviously quite a common use case).  
 
 For example:
 
-    jsPlumb.makeSource("el1", {
-    	anchor:"Continuous",
-    	endpoint:["Rectangle", { width:40, height:20 }],
-    	maxConnections:3
-    });
+```javascript
+jsPlumb.makeSource("el1", {
+  anchor:"Continuous",
+  endpoint:["Rectangle", { width:40, height:20 }],
+  maxConnections:3
+});    
+   
+...
     
-    ...
-    
-    jsPlumb.connect({source:"el1", target:"el2"});
+jsPlumb.connect({source:"el1", target:"el2"});
+```
 
 In this example, the source of the connection will be a Rectangle of size 40x20, having a Continuous Anchor.  The source is also configured to allow a maximum of three Connections.
 
 You can override this behaviour by setting a `newConnection` parameter on the connect call:
 
-    jsPlumb.makeSource("el1", {
-    	anchor:"Continuous",
-    	endpoint:["Rectangle", { width:40, height:20 }],
-    	maxConnections:1,
-    	onMaxConnections:function(info, originalEvent) {
-    		console.log("element is ", info.element, "maxConnections is", info.maxConnections);	
-    	}
-    });
+```javascript
+jsPlumb.makeSource("el1", {
+  anchor:"Continuous",
+  endpoint:["Rectangle", { width:40, height:20 }],
+  maxConnections:1,
+  onMaxConnections:function(info, originalEvent) {
+    console.log("element is ", info.element, "maxConnections is", info.maxConnections);	
+  }
+});
     
-    ...
+...
     
-    jsPlumb.connect({ 
-      source:"el1", 
-      target:"el2", 
-      newConnection:true 
-    });
+jsPlumb.connect({ 
+  source:"el1", 
+  target:"el2", 
+  newConnection:true 
+});
+```
 
 Note the `onMaxConnections` parameter to this call - it allows you to supply a function to call if the user tries to drag a new Connection when the source has already reached capacity.
+
+##### Reference Parameters
+As with `jsPlumb.connect`, `makeSource` can take an optional third argument consisting of parameters that may be common across several different calls:
+
+```javascript
+
+var common = {
+  anchor:"Continuous",
+  endpoint:["Rectangle", { width:40, height:20 }],
+};
+
+jsPlumb.makeSource("el1", {
+  maxConnections:1,
+  onMaxConnections:function(info, originalEvent) {
+    console.log("element is ", info.element, "maxConnections is", info.maxConnections);	
+  }
+}, common);
+```
 
 <a name="maketarget"></a>
 ##### jsPlumb.makeTarget
@@ -190,7 +235,7 @@ Notice in the `endpointOptions` object above there is a parameted called `isTarg
 
 `makeTarget` also supports the `maxConnections` and `onMaxConnections` parameters, as `makeSource` does, but note that `onMaxConnections` is passed one extra parameter than its corresponding callback from `makeSource` - the Connection the user tried to drop:</p>
 
-```js
+```javascript
 jsPlumb.makeTarget("aTargetDiv", { 
   isTarget:true, 
   maxConnections:5,
@@ -203,12 +248,29 @@ jsPlumb.makeTarget("aTargetDiv", {
 };
 ```
 
+##### Reference Parameters
+As with `jsPlumb.connect` and `jsPlumb.makeSource`, `jsPlumb.makeTarget` can take an optional third argument consisting of parameters that may be common across several different calls:
+
+```javascript
+var common = {
+  anchor:"Continuous",
+  endpoint:["Rectangle", { width:40, height:20 }],
+};
+
+jsPlumb.makeTarget("el1", {
+  maxConnections:1,
+  onMaxConnections:function(info, originalEvent) {
+    console.log("element is ", info.element, "maxConnections is", info.maxConnections);	
+  }
+}, common);
+```
+
 <a id="loopback"></a>
 ##### Preventing Loopback Connections
 
 In vanilla jsPlumb only, you can instruct jsPlumb to prevent loopback connections without having to resort to a [[beforeDrop interceptor|interceptors]]. You do this by setting `allowLoopback:false` on the parameters passed to the `makeTarget` method:
 
-```js
+```javascript
 jsPlumb.makeTarget("foo", {
   allowLoopback:false
 });
@@ -219,29 +281,33 @@ jsPlumb.makeTarget("foo", {
 
 jsPlumb will create a new Endpoint using the supplied information every time a new Connection is established on the target element, by default, but you can override this behaviour and tell jsPlumb that it should create at most one Endpoint, which it should attempt to use for subsequent Connections:
 
-    var endpointOptions = { 
-      isTarget:true, 
-      uniqueEndpoint:true,
-      endpoint:"Rectangle", 
-      paintStyle:{ fillStyle:"gray" } 
-    };
-    jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```javascript
+var endpointOptions = { 
+  isTarget:true, 
+  uniqueEndpoint:true,
+  endpoint:"Rectangle", 
+  paintStyle:{ fillStyle:"gray" } 
+};
+jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```
 
 Here, the `uniqueEndpoint` parameter tells jsPlumb that there should be at most one Endpoint on this element.  Notice that `maxConnections` is not set: the default is 1, so in this setup we have told jsPlumb that `aTargetDiv` can receive one Connection and no more.
 
 <a id="deleteOnDetach"></a>
-##### de
+##### Deleting Endpoints on detach
 By default, any Endpoints created using makeTarget have `deleteEndpointsOnDetach` set to true, which means that once all Connections to that Endpoint are removed, the Endpoint is deleted.  You can override this by setting the flag to true on the `makeTarget` call:
 
-    var endpointOptions = { 
-      isTarget:true, 
-      maxConnections:5,
-      uniqueEndpoint:true,
-      deleteEndpointsOnDetach:false,
-      endpoint:"Rectangle", 
-      paintStyle:{ fillStyle:"gray" } 
-    };
-    jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```javascript
+var endpointOptions = { 
+  isTarget:true, 
+  maxConnections:5,
+  uniqueEndpoint:true,
+  deleteEndpointsOnDetach:false,
+  endpoint:"Rectangle", 
+  paintStyle:{ fillStyle:"gray" } 
+};
+jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```
 
 In this setup we have told jsPlumb to create an Endpoint the first time `aTargetElement` receives a Connection, and to not delete it even if there are no longer any Connections to it.  The created Endpoint will be reused for subsequent Connections, and can support a maximum of 5.
 
@@ -249,30 +315,33 @@ In this setup we have told jsPlumb to create an Endpoint the first time `aTarget
 ##### Detaching connections made with the mouse
 As with `jsPlumb.connect`, Connections made with the mouse after setting up Endpoints with one of the functions we've just covered will be, by default, detachable.  You can prevent this in the jsPlumb defaults, as previously mentioned:
 
-
-    jsPlumb.importDefaults({ 
-    	...
-    	ConnectionsDetachable:false,
-    	...
-    });
+```javascript
+jsPlumb.importDefaults({ 
+  ...
+  ConnectionsDetachable:false,
+  ...
+});
+```
 
 And you can also set this on a per-endpoint (or source/target) level, like in these examples:
 
-    jsPlumb.addEndpoint("someElementId", { 
-    	connectionsDetachable:false	
-    });
+```javascript
+jsPlumb.addEndpoint("someElementId", { 
+  connectionsDetachable:false	
+});
     
-    jsPlumb.makeSource("someOtherElement", {
-    	...
-    	connectionsDetachable:false,
-    	...
-    });
+jsPlumb.makeSource("someOtherElement", {
+  ...
+  connectionsDetachable:false,
+  ...
+});
     
-    jsPlumb.makeTarget("yetAnotherElement", {
-    	...
-    	connectionsDetachable:false,
-    	...
-    });
+jsPlumb.makeTarget("yetAnotherElement", {
+  ...
+  connectionsDetachable:false,
+  ...
+});
+```
 
 Note that in the jsPlumb defaults, by convention each word in a parameter is capitalised ("ConnectionsDetachable"), whereas for a call to one of these methods, we use camel case ("connectionsDetachable").
 
@@ -286,30 +355,31 @@ This is achieved through an extended Anchor syntax (note that this syntax is **n
 - Instruct jsPlumb to place the target anchor at the exact location at which the mouse button was released on the target element. Note that you tell jsPlumb the anchor is of type "Assign", and you then provide a "position"
 parameter, which can be the name of some position finder, or a position finder function itself:
 
-<pre>
+```javascript
 jsPlumb.makeTarget("someElement", {
   anchor:[ "Assign", { 
     position:"Fixed"
   }]
 });
-</pre>
+```
+
 `Fixed` is one of the two default position finders provided by jsPlumb. The other is `Grid`:
 
-<pre>
+```javascript
 jsPlumb.makeTarget("someElement", {
   anchor:[ "Assign", { 
     position:"Grid",
     grid:[3,3]
   }]
 });
-</pre>
+```
 
 The Grid position finder takes a `grid` parameter that defines the size of the grid required. [3,3] means 3 rows and 3 columns.
 
 ###### Supplying your own position finder
 To supply your own position finder to jsPlumb you first need to create the callback function. First let's take a look at what the source code for the `Grid` position finder looks like:
 
-<pre>
+```javascript
 function(eventOffset, elementOffset, elementSize, constructorParams) {
   var dx = eventOffset.left - elementOffset.left, dy = eventOffset.top - elementOffset.top,
       gx = elementSize[0] / (constructorParams.grid[0]), 
@@ -318,7 +388,7 @@ function(eventOffset, elementOffset, elementSize, constructorParams) {
 
   return [ ((mx * gx) + (gx / 2)) / elementSize[0], ((my * gy) + (gy / 2)) / elementSize[1] ];
 }
-</pre>
+```
 
 The four arguments are:
 - **eventOffset** - Page left/top where the mouse button was released (a JS object containing left/top members like you get from a jQuery offset call)
