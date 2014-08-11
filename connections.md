@@ -667,7 +667,7 @@ Some examples should help explain:
 
 This behaviour can also be controlled using jsPlumb defaults:
 
-```
+```javascript
 jsPlumb.importDefaults({
   ConnectionsDetachable:true,
   ReattachConnections:true
