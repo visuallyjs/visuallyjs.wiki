@@ -38,21 +38,19 @@ Note also that you can specify either or both (or neither) of `EndpointStyle` an
 style for each Endpoint in a Connection.  `Endpoint` and `Endpoints` use the same concept.  jsPlumb will look first in the
 individual `Endpoint`/`EndpointStyle` arrays, and then fall back to the single default version.
 
-You can override these defaults by including this in a script somewhere:
+You can override these defaults by using the `importDefaults` method:
 
 ```javascript
-jsPlumb.Defaults.PaintStyle = {
-  lineWidth:13,
-  strokeStyle: 'rgba(200,0,0,0.5)'
-}
-    
-jsPlumb.Defaults.DragOptions = { cursor: "crosshair" };
-    
-jsPlumb.Defaults.Endpoints = [ [ "Dot", { radius:7 } ], [ "Dot", { radius:11 } ] ];
-    
-jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822" }];
+jsPlumb.importDefaults({
+  PaintStyle : {
+    lineWidth:13,
+    strokeStyle: 'rgba(200,0,0,0.5)'
+  },
+  DragOptions : { cursor: "crosshair" },
+  Endpoints : [ [ "Dot", { radius:7 } ], [ "Dot", { radius:11 } ] ],
+  EndpointStyles : [{ fillStyle:"#225588" }, { fillStyle:"#558822" }]
+});
 ```
-
 
 ...after the jsPlumb script has been loaded of course!  Here we have specified the following default behaviour:
 
@@ -71,7 +69,7 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
   - **ConnectionsDetachable** - Whether or not Connections are detachable by default using the mouse.
 
-  - **Container** - The element to use as the parent for all artefacts added by jsPlumb. It is highly recommended you set this.  Future versions of jsPlumb will mandate that you do so. See [here](home#container) for a discussion of this.
+  - **Container** - The element to use as the parent for all artefacts added by jsPlumb. You cannot set this using `importDefaults` - it will only be honoured when you provide it in the defaults you pass to a `getInstance` call.  To change the container after instantiating an instance of jsPlumb, use `setContainer`. See [here](home#container) for a discussion of the container concept.
 
   - **DoNotThrowErrors** - Whether or not jsPlumb will actually throw an exception if an Anchor, Endpoint or Connector that does not exist is requested.
 
@@ -113,24 +111,6 @@ jsPlumb.Defaults.EndpointStyles = [{ fillStyle:"#225588" }, { fillStyle:"#558822
 
   - **Scope** - The default scope of Endpoints and Connections. Scope provides a rudimentary control over which Endpoints can be connected to which other Endpoints.
   
-
-#### jsPlumb.importDefaults
-There is a helper method called `importDefaults` that allows you to import a set of values with just one call to jsPlumb.  Here's the previous example using `importDefaults`:
-
-```javascript
-jsPlumb.importDefaults({
-  PaintStyle : {
-    lineWidth:13,
-    strokeStyle: 'rgba(200,0,0,100)'
-  },
-  DragOptions : { cursor: "crosshair" },
-  Endpoints : [ [ "Dot", 7 ], [ "Dot", 11 ] ],
-  EndpointStyles : [
-    { fillStyle:"#225588" }, 
-    { fillStyle:"#558822" }
-  ]
-});
-```
 
 #### Providing defaults to jsPlumb.getInstance
 
