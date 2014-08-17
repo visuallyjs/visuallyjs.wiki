@@ -93,6 +93,8 @@ Note that the second Endpoint we created did not have a `connectorType` paramete
 ##### Supported Parameters in Connection Type objects
 Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, Types act pretty much like CSS classes, so the things that are supported are related to behaviour or appearance (including the ability to set CSS classes on the UI artefacts). For instance, `source` is not supported: it indicates the source element for some particular Connection and therefore does not make sense inside a type specification: you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
 
+- **anchor** Anchor specification to use for both ends of the Connection.
+- **anchors** Anchor specifications to use for each end of the Connection.
 - **detachable** - whether or not the Connection is detachable using the mouse
 - **paintStyle**
 - **hoverPaintStyle**
