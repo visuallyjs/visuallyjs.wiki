@@ -73,55 +73,38 @@ var endpointOptions = {
 </pre>	
 
 - Exactly the same as before, but shows how you can use `anchors` instead of `anchor`, if that makes you feel happier:
-<pre>
+
+```javascript
 var endpointOptions = {
-  	anchors:[ "TopCenter", "BottomCenter" ], 
-  	isSource:true, 
-	  isTarget:true,
-	  connector : "Straight",
-	  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
-	  scope:"blueline",
-	  dragAllowedWhenFull:false	 
+  anchors:[ "TopCenter", "BottomCenter" ], 
+  isSource:true, 
+  isTarget:true,
+  connector : "Straight",
+  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
+  scope:"blueline",
+  dragAllowedWhenFull:false	 
 }; 
-</pre>	
+```
 
-- Define an Endpoint that is a 30px blue dot, creates Connections that are 20px wide straight lines, is both a source and target of new Connections, has a `scope` of `blueline`, and has an event handler that pops up an alert on drop (note: the event handler name means this example is jQuery - MooTools and YUI3 use different event handler names):
-<pre>
+- Define an Endpoint that is a 30px blue dot, creates Connections that are 20px wide straight lines, is both a source and target of new Connections, has a `scope` of `blueline`, and has an event handler that pops up an alert on drop:
+
+```javascript
 var endpointOptions = { 
-  	isSource:true, 
-  	isTarget:true,
-	  endpoint: [ "Dot", { radius:30 } ],
-	  style:{fillStyle:'blue'},
-	  connector : "Straight",
-	  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
-	  scope:"blueline",
-	  dropOptions:{ 
-        drop:function(e, ui) { 
-          alert('drop!'); 
-        } 
-      }	 
+  isSource:true, 
+  isTarget:true,
+  endpoint: [ "Dot", { radius:30 } ],
+  style:{fillStyle:'blue'},
+  connector : "Straight",
+  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
+  scope:"blueline",
+  dropOptions:{ 
+    drop:function(e, ui) { 
+      alert('drop!'); 
+    } 
+  }	 
 }; 
-</pre>
-				
-- Same example as before, but this is for MooTools, and the Endpoint can support up to 5 connections (the default is 1):
-<pre>
-var endpointOptions = { 
-  	isSource:true, 
-	  isTarget:true,
-	  endpoint: [ "Dot", { radius:30 } ],
-	  style:{ fillStyle:'blue' },
-	  maxConnections:5,
-	  connector : "Straight",
-	  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
-	  scope:"blueline",
-	  dropOptions:{ 
-      onDrop:function(e, ui) { 
-          alert('drop!'); 
-        } 
-      }	 
-    }; 
-</pre>
-
+```
+			
 - Same example again, but `maxConnections` being set to -1 means that the Endpoint has no maximum limit of Connections:
 <pre>
 var endpointOptions = { 
