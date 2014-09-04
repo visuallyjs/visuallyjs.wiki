@@ -2,10 +2,9 @@
 
 jsPlumb provides a means for a developer to visually connect elements on their web pages. It uses SVG in modern browsers, and VML on IE 8 and below. 
 
-The latest version is 1.6.4. Starting with 1.6.0, jsPlumb ships with a version that has no external dependencies. This is referred to as "vanilla" jsPlumb; the filename has a prefix of **dom-**.
+The latest version is 1.7.0. From this version, jsPlumb no longer support YUI or Mootools - if you do want to use some external library to manage dragging, then jQuery is your only option.  It is recommended that you use vanilla jsPlumb wherever possible: it's faster than the jQuery version, it offers more features (multiple element dragging, multiple scopes), and since the event handling and drag/drop code are also projects managed by jsPlumb, you're more likely to get a feature request for those sorts of things to happen.
 
-jQuery/MooTools/YUI adapter versions are still shipped in 1.6.x, but unless you have a specific need to use one of them, vanilla jsPlumb is recommended.
-
+This will be the final version (apart from bugfix releases in 1.7.x) to support IE8. The next major release will be 2.0.0, and this will work only in modern browsers that support SVG. 
 
 ## Required Imports and Basic Setup
 
@@ -31,7 +30,6 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
   - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.
   - jQuery 2.0 does not support IE 6,7 or 8.
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
-  - MooTools has a bug when using SVG in Firefox 11
 
 <a name="setup"></a>
 ### Setup
@@ -64,7 +62,7 @@ Don't forget that in IE<9, XHTML is not supported.
 No required imports. 
 
 ```html
-<script src="PATH_TO/dom.jsPlumb-1.6.4-min.js "></script>
+<script src="PATH_TO/dom.jsPlumb-1.7.0-min.js "></script>
 ```
 
 ###### Touch events
@@ -83,31 +81,6 @@ Touch events are supported out of the box.
 ###### Touch Events
 There is a neat plugin you can use for this - [jQuery UI Touch Punch](http://touchpunch.furf.com/).  You need to include it in your page after both jQuery and jQueryUI. It does not, however, work with the `makeSource` functionality in jsPlumb. Better to use vanilla jsPlumb!
 			
-##### MooTools
-
-  - MooTools Core 1.4.0 or higher.
-  - Drag.Move from MooTools More 1.4.0.1 or higher (if you wish to support drag and drop).
-
-```html
-<script src="//cdnjs.cloudflare.com/ajax/libs/mootools/1.4.5/mootools-core-full-compat-yc.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/mootools-more/1.4.0.1/mootools-more-yui-compressed.min.js"></script>
-<script src="PATH_TO/mootools.jsPlumb-1.6.4-min.js "></script>
-```
-
-###### Touch Events
-There is currently no solution to enable touch events with MooTools and jsPlumb. At least, none that I know of right now.  Maybe The Google can help you with this.
-			
-##### YUI3
-  - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
-
-```html
-<script src="https://yui-s.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"></script>
-<script src="PATH_TO/yui.jsPlumb-1.6.4-min.js "></script>
-```
-
-###### Touch Events
-YUI supports touch events out of the box.
-
 <a name="initializing"></a>
 ### Initializing jsPlumb
 
@@ -195,9 +168,7 @@ Because of the fact that jsPlumb uses element ids, you need to tell jsPlumb if a
 Almost every method in jsPlumb that operates on elements supports multiple formats for specifying the element(s) on which to operate.
 
 #### Selectors/NodeLists
-In each of jQuery, MooTools and YUI3 there is the concept of a "selector" - a list of elements conforming to some CSS path spec.  How you get a selector depends on the library in question.  For instance, in jQuery you use `$(".myClass")`, where MooTools has `$$(".myClass")` and YUI3 has `Y.all(".myClass")`.  YUI and MooTools also have a single element selector, equivalent to `document.getElementById`; a discussion of the relative engineering merit of these libraries compared to jQuery is, however, outside the scope of this documentation...
-
-jsPlumb supports selectors as arguments for elements.
+In jQuery there is the concept of a "selector" - a list of elements conforming to some CSS path spec, for instance `$(".myClass")`. Both the jQuery flavour, and also vanilla, jsPlumb support these selectors as arguments for elements (vanilla jsPlumb can do this because jQuery's selector object is _list-like_, ie. it has a `length` property).
 
 When using vanilla jsPlumb, you can use a `NodeList` - it is, effectively, the native equivalent of the selectors we just discussed.  There are several ways of getting a `NodeList` from the DOM; perhaps the most useful (supported in IE8+) is `document.querySelectorAll("some selector")`.
 
@@ -327,7 +298,7 @@ When you position an element `relative`, the `left`/`top` values are taken to me
 You cannot trust relative positioning with dragging, and, despite popular opinion, jQuery's draggable method does not "work" with it at all, it just might seem to at times.
 
 ##### Drag Containment
-A common request is for the ability to contain the area within which an element may be dragged. This is supported in every adapter (to a certain extent) except MooTools.
+A common request is for the ability to contain the area within which an element may be dragged. This is supported in both jQuery jsPlumb and vanilla jsPlumb (to a certain extent).
 
 ###### jQuery
 
@@ -352,28 +323,7 @@ Vanilla jsPlumb offers support for containing a dragged element within the bound
 jsPlumb.draggable("someElement", {
    containment:true
 });
-```    
-    
-###### YUI
-
-Drag containment is also supported if you are using YUI - for this you can supply either a `constrain2Node` parameter (this is YUI's parameter name), or `containment`, as with jQuery, and jsPlumb will convert it:
-
-```javascript
-jsPlumb.draggable($("someSelector"), {
-  constrain2Node:Y.one("aNode")
-});
-```
-
-Note that YUI does not support the string `"parent"` as a value, and jsPlumb does not do anything to massage the argument you pass in.  So you cannot do this:
-
-```javascript
-jsPlumb.draggable($("someSelector"), {
-  constrain2Node:"parent"
-});  
-```
-    
-###### MooTools
-Drag containment is not supported in MooTools.
+```        
     
 ##### Dragging nested elements
 jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
@@ -434,7 +384,7 @@ jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dim
     
 <a name="dragSelection"></a>
 ### Selection while dragging
-The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but MooTools and YUI do not. To assist with handling this, the each library adapter attaches this class to the **body** at drag start:
+The default browser behaviour on mouse drag is to select elements in the DOM.  jQuery suppresses this behaviour, but vanilla jsPlumb does not. To assist with handling this, however, this class is attached to the **body** at drag start:
 
 ```css
 _jsPlumb_drag_select
