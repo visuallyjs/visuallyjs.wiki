@@ -12,7 +12,20 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 
 ## 1.6.4
 
-?
+### Changes between 1.6.3 and 1.6.4
+
+#### Backwards Compatibility
+
+- No issues
+
+#### New Functionality
+
+- Connection types support 'anchor' and 'anchors' parameters now.
+
+#### Miscellaneous
+
+- YUI adapter now sets a 'base' url and retrieves everything via https.
+
 
 ## 1.6.3
 
@@ -22,7 +35,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 
 - No issues
 
-### New Functionality
+#### New Functionality
 
 - Added optional `allowLoopback` boolean parameter to vanilla jsPlumb's `makeTarget` method. 
 - When using parameterized types, unmatched values are now replaced with blank strings, rather than being left in place. For instance, if you had `label="${foo}"`, and you passed a blank 'foo' value, you used to see `"${foo}"`. Now you see `""`.
