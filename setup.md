@@ -19,7 +19,6 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
   - jQuery 1.6.x and 1.7.x have a bug in their SVG implementation for IE9 that causes hover events to not get fired.
   - jQuery 2.0 does not support 6,7 or 8.
   - Safari 5.1 has an SVG bug that prevents mouse events from being passed through the transparent area of an SVG element (Safari 6.x does not seem to have the same problem)                
-  - MooTools has a bug when using SVG in Firefox 11
 
 <a name="setup"></a>
 ### Setup
@@ -35,31 +34,8 @@ jsPlumb runs on everything from IE6 up.  There are some caveats, though, because
 </pre>			
 
 ###### Touch Events
-jQuery <= 1.9.x does not support touch events, but there is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://touchpunch.furf.com/]].  You need to include it in your page after both jQuery and jQueryUI.
+jQuery <= 1.9.x does not support touch events, but there is a neat plugin you can use for this - [[jQuery UI Touch Punch|http://touchpunch.furf.com/]].  You need to include it in your page after both jQuery and jQueryUI. But note that it doesn't work properly with the `makeSource` method...better to use vanilla jsPlumb!
 			
-##### MooTools
-
-  - MooTools Core 1.2.4 or higher. jsPlumb has been tested with 1.2.4 and 1.3.3.
-  - Drag.Move from MooTools More 1.2.4.4 or higher (if you wish to support drag and drop).
-				
-<pre>&lt;script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/mootools/1.3.3/mootools-yui-compressed.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO_MOO_TOOLS_MORE_1_3_2_1"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/mootools.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
-</pre>
-
-###### Touch Events
-There is currently no solution to enable touch events with MooTools and jsPlumb. At least, none that I know of right now.  Maybe The Google can help you with this.
-			
-##### YUI3
-  - YUI 3.3.x.  jsPlumb has been tested on 3.3.0 only; it is possible other 3.x.x versions will work.
-
-<pre>&lt;script type="text/javascript" src="http://yui.yahooapis.com/3.3.0/build/simpleyui/simpleyui-min.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="PATH_TO/yui.jsPlumb-1.4.0-all-min.js "&gt;&lt;/script&gt;
-</pre>
-
-###### Touch Events
-YUI supports touch events out of the box.
-
 <a name="initializing"></a>
 #### Initializing jsPlumb
 
@@ -188,9 +164,9 @@ From version 1.3.3, the `Container` concept was reintroduced into jsPlumb, becau
 
 Some examples:
 		
-- Set a container to use as the default container, using a jQuery selector (you can supply MooTools/YUI selectors if that's the library you're using), and then add an Endpoint.  The canvas (or SVG/VML element) created will be a child of the document body:
+- Set a container to use as the default container, using a jQuery selector (you can supply a selector, element id, or Element here), and then add an Endpoint.  The canvas (or SVG/VML element) created will be a child of the document body:
 <pre>
-jsPlumb.Defaults.Container = $("body");
+jsPlumb.setContainer($("body"));
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
 </pre>			
@@ -227,26 +203,20 @@ This method is just a wrapper for the underlying library's draggable functionali
 ##### Drag Containment
 A common request is for the ability to contain the area within which an element may be dragged.  Remember that jsPlumb's `draggable` method is just a pass-through to the underlying library's drag functionality, so for jQuery this is as simple as providing a `containment` parameter:
 
-    jsPlumb.draggable($("someSelector"), {
-      containment:"parent"
-    });
-    
-###### YUI
+```javascript
+jsPlumb.draggable($("someSelector"), {
+  containment:"parent"
+});
+```
+   
+Right now in vanilla jsPlumb you can use this syntax to constrain dragging to a parent element:
 
-Drag containment is also supported if you are using YUI - for this you can supply either a `constrain2Node` parameter (this is YUI's parameter name), or `containment`, as with jQuery, and jsPlumb will convert it:
-
-    jsPlumb.draggable($("someSelector"), {
-      constrain2Node:Y.one("aNode")
-    });
-
-Note that YUI does not support the string `"parent"` as a value, and jsPlumb does not do anything to massage the argument you pass in.  So you cannot do this:
-
-    jsPlumb.draggable($("someSelector"), {
-      constrain2Node:"parent"
-    });  
-    
-###### MooTools
-Drag containment is not supported in MooTools.
+```javascript
+jsPlumb.draggable(".someSelector", {
+  constrain:true
+});
+```
+ 
     
 ##### Dragging nested elements
 jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
