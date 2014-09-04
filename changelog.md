@@ -10,6 +10,10 @@ Perhaps the biggest change between 1.6.4 and 1.7.0 is that YUI and MooTools are 
 
 Perhaps not strictly new functionality, but shiny enough to warrant being associated with the word "new", is the fact that jsPlumb 1.7.0 is considerably faster than any previous version.  A rough comparison: the default settings for the load test in jsPlumb generate 360 connections in total between 10 elements. in 1.6.4 this test averages about 1600ms in Chrome on a Mac.  In 1.7.0 that number is about 600ms on the same computer.
 
+#### Issues
+
+- 248 - dynamic anchor create fail
+
 ## 1.6.4
 
 ### Changes between 1.6.3 and 1.6.4
