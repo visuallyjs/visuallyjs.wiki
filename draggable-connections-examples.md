@@ -122,26 +122,7 @@ var endpointOptions = {
         } 
       }	 
 }; 
-</pre>
-
-- Same example again, but for YUI3.  Note the drop callback is "drop:hit":
-<pre>
-var endpointOptions = { 
-  	isSource:true, 
-  	isTarget:true,
-  	endpoint: [ "Dot", { radius:30 } ],
-	  style:{fillStyle:'blue'},
-	  maxConnections:-1,
-	  connector : "Straight",
-	  connectorStyle: { lineWidth:20, strokeStyle:'blue' },
-	  scope:"blueline",
-	  dropOptions:{ 
-        "drop:hit":function(e, ui) { 
-             alert('drop!'); 
-          } 
-      }	 	
-}; 
-</pre>			
+</pre>	
 				
 - Assign a UUID to the Endpoint options created above, and add as Endpoints to "window1" and "window2":
 <pre>
