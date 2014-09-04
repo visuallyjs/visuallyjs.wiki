@@ -489,32 +489,6 @@ jsPlumb.makeSource("foo", {
 
 In this example, if the filter returns anything other than a boolean false, the drag will begin. It's important to note that only boolean false will prevent a drag. False-y values will not. 
 
-##### Supplying a `parent` parameter
-
-This was the original solution to the dragging problem, but it isn't as good as the filter solution we just discussed. However, if you are using MooTools or YUI then only this option will work for you.
-
-In this code snippet, note the `parent` parameter.  It instructs jsPlumb to configure the source Endpoint on the element specified - in this case, `someDiv` (the value of this parameter may be a String id or a selector).
-
-```javascript
-jsPlumb.makeSource("someConnectionSourceDiv", {
-  paintStyle:{ fillStyle:"yellow" },
-  endpoint:"Blank",
-  anchor:"BottomCenter",
-  parent:"someDiv"
-});
-```
-
-If you just want to say "use the parent of this element", you can supply "parent":
-
-```javascript
-jsPlumb.makeSource("someConnectionSourceDiv", {
-  paintStyle:{ fillStyle:"yellow" },
-  endpoint:"Blank",
-  anchor:"BottomCenter",
-  parent:"parent"
-});
-```
-
 <a id="makeSourceOptions"></a>
 ##### Endpoint options with makeSource
 There are many things you can set in an Endpoint options object; for a thorough list see the API documentation for Endpoint.  
@@ -589,7 +563,7 @@ These last two are analogous to the `removeEveryConnection` and `deleteEveryEndp
 ##### Drag Options
 These are options that will be passed through to the supporting library's drag API.  jsPlumb passes everything you supply here through, inserting wrapping functions if necessary for the various lifecycle events that jsPlumb needs to know about.  So if, for example, you pass a function to be called when dragging starts, jsPlumb will wrap that function with a function that does what jsPlumb needs to do, then call yours.
 
-At the time of writing, jsPlumb supports jQuery, MooTools and YUI3, as well as having its own built-in support (actually supplied by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio), and each of those libraries uses different terminology.  In addition, jQuery's API is more fully featured, providing easy support for setting the zIndex and opacity of elements being dragged, as well as the 'scope' for a drag/drop (allowing you to specify more than one type of drag/drop pair), and hover classes for when a draggable is on the move or over a droppable. If you're using jQuery you can of course just supply these values on the dragOptions; to make it easier, jsPlumb's MooTools and YUI3 adapters recognize  these options and add appropriate callbacks for you.  The best drag library to use, though, is Katavorio, which is bundled in vanilla jsPlumb from 1.6.0 onwards: it supports everything jQuery drag supports, as well as multiple scopes and multiple element dragging.
+At the time of writing, jsPlumb supports jQuery, as well as having its own built-in support (actually supplied by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio). If you're using jQuery you can supply jQuery drag option as values on the dragOptions; the best drag library to use, though, is Katavorio, which is bundled in vanilla jsPlumb from 1.6.0 onwards: it supports everything jQuery drag supports, as well as multiple scopes and multiple element dragging.
 
 Given that the options here are library-specific, and they are all well-documented, we're going to discuss just the three drag options that behave the same way in all (see below for hoverClass):
 
@@ -597,12 +571,12 @@ Given that the options here are library-specific, and they are all well-document
 - **zIndex** - the zIndex of an element that is being dragged.
 - **scope** - the scope of the draggable.  can only be dropped on a droppable with the same scope.  this is discussed below.
 
-For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable), [MooTools](http://mootools.net/docs/more/Drag/Drag.Move), [YUI3](http://developer.yahoo.com/yui/3/dd), or [Katavorio](https://github.com/jsplumb/katavorio) docs.	
+For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable) or [Katavorio](https://github.com/jsplumb/katavorio) docs.	
 	
 ##### Drop Options
-Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  MooTools does not have drop options like jQuery, Katavorio and YUI3 do; droppable functionality in MooTools is actually implemented by the Drag.Move class - the one used to initialise a draggable.  But when you setup an Endpoint in jsPlumb you should ignore that fact, and treat droppables like you would in jQuery, Karavorio or YUI3.  jsPlumb wires everything up for you under the hood.
+Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  
 
-There are three jQuery/Katavorio droppable options that jsPlumb treats as shortcuts in MooTools and YUI3, for the sake of consistency:
+Here are three common jQuery/Katavorio droppable options that you might want to consider using:
 
 - **hoverClass** - the CSS class to attach to the droppable when a draggable is hovering over it.
 - **activeClass** - the CSS class to attach to the droppable when a draggable is, um, being dragged.
