@@ -4,7 +4,9 @@
 
 #### Backwards Compatibility
 
-Perhaps the biggest change between 1.6.4 and 1.7.0 is that YUI and MooTools are no longer supported.  It is recommended you use vanilla jsPlumb now. jQuery is still supported but it is neither as fast nor does it have as many features as vanilla jsPlumb.
+- Perhaps the biggest change between 1.6.4 and 1.7.0 is that YUI and MooTools are no longer supported.  It is recommended you use vanilla jsPlumb now. jQuery is still supported but it is neither as fast nor does it have as many features as vanilla jsPlumb.
+
+- The `parent` argument to the `makeSource` function is no longer supported. It was being kept because neither YUI nor MooTools have the ability to support a drag filter, but now that those libraries are not supported this feature has been removed.  The `filter` approach is much more powerful.
 
 #### New Functionality
 
@@ -12,7 +14,8 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 
 #### Issues
 
-- 248 - dynamic anchor create fail
+- **246** - outlineColor ignored when gradient defined in paintStyle  
+- **248** - dynamic anchor create fail
 
 ## 1.6.4
 
