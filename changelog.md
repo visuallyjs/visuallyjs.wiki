@@ -15,6 +15,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 #### Issues
 
 - **214** - Endpoint stays visible when should be terminated (right mouse button)
+- **245** - reinstate isConnectedTo method on Endpoint
 - **246** - outlineColor ignored when gradient defined in paintStyle  
 - **248** - dynamic anchor create fail
 
