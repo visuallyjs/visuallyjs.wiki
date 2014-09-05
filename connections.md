@@ -424,22 +424,24 @@ There are two use cases supported by this method.  The first is the case that yo
 
 Here's an example code snippet for the basic use case of makeSource:
 
-    jsPlumb.makeSource(someDiv, {
-      paintStyle:{ fillStyle:"yellow" },
-      endpoint:"Blank",
-      anchor:"BottomCenter"
-    });
+```javascript
+jsPlumb.makeSource(someDiv, {
+  paintStyle:{ fillStyle:"yellow" },
+  endpoint:"Blank",
+  anchor:"BottomCenter"
+});
+```
 
 Notice again that the second argument is the same as the second argument to an `addEndpoint` call.  `makeSource` is, essentially, a type of `addEndpoint` call.  In this example we have told jsPlumb that we will support dragging Connections directly from `someDiv`.  Whenever a Connection is established between `someDiv` and some other element, jsPlumb assigns an Endpoint at BottomCenter of `someDiv`, fills it yellow, and sets that Endpoint as the newly created Connection's source. 
 
 <a name="sourcefilter"></a>
 ##### Specifying drag source area
 
-Configuring an element to be an entire Connection source using makeSource means that the element cannnot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  jsPlumb has two ways for you to handle this. 
+Configuring an element to be an entire Connection source using `makeSource` means that the element cannot itself be draggable.  There would be no way for jsPlumb to distinguish between the user attempting to drag the element and attempting to drag a Connection from the element.  To handle this there is the `filter` parameter.
 
 ##### Supplying a `filter` parameter
 
-This is the preferred way to handle the problem, but it works only in jQuery and Vanilla jsPlumb. How it works is that you supply a `filter` parameter to the makeSource call, which can be either a function object or a selector. Consider this markup:
+You can supply a `filter` parameter to the makeSource call, which can be either a function or a selector. Consider this markup:
 
 ```html
 <div id="foo">
