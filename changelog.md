@@ -19,6 +19,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 - **245** - reinstate isConnectedTo method on Endpoint
 - **246** - outlineColor ignored when gradient defined in paintStyle  
 - **248** - dynamic anchor create fail
+- **258** - Typo in documentation: s/container/Container 
 
 ## 1.6.4
 
