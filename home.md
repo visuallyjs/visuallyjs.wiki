@@ -253,7 +253,7 @@ jsPlumb.connect({ source:someDiv, target:someOtherDiv });
 
 ```javascript
 var j = jsPlumb.getInstance({
-  container:"foo"
+  Container:"foo"
 });
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
