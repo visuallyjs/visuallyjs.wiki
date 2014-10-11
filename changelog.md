@@ -20,6 +20,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 - **246** - outlineColor ignored when gradient defined in paintStyle  
 - **248** - dynamic anchor create fail
 - **258** - Typo in documentation: s/container/Container 
+- **260** - isSource and isTarget usage with makeSource and makeTarget causes broken connections
 - **261** - Two target endpoints close to each other: "TypeError: Cannot read property '0' of null"
 - **262** - hoverPaintStyle only works for the first connection (maxConnections > 1) 
 
