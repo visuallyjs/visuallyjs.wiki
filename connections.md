@@ -652,9 +652,9 @@ var exampleGreyEndpointOptions = {
 
 jsPlumb offers a few methods for changing the scope(s) of some element configured via `makeSource` or `makeTarget`:
 
-- *setScope(el, scopeString)* Sets both the source _and_ target scope(s) for the given element.
-- *setSourceScope(el, scopeString)* Sets the source scope(s) for the given element.
-- *setTargetScope(el, scopeString)* Sets both the target scope(s) for the given element.
+- `setScope(el, scopeString)` Sets both the source _and_ target scope(s) for the given element.
+- `setSourceScope(el, scopeString)` Sets the source scope(s) for the given element.
+- `setTargetScope(el, scopeString)` Sets both the target scope(s) for the given element.
 
 <a name="disconnectreconnect"></a>
 #### Disconnecting and Reconnecting
