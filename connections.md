@@ -15,6 +15,8 @@
 - [Drag Options](#dragOptions)
 - [Drop Options](#dropOptions)
 - [Drag and Drop Scope](#dragScope)
+  - [Multiple Scopes](#multipleScopes)
+  - [Changing the scope(s) of a source or target element](#setScope)
 - [Disconnecting and Reconnecting](#disconnectreconnect)
 
 <a name="programmatic"></a>
@@ -629,8 +631,33 @@ var exampleGreyEndpointOptions = {
 };
 ```
 
+<a name="multipleScopes"></a>
+##### Multiple Scopes
+
+If you're using vanilla jsPlumb you can assign multiple scopes to some Endpoint, or element configured via `makeSource` or `makeTarget`. To do so, provide the scopes as a space-separated list, as you would with CSS classes:
+
+```javascript
+var exampleGreyEndpointOptions = {
+  endpoint:"Rectangle",
+  paintStyle:{ width:25, height:21, fillStyle:"#666" },
+  isSource:true,
+  connectionStyle : { strokeStyle:"#666" },
+  isTarget:true,
+  scope:"foo bar baz"
+};
+```
+
+<a name="setScope"></a>
+##### Changing the scope(s) of a source or target element
+
+jsPlumb offers a few methods for changing the scope(s) of some element configured via `makeSource` or `makeTarget`:
+
+- *setScope(el, scopeString)* Sets both the source _and_ target scope(s) for the given element.
+- *setSourceScope(el, scopeString)* Sets the source scope(s) for the given element.
+- *setTargetScope(el, scopeString)* Sets both the target scope(s) for the given element.
+
 <a name="disconnectreconnect"></a>
-##### Disconnecting and Reconnecting
+#### Disconnecting and Reconnecting
 By default, jsPlumb will allow you to detach connections from either Endpoint by dragging (assuming the Endpoint allows it; Blank Endpoints, for example, have nothing you can grab with the mouse). If you then drop a Connection you have dragged off an Endpoint, the Connection will be detached. This behaviour can be controlled using the `detachable` and `reattach`parameters, or their equivalents in the jsPlumb Defaults.
 
 Some examples should help explain:	  
