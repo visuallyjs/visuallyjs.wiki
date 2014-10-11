@@ -12,6 +12,10 @@
       - [Deleting Endpoints on Detach](#deleteOnDetach)
       - [Detaching connections made with the mouse](#detachMouse)
       - [Target Anchors positions with makeTarget](#targetAnchorPositions)
+- [Drag Options](#dragOptions)
+- [Drop Options](#dropOptions)
+- [Drag and Drop Scope](#dragScope)
+- [Disconnecting and Reconnecting](#disconnectreconnect)
 
 <a name="programmatic"></a>
 #### Programmatic Connections
@@ -562,7 +566,8 @@ These last two are analogous to the `removeEveryConnection` and `deleteEveryEndp
 
     jsPlumb.unmakeTarget("aDivId").unmakeSource($(".aSelector"));
 
-##### Drag Options
+<a name="dragOptions"></a>
+#### Drag Options
 These are options that will be passed through to the supporting library's drag API.  jsPlumb passes everything you supply here through, inserting wrapping functions if necessary for the various lifecycle events that jsPlumb needs to know about.  So if, for example, you pass a function to be called when dragging starts, jsPlumb will wrap that function with a function that does what jsPlumb needs to do, then call yours.
 
 At the time of writing, jsPlumb supports jQuery, as well as having its own built-in support (actually supplied by a bundled library called [Katavorio](https://github.com/jsplumb/katavorio). If you're using jQuery you can supply jQuery drag option as values on the dragOptions; the best drag library to use, though, is Katavorio, which is bundled in vanilla jsPlumb from 1.6.0 onwards: it supports everything jQuery drag supports, as well as multiple scopes and multiple element dragging.
@@ -575,7 +580,8 @@ Given that the options here are library-specific, and they are all well-document
 
 For more information about drag options, take a look at the [jQuery](http://docs.jquery.com/UI/Draggable) or [Katavorio](https://github.com/jsplumb/katavorio) docs.	
 	
-##### Drop Options
+<a name="dropOptions"></a>
+#### Drop Options
 Drop options are treated by jsPlumb in the same way as drag options - they are passed through to the underlying library.  
 
 Here are three common jQuery/Katavorio droppable options that you might want to consider using:
@@ -585,8 +591,9 @@ Here are three common jQuery/Katavorio droppable options that you might want to 
 - **scope** - the scope of the draggable.  The draggable can only be dropped on a droppable with the same scope.  This is discussed below.
 
 For more information about drop options when using jQuery, see [here](http://docs.jquery.com/UI/Droppable)
-		
-##### Drag and Drop Scope
+
+<a name="dragScope"></a>		
+#### Drag and Drop Scope
 jsPlumb borrowed the concept of 'scope' from jQuery's drag/drop implementation: the notion of which draggables can be dropped on which droppables.  In jsPlumb you can provide a 'scope' entry when creating an Endpoint.  Here's the example grey Endpoint example with 'scope' added:
 
 ```javascript
