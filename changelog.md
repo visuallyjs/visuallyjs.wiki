@@ -23,6 +23,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 - **260** - isSource and isTarget usage with makeSource and makeTarget causes broken connections
 - **261** - Two target endpoints close to each other: "TypeError: Cannot read property '0' of null"
 - **262** - hoverPaintStyle only works for the first connection (maxConnections > 1) 
+- **270** - Support `endpointStyle` in args to addEndpoint and makeSource/makeTarget
 
 ## 1.6.4
 
