@@ -204,7 +204,9 @@ Endpoints can also be assigned one or more Types, both at creation and programma
 The only real differences between Endpoint and Connection Types are the allowed parameters.  Here's the list for Endpoints:
 
 - **paintStyle**
+- **endpointStyle** - If this and `paintStyle` are provided, this takes precedence
 - **hoverPaintStyle**
+- **endpointHoverStyle** - If this and `hoverPaintStyle` are provided, this takes precedence
 - **maxConnections**
 - **connectorStyle** - paint style for any Connections that use this Endpoint.
 - **connectorHoverStyle** - hover paint style for Connections from this Endpoint.
@@ -214,6 +216,8 @@ The only real differences between Endpoint and Connection Types are the allowed 
 - **cssClass** - This works the same as CSS class for Connections: any class assigned by any active type will be written to the UI artefact.
 - **parameters** - when you add/set a Type that has parameters, any existing parameters with the same keys will be overwritten. When you remove a Type that has parameters, its parameters are NOT removed from the Connection.
 - **overlays** - when you have multiple Types applied to an Endpoint, you get the union of all the Overlays defined across the various types.
+
+**Note** There are two sets of parameters you can use to set paint styles for Endpoints - `endpointStyle`/`endpointHoverStyle` and `paintStyle`/`hoverPaintStyle`.  The idea behind this is that when you use the `endpoint..` versions, you can use a single object to define a Type that is shared between Endpoints and Connectors.
 	
 One thing to be aware of is that the parameters here that are passed to Connections are only passed from a source Endpoint, not targets. Here's an example of using Endpoint Types:
 
