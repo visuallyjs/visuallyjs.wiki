@@ -19,6 +19,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 - **245** - reinstate isConnectedTo method on Endpoint
 - **246** - outlineColor ignored when gradient defined in paintStyle  
 - **248** - dynamic anchor create fail
+- **257** - allow for the scope of a makeSource element to be changed
 - **258** - Typo in documentation: s/container/Container 
 - **260** - isSource and isTarget usage with makeSource and makeTarget causes broken connections
 - **261** - Two target endpoints close to each other: "TypeError: Cannot read property '0' of null"
