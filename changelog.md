@@ -27,6 +27,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 - **263** - TypeError: conn.endpoints is null
 - **267** - continuous anchors with faces set do not paint on selected faces when not connected to anything
 - **268** - Endpoint "Blank" generates endpoint with class "undefined"
+- **269** - Source endpoint does not/cannot respect uniqueEndpoint setting
 - **270** - Support `endpointStyle` in args to addEndpoint and makeSource/makeTarget
 
 ## 1.6.4
