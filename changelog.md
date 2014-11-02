@@ -14,6 +14,7 @@ Perhaps not strictly new functionality, but shiny enough to warrant being associ
 
 #### Issues
 
+- **178** - Detachable endpoints: different behaviour between connect() and mouse-based connections
 - **214** - Endpoint stays visible when should be terminated (right mouse button)
 - **242** - Distinguish drag\click for Vanilla jsPlumb
 - **245** - reinstate isConnectedTo method on Endpoint
