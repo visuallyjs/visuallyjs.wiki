@@ -1,3 +1,12 @@
+## 1.7.1
+
+### Changes between 1.7.0 and 1.7.1
+
+#### Issues
+
+- **276** - TypeError on dragging empty target endpoint
+
+
 ## 1.7.0
 
 ### Changes between 1.6.4 and 1.7.0
