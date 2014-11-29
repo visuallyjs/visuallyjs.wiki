@@ -1,3 +1,14 @@
+## 1.7.3
+
+### Changes between 1.7.2 and 1.7.3
+
+    A minor bugfix release.
+
+#### Issues
+
+  297 - Distinguish drag\click for Vanilla jsPlumb
+  
+
 ## 1.7.2
 
 ### Changes between 1.7.1 and 1.7.2
