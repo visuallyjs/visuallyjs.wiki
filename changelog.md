@@ -2,11 +2,12 @@
 
 ### Changes between 1.7.2 and 1.7.3
 
-    A minor bugfix release.
+A minor bugfix release.
 
 #### Issues
 
-  297 - Distinguish drag\click for Vanilla jsPlumb
+  - 297 - Distinguish drag\click for Vanilla jsPlumb
+  - 287 Cannot drop source of connection on makeTarget element after 1.6.4
   
 
 ## 1.7.2
