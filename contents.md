@@ -1,5 +1,5 @@
 - [Changelog](changelog)
-- Required imports and basic setup
+- Imports and Setup
   - [Browser Compatibility](home#browser)
   - [Setup](home#setup)
   - [Doctype](home#doctype)
