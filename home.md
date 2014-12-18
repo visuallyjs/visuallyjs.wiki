@@ -6,7 +6,7 @@ The latest version is 1.7.3. From 1.7.0, jsPlumb has no longer supported YUI or 
 
 This will be the final version (apart from other bugfix releases in 1.7.x) to support IE8. The next major release will be 2.0.0, and this will work only in modern browsers that support SVG. 
 
-## Required Imports and Basic Setup
+## Imports and Setup
 
 It is a good idea to read this entire page.  There are a few things you need to know about integrating jsPlumb with your UI.
 
