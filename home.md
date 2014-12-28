@@ -225,7 +225,7 @@ You can - and **should** - instruct jsPlumb to use some element as the parent of
 
 **Also Important** If you happen to be using jsPlumb's `draggable` method to make other parts of your UI draggable (ie. not just things you're plumbing together), be careful not to call `draggable` on the element that is acting as the `Container` for the current instance, or you will see some odd situations occur when dragging.  It is suggested that the best thing to do if you wish to use jsPlumb to enable dragging on non-plumbed elements is to create a new instance:
 
-```
+```javascript
 var nonPlumbing = jsPlumb.getInstance();
 nonPlumbing.draggable("some element");
 ```
