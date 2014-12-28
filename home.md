@@ -230,7 +230,7 @@ var nonPlumbing = jsPlumb.getInstance();
 nonPlumbing.draggable("some element");
 ```
 
-Some examples:
+##### Some examples
 		
 - Set a Container to use as the default Container, using a jQuery selector, and then add an Endpoint.  The related UI artefact will be a child of the document body:
 
