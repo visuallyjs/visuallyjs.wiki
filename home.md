@@ -109,7 +109,7 @@ If you bind to the `ready` event after jsPlumb has already been initialized, you
 
 <a name="multiple"></a>
 ### Multiple jsPlumb instances
-jsPlumb is registered on the browser's window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
+jsPlumb is registered on the browser's window by default, providing one static instance for the whole page to use.  You can also instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
 
 ```javascript
 var firstInstance = jsPlumb.getInstance();
@@ -152,6 +152,9 @@ secondInstance.connect({
   scope:"someScope"   
 });
 ```
+
+It is recommended to use separate instances of jsPlumb wherever possible.
+
 <a name="ids"></a>
 ### Element Ids
 jsPlumb uses the `id` attribute of any element with which it interacts. If `id` is not set, jsPlumb will create an id for the element. It is recommended that you set appropriate ids for the elements in your UI yourself.
