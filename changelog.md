@@ -7,7 +7,7 @@ Predominantly a minor bugfix release, this version brings a degree of uniformity
 
 #### Backwards Compatibility
 
-    - The `doWhileSuspended` method has been aliased as `batch`, and `doWhileSuspended` is now deprecated, to be removed in version 2.0.0.
+- The `doWhileSuspended` method has been aliased as `batch`, and `doWhileSuspended` is now deprecated, to be removed in version 2.0.0.
 
 #### Issues
 
