@@ -1,5 +1,5 @@
 ### Interceptors
-Interceptors are basically event handlers from which you can return a value that tells jsPlumb to abort what it is that it was doing.  There are currently two interceptors supported - `beforeDrop`, which is called when the user has dropped a Connection onto some target, and `beforeDetach`, which is called when the user is attempting to detach a Connection. 
+Interceptors are basically event handlers from which you can return a value that tells jsPlumb to abort what it is that it was doing.  There are three interceptors supported - `beforeDrop`, which is called when the user has dropped a Connection onto some target, `beforeDetach`, which is called when the user is attempting to detach a Connection, and `beforeDrag`, which is called when the user begins to drag a Connection.
 
 Interceptors can be registered via the `bind` method on an instance of jsPlumb just like any other event listeners, and they can also be passed in to the `addEndpoint`, `makeSource` and `makeTarget` methods.  
 
@@ -23,3 +23,22 @@ This is called when the user has detached a Connection, which can happen for a n
 Note that this interceptor is passed the actual Connection object; this is different from the beforeDrop interceptor discussed above: in this case, we've already got a Connection, but with beforeDrop we are yet to confirm that a Connection should be created.
 
 Returning false - or nothing - from this callback will cause the detach to be abandoned, and the Connection will be reinstated or left on its current target.
+
+#### beforeDrag
+This is called when the user starts to drag a new Connection.  These parameters are passed to the function you provide:
+
+- **endpoint** the Endpoint from which the user is dragging a Connection
+- **source** the DOM element the Endpoint belongs to
+- **sourceId** the ID of the DOM element the Endpoint belongs to
+
+`beforeDrag` operates slightly differently to the other interceptors: it is still the case that returning false from your interceptor function will abort the current activity - in this case cancelling the drag - but  you can also return an object from your interceptor, and this object will be passed in as the `data` parameter in the constructor of the new Connection:
+
+```javascript
+jsPlumbInstance.bind("beforeDrag", function(params) {
+  return {
+   foo:"bar"
+  }
+});
+```
+
+This is particularly useful if you have defined any [parameterized connection types](types#parameterized-connection-type). With this mechanism you can arrange for a newly dragged Connection to be populated with data of your choice.
