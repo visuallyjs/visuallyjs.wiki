@@ -4,7 +4,7 @@ An `Endpoint` models the appearance and behaviour of one end of a `Connection`; 
 
 jsPlumb comes with four Endpoint implementations - `Dot`, `Rectangle`, `Blank` and `Image`. You optionally specify Endpoint properties using the `endpoint` parameter in a call to **jsPlumb.connect**, **jsPlumb.addEndpoint**, **jsPlumb.makeSource** or **jsPlumb.makeTarget**.
 
-As with Connectors and Overlays, you specify Endpoints using the syntax described the page on [[basic concepts|basic-concepts#definitions]].
+As with Connectors and Overlays, you specify Endpoints using the syntax described the page on [basic concepts](basic-concepts#definitions).
 
 ### Creating an Endpoint
 
