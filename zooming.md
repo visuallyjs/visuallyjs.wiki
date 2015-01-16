@@ -9,7 +9,7 @@ Changing zoom requires that you do two things:
 
 #### Container
 
-You need to identify some element that is the parent of all of your nodes and the jsPlumb artefacts. This is probably fairly obvious. What you might not know about, though, is the `Container` concept in jsPlumb.  If you don't, I'd encourage you to go [[read this page|home#container]] just quickly, because the best thing to do is to correctly configure a `Container` and then manipulate the `transform` property of that element.
+You need to identify some element that is the parent of all of your nodes and the jsPlumb artefacts. This is probably fairly obvious. What you might not know about, though, is the `Container` concept in jsPlumb.  If you don't, I'd encourage you to go and [read this page](home#container) just quickly, because the best thing to do is to correctly configure a `Container` and then manipulate the `transform` property of that element.
 
 Let's say we have some `div` whose id is `drawing`, and we're going to use that as the `Container`:
 
