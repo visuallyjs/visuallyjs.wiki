@@ -435,29 +435,40 @@ Notice the second argument in the last call to `setSuspendDrawing`: it instructs
 
 I said above it is recommended that you do this.  It really is.  It makes an enormous difference to the load time when you're dealing with a lot of Connections on slower browsers.
 
-###### doWhileSuspended
+###### batch
 This function abstracts out the pattern of suspending drawing, doing something, and then re-enabling drawing:
 
 ```javascript
-jsPlumb.doWhileSuspended(fn, [doNotRepaintAfterwards]);
+jsPlumb.batch(fn, [doNotRepaintAfterwards]);
 ```
 
 Example usage:
 
 ```javascript
-jsPlumb.doWhileSuspended(function() {
+jsPlumb.batch(function() {
   // import here
+  for (var i = 0, j = connections.length; i < j; i++) {
+      jsPlumb.connect(connections[i]);
+  }
 });
+```
+
+Here, we've assumed that `connections` is an array of objects that would be suitable to pass to the `connect` method, for example:
+
+```javascript
+{ source:"someElement", target:"someOtherElement" }
 ```
     
 By default, this will run a repaint at the end. But you can suppress that, should you want to:
 
 ```javascript
-jsPlumb.doWhileSuspended(function() {
+jsPlumb.batch(function() {
   // import here
 }, true);
 ```
     
+*Note* this method used to be called `doWhileSuspended` and was renamed in version 1.7.3.
+
 #### Anchor Types
 Continuous anchors are the type that require the most maths, because they have to calculate their position every time a paint cycle occurs. 
 
