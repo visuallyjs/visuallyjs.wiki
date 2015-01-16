@@ -131,11 +131,11 @@ var exampleGreyEndpointOptions = {
 Notice there is no `anchor` set.  Here we apply it to two elements, at a different location in each:
 
 ```javascript
-jsPlumb.addEndpoint('element1', { 
+jsPlumb.addEndpoint("element1", { 
   anchor:"Bottom"
 }, exampleGreyEndpointOptions)); 
 
-jsPlumb.addEndpoint('element2', { 
+jsPlumb.addEndpoint("element2", { 
   anchor:"Top" 
 }, exampleGreyEndpointOptions));
 ```
@@ -209,7 +209,6 @@ Note the `onMaxConnections` parameter to this call - it allows you to supply a f
 As with `jsPlumb.connect`, `makeSource` can take an optional third argument consisting of parameters that may be common across several different calls:
 
 ```javascript
-
 var common = {
   anchor:"Continuous",
   endpoint:["Rectangle", { width:40, height:20 }],
@@ -227,13 +226,15 @@ jsPlumb.makeSource("el1", {
 ##### jsPlumb.makeTarget
 This method takes two arguments, the first of which specifies some element (or list of elements); the second specifies the Endpoint you wish to create on that element whenever a Connection is established on it.  In this example we will use the exact same target Endpoint we used before - the gray rectangle - but we will tell jsPlumb that the element `aTargetDiv` will be the drop target:
 
-    var endpointOptions = { 
-      isTarget:true, 
-      maxConnections:5,
-      endpoint:"Rectangle", 
-      paintStyle:{ fillStyle:"gray" } 
-    };
-    jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```javascript
+var endpointOptions = { 
+  isTarget:true, 
+  maxConnections:5,
+  endpoint:"Rectangle", 
+  paintStyle:{ fillStyle:"gray" } 
+};
+jsPlumb.makeTarget("aTargetDiv", endpointOptions);
+```
 		
 The allowed values in 'endpointOptions' are identical for both the `jsPlumb.addEndpoint` and `jsPlumb.makeTarget` methods, but `makeTarget` supports an extended Anchor syntax that allows you more control over the location of the target endpoint.  This is discussed below.	
 
@@ -405,15 +406,18 @@ The four arguments are:
 The return value of this function is an array of [x, y] - proportional values between 0 and 1 inclusive, such as you can pass to a static Anchor.
 
 To make your own position finder you need to create a function that takes those four arguments and returns an [x, y] position for the anchor, for example:
-<pre>
+
+```javascript
 jsPlumb.AnchorPositionFinders.MyFinder = function(dp, ep, es, params) {
   ... do some maths ...	
   console.log("my custom parameter is ", params.myCustomParameter);
   return [ x, y ];	
 };
-</pre>
+```
+
 Then refer to it in a makeTarget call:
-<pre>
+
+```javascript
 jsPlumb.makeTarget("someElement", {  
   anchor:[ "Assign", { 
     position:"MyFinder",
@@ -421,7 +425,7 @@ jsPlumb.makeTarget("someElement", {
     anInteger:5
   }]
 });
-</pre>
+```
 
 <a name="makesource"></a>
 ##### jsPlumb.makeSource
@@ -566,7 +570,9 @@ These last two are analogous to the `removeEveryConnection` and `deleteEveryEndp
 
 `unmakeTarget` and `unmakeSource` both take as argument the same sorts of values that `makeTarget` and `makeSource` accept - a string id, or a selector, or an array of either of these:
 
-    jsPlumb.unmakeTarget("aDivId").unmakeSource($(".aSelector"));
+```javascript
+jsPlumb.unmakeTarget("aDivId").unmakeSource($(".aSelector"));
+```
 
 <a name="dragOptions"></a>
 #### Drag Options

@@ -41,57 +41,67 @@ jQuery <= 1.9.x does not support touch events, but there is a neat plugin you ca
 
 You should not start making calls to jsPlumb until the DOM has been initialized - perhaps no surprises there.  To handle this, you should bind to the `ready` event on jsPlumb (or the instance of jsPlumb you are working with):			
 
-    jsPlumb.bind("ready", function() {
-    ...			
-    // your jsPlumb related init code goes here
-    ...
-    });
-	
+```javascript
+jsPlumb.bind("ready", function() {
+...			
+// your jsPlumb related init code goes here
+...
+});
+```
+
 There's a helper method that can save you a few precious characters:
 
-    jsPlumb.ready(function() {
-    ...			
-    // your jsPlumb related init code goes here
-    ...
-    });
-		
+```
+jsPlumb.ready(function() {
+...
+// your jsPlumb related init code goes here
+...
+});
+``` 
+    
 If you bind to the `ready` event after jsPlumb has already been initialized, your callback will be executed immediately.
 
 <a name="multiple"></a>
 #### Multiple jsPlumb instances
 jsPlumb is registered on the browser's Window by default, providing one static instance for the whole page to use.  Should you need to, though, you can instantiate independent instances of jsPlumb, using the `getInstance` method, for example:
 
-    var firstInstance = jsPlumb.getInstance();
+```javascript
+var firstInstance = jsPlumb.getInstance();
+```
 
 The variable `firstInstance` can now be treated exactly as you would treat the `jsPlumb` variable - you can set defaults, call the `connect` method, whatever:
 
-    firstInstance.importDefaults({
-      Connector : [ "Bezier", { curviness: 150 } ],
-      Anchors : [ "TopCenter", "BottomCenter" ]
-    });
-    
-    firstInstance.connect({
-      source:"element1", 
-      target:"element2", 
-      scope:"someScope" 
-    });
+```javascript
+firstInstance.importDefaults({
+  Connector : [ "Bezier", { curviness: 150 } ],
+  Anchors : [ "TopCenter", "BottomCenter" ]
+});
+
+firstInstance.connect({
+  source:"element1", 
+  target:"element2", 
+  scope:"someScope" 
+});
+```
 
 `getInstance` optionally takes an object that provides the defaults:
 
-    var secondInstance = jsPlumb.getInstance({
-      PaintStyle:{ 
-        lineWidth:6, 
-        strokeStyle:"#567567", 
-        outlineColor:"black", 
-        outlineWidth:1 
-      },
-      Connector:[ "Bezier", { curviness: 30 } ],
-      Endpoint:[ "Dot", { radius:5 } ],
-      EndpointStyle : { fillStyle: "#567567"  },
-      Anchor : [ 0.5, 0.5, 1, 1 ]
-    });
-    
-    secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
+```javascript
+var secondInstance = jsPlumb.getInstance({
+  PaintStyle:{ 
+    lineWidth:6, 
+    strokeStyle:"#567567", 
+    outlineColor:"black", 
+    outlineWidth:1 
+  },
+  Connector:[ "Bezier", { curviness: 30 } ],
+  Endpoint:[ "Dot", { radius:5 } ],
+  EndpointStyle : { fillStyle: "#567567"  },
+  Anchor : [ 0.5, 0.5, 1, 1 ]
+});
+
+secondInstance.connect({ source:"element4", target:"element3", scope:"someScope" });
+```
 
 
 <a name="zindex"></a>
@@ -121,37 +131,40 @@ For this reason, from 1.3.0 onwards, jsPlumb's default behaviour is to attach En
 
 In general, the default behaviour means that you cannot do things like this:
 
-    <body>
-    	<div id="container0">
-    		<div id="node0></div>
-    	</div>
-    	<div id="container1">
-    		<div id="node1"></div>
-    	</div>
-    </body>
-    
-    <script type="text/javascript">    
-    	var e0 = jsPlumb.addEndpoint("node0"),
-    	e1 = jsPlumb.addEndpoint("node1");
-    
-    	jsPlumb.connect({ source:e0, target:e1 });
-    </script>
-		
+```xml
+<body>
+    <div id="container0">
+        <div id="node0></div>
+    </div>
+    <div id="container1">
+        <div id="node1"></div>
+    </div>
+</body>
+
+<script type="text/javascript">    
+    var e0 = jsPlumb.addEndpoint("node0"),
+    e1 = jsPlumb.addEndpoint("node1");
+
+    jsPlumb.connect({ source:e0, target:e1 });
+</script>
+```
 
 ...because the elements created for `e0` and `e1` would have different parent nodes, and an attempt to make a Connection between them would not work.  For the example just given, you would need to register the Endpoints on the `container` divs (and then quite possibly throw away the `node` divs):  		
 
-    <body>
-    	<div id="container0">
-    	</div>
-    	<div id="container1">
-    	</div>
-    <body>
+```xml
+<body>
+    <div id="container0">
+    </div>
+    <div id="container1">
+    </div>
+<body>
 
-    <script type="text/javascript">
-      var e0 = jsPlumb.addEndpoint("container0"),
-          e1 = jsPlumb.addEndpoint("container1");
-	    jsPlumb.connect({ source:e0, target:e1 });
-    </script>
+<script type="text/javascript">
+  var e0 = jsPlumb.addEndpoint("container0"),
+      e1 = jsPlumb.addEndpoint("container1");
+    jsPlumb.connect({ source:e0, target:e1 });
+</script>
+```
 	
 now 'e0' and 'e1' have the same parent - the **body** element. 
 	
@@ -165,38 +178,46 @@ From version 1.3.3, the `Container` concept was reintroduced into jsPlumb, becau
 Some examples:
 		
 - Set a container to use as the default container, using a jQuery selector (you can supply a selector, element id, or Element here), and then add an Endpoint.  The canvas (or SVG/VML element) created will be a child of the document body:
-<pre>
+
+```javascript
 jsPlumb.setContainer($("body"));
 ...
 jsPlumb.addEndpoint(someDiv, { endpoint options });
-</pre>			
+```
 		
 - Set a container to use as the default container, using an element id, and then connect two elements.  The elements created in this example will be children of the element with id "containerId":
-<pre>
+
+```javascript
 jsPlumb.Defaults.Container = "containerId";
 ...
 jsPlumb.connect({ source:someDiv, target:someOtherDiv });
-</pre>				
+```
 		
-- Pass a container to use into a `jsPlumb.connect` call, using a selector.  The elements created in this example will be children of the element with id "containerId":	
-<pre>
+- Pass a container to use into a `jsPlumb.connect` call, using a selector.  The elements created in this example will be children of the element with id "containerId":
+	
+```javascript
 jsPlumb.connect({ source:someDiv, target:someOtherDiv, container:$("#containerId") });
-</pre>				
+```
 
 - Pass a container to use into a `jsPlumb.addEndpoint` call, using an element id. The element created in this example will be a child of the element with id "containerId":		
-<pre>
+
+```javascript
 jsPlumb.addEndpoint(someDiv, { ..., container:"containerId" });
-</pre>
+```
 
 <a name="dragging"></a>
 #### Element Dragging
 A common feature of interfaces using jsPlumb is that the elements are draggable.  Unless you absolutely need to configure this behaviour using your library's underlying method, you should use `jsPlumb.draggable`:
 
-    jsPlumb.draggable("elementId");
+```javascript
+jsPlumb.draggable("elementId");
+```
 
 You can also pass a selector from your library in to this method:
 
-    jsPlumb.draggable($(".someClass"));
+```javascript
+jsPlumb.draggable($(".someClass"));
+```
 
 This method is just a wrapper for the underlying library's draggable functionality, and there is a two-argument version in which the second argument is passed down to the underlying library (example below).  
 
@@ -221,19 +242,23 @@ jsPlumb.draggable(".someSelector", {
 ##### Dragging nested elements
 jsPlumb takes nesting into account when handling draggable elements. For example, say you have this markup:
 
-    <div id="container">
-      <div class="childType1"></div>
-      <div class="childType2"></div>
-    </div>
+```xml
+<div id="container">
+  <div class="childType1"></div>
+  <div class="childType2"></div>
+</div>
+```
 
 ...and then you connect one of those child divs to something, and make "container" draggable:
 
-    jsPlumb.connect({
-	    source:$("#container .childType1"),
-	    target:"somewhere else"
-    });
+```javascript
+jsPlumb.connect({
+    source:$("#container .childType1"),
+    target:"somewhere else"
+});
 
-    jsPlumb.draggable("container");
+jsPlumb.draggable("container");
+```
 
 Now when you drag `container`, jsPlumb will have noticed that there are nested elements that have Connections, and they will be updated.  Note that the order of operations is not important here: if `container` was already draggable when you connected one of its children to something, you would get the same result.
 
@@ -245,43 +270,51 @@ This does not apply, though, if you are dragging nested children.  In that case,
 
 Consider the example from before, but with a change to the markup after initializing everything:            
 
-    <div id="container">
-      <div class="header" style="height:20px;background-color:blue;">header</div>
-      <div class="childType1"></div>
-      <div class="childType2"></div>
-    <div>
+```xml
+<div id="container">
+  <div class="header" style="height:20px;background-color:blue;">header</div>
+  <div class="childType1"></div>
+  <div class="childType2"></div>
+<div>
+```
 
 ...and then you connect one of those child divs to something, and make "container" draggable:
 
-    jsPlumb.connect({
-      source:$("#container .childType1"),
-      target:"somewhere else"
-    });
+```javascript
+jsPlumb.connect({
+  source:$("#container .childType1"),
+  target:"somewhere else"
+});
 
-    jsPlumb.draggable("container");
+jsPlumb.draggable("container");
 
-    ...
+...
 
-    $("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
-    jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
-    // you can also use a selector, eg $("#container")
+$("#container .header).hide();    // hide the header bar. this will alter the offset of the other child elements...
+jsPlumb.recalculateOffsets("container");   // tell jsPlumb that the internal dimensions have changed.
+// you can also use a selector, eg $("#container")
+```
     
-Another setup I have seen in which you will need to call `recalculateOffsets` is when you have some draggable parent that itself contains draggable child nodes:
+Another setup we have seen in which you will need to call `recalculateOffsets` is when you have some draggable parent that itself contains draggable child nodes:
 
-    <div class="parent">
-        <div class="child">child 1</div>
-        <div class="child">child 2</div>
-    </div>
+```xml
+<div class="parent">
+    <div class="child">child 1</div>
+    <div class="child">child 2</div>
+</div>
+```
     
 If you make both `.parent` and `.child` draggable, you need to make a call to `recalculateOffsets` whenever a `.child` node stops dragging:
 
-    jsPlumb.draggable($(".parent"));
-    jsPlumb.draggable($(".child"), {
-        containment:"parent",
-        stop:function() {
-            jsPlumb.recalculateOffsets($(this).parent());
-        }
-    });
+```javascript
+jsPlumb.draggable($(".parent"));
+jsPlumb.draggable($(".child"), {
+    containment:"parent",
+    stop:function() {
+        jsPlumb.recalculateOffsets($(this).parent());
+    }
+});
+```javascript
     
 
 <a name="performance"></a>
@@ -292,11 +325,13 @@ The speed at which jsPlumb executes, and the practical limit to the number of ma
 
 Every `connect` or `addEndpoint` call in jsPlumb ordinarily causes a repaint of the associated element, which for many cases is what you want.  But if you are performing some kind of "bulk" operation - like loading data on page load perhaps - it is recommended that you suspend drawing before doing so:
 
-    jsPlumb.setSuspendDrawing(true);
-    ...
-    - load up all your data here -
-    ...
-    jsPlumb.setSuspendDrawing(false, true);
+```javascript
+jsPlumb.setSuspendDrawing(true);
+...
+- load up all your data here -
+...
+jsPlumb.setSuspendDrawing(false, true);
+```
 
 Notice the second argument in the last call to `setSuspendDrawing`: it instructs jsPlumb to immediately perform a full repaint (by calling, internally, `repaintEverything`).
 
@@ -305,19 +340,25 @@ I said above it is recommended that you do this.  It really is.  It makes an eno
 ###### doWhileSuspended
 This function abstracts out the pattern of suspending drawing, doing something, and then re-enabling drawing:
 
-    jsPlumb.doWhileSuspended(fn, [doNotRepaintAfterwards]);
+```javascript
+jsPlumb.doWhileSuspended(fn, [doNotRepaintAfterwards]);
+```
 
 Example usage:
 
-    jsPlumb.doWhileSuspended(function() {
-      // import a billion things here
-    });
+```javascript
+jsPlumb.doWhileSuspended(function() {
+  // import a billion things here
+});
+```
     
 By default, this will run a repaint at the end. But you can suppress that, should you want to:
 
-    jsPlumb.doWhileSuspended(function() {
-      // import a billion things here
-    }, true);
+```javascript
+jsPlumb.doWhileSuspended(function() {
+  // import a billion things here
+}, true);
+```
     
 **Note** just in case you take it literally, you should probably _not_ attempt to import a billion things into jsPlumb. You may find that performance suffers a little.    
 

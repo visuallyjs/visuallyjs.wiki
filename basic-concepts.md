@@ -25,52 +25,59 @@ jsPlumb's public API exposes only Connection and Endpoint, handling the creation
 
 Whenever you need to define a Connector, Endpoint, Anchor or Overlay, you must use a "definition" of it, rather than constructing one directly.  This definition can be either a string that nominates the artifact you want to create - see the `endpoint` parameter here:
 
-    jsPlumb.connect({
-	    source:"someDiv",
-	    target:"someOtherDiv",
-	    endpoint:"Rectangle"
-    });
+```javascript
+jsPlumb.connect({
+    source:"someDiv",
+    target:"someOtherDiv",
+    endpoint:"Rectangle"
+});
+```
 
 ...or an array consisting of both the artifact's name and the arguments you want to pass to its constructor:		
 
-    jsPlumb.connect({
-	    source:"someDiv",
-	    target:"someOtherDiv",
-	    endpoint:[ "Rectangle", { 
-          cssClass:"myEndpoint", 
-          width:30, 
-          height:10 
-      }]
-    });
+```javascript
+jsPlumb.connect({
+    source:"someDiv",
+    target:"someOtherDiv",
+    endpoint:[ "Rectangle", { 
+      cssClass:"myEndpoint", 
+      width:30, 
+      height:10 
+  }]
+});
+```
 		
 There is also a three-argument method that allows you to specify two sets of parameters, which jsPlumb will merge together for you. The idea behind this is that you will often want to define common characteristics somewhere and reuse them across a bunch of different calls:
 
-    var common = {
-	    cssClass	:	"myCssClass",
-	    hoverClass	:	"myHoverClass"
-    };
-    jsPlumb.connect({
-	    source:"someDiv",
-	    target:"someOtherDiv",
-	    endpoint:[ "Rectangle", { width:30, height:10 }, common ]
-    });
+```javascript
+var common = {
+    cssClass	:	"myCssClass",
+    hoverClass	:	"myHoverClass"
+};
+jsPlumb.connect({
+    source:"someDiv",
+    target:"someOtherDiv",
+    endpoint:[ "Rectangle", { width:30, height:10 }, common ]
+});
+```
 
-This syntax is supported for all Endpoint, Connector, Anchor and Overlay definitions.  Here's an example using definitions for all four:			
+This syntax is supported for all Endpoint, Connector, Anchor and Overlay definitions.  Here's an example using definitions for all four:
 
-    var common = {
-	    cssClass:"myCssClass"
-    };
-    jsPlumb.connect({
-      source:"someDiv",
-      target:"someOtherDiv",
-      anchor:[ "Continuous", { faces:["top","bottom"] }],
-      endpoint:[ "Dot", { radius:5, hoverClass:"myEndpointHover" }, common ],
-      connector:[ "Bezier", { curviness:100 }, common ],
-      overlays: [
-		    [ "Arrow", { foldback:0.2 }, common ],
-		    [ "Label", { cssClass:"labelClass" } ]	
-	    ]
-    });
+```javascript
+var common = {
+    cssClass:"myCssClass"
+};
+jsPlumb.connect({
+  source:"someDiv",
+  target:"someOtherDiv",
+  anchor:[ "Continuous", { faces:["top","bottom"] }],
+  endpoint:[ "Dot", { radius:5, hoverClass:"myEndpointHover" }, common ],
+  connector:[ "Bezier", { curviness:100 }, common ],
+  overlays: [
+        [ "Arrow", { foldback:0.2 }, common ],
+        [ "Label", { cssClass:"labelClass" } ]	
+    ]
+});
+```
 
-The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as (key,value) pairs in that object.  
-				
+The allowed constructor parameters are different for each artifact you create, but every artifact takes a single JS object as argument, with the parameters as (key,value) pairs in that object.
