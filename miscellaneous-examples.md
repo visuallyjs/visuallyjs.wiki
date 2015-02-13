@@ -21,7 +21,7 @@ jsPlumb.show("window5", hide);
 </pre>
 - Toggle the visibility of window5's connections
 <pre>
-jsPlumb.toggle("window5");
+jsPlumb.toggleVisible("window5");
 </pre>
 - Force repaint of all of window5's connections
 <pre>
