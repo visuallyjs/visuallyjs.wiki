@@ -68,11 +68,11 @@ Notice here how we used a different method -`registerConnectionTypes` - to regis
 
 Notice also the `hoverPaintStyle` for the `selected` Type: it declares only a `lineWidth`.  As mentioned above, Types are merged with as much granularity as possible, so that means that in this case the `lineWidth` value from `selected` will be merged into the `hoverPaintStyle` from `basic`, and voila, red, 7 pixels.
 
-These examples, of course, use the `jsPlumb.connect` method, but in many UIs Connections are created via drag and drop.  How would you assign that `basic` Type to a Connection created with drag and drop?  You provide it as the Endpoint's `connectorType` parameter, like so:
+These examples, of course, use the `jsPlumb.connect` method, but in many UIs Connections are created via drag and drop.  How would you assign that `basic` Type to a Connection created with drag and drop?  You provide it as the Endpoint's `connectionType` parameter, like so:
 
 ```javascript
 var e1 = jsPlumb.addEndpoint("someDiv", {
-  connectorType:"basic",
+  connectionType:"basic",
   isSource:true
 });	
 
@@ -88,7 +88,7 @@ var c = jsPlumb.connect({ source:e1, target:e2 });
 console.log(c.hasType("basic));   // -> true
 ```
 
-Note that the second Endpoint we created did not have a `connectorType` parameter - we didn't need it, as the source Endpoint in the Connection had one.  But we could have supplied one, and jsPlumb will use it, but only if the source Endpoint has not declared `connectorType`.  This is the same way jsPlumb treats other Connector parameters such as `paintStyle` etc - the source Endpoint wins.
+Note that the second Endpoint we created did not have a `connectionType` parameter - we didn't need it, as the source Endpoint in the Connection had one.  But we could have supplied one, and jsPlumb will use it, but only if the source Endpoint has not declared `connectionType`.  This is the same way jsPlumb treats other Connector parameters such as `paintStyle` etc - the source Endpoint wins.
 
 ##### Supported Parameters in Connection Type objects
 Not every parameter from a Connection's constructor is supported in a Connection Type - as mentioned above, Types act pretty much like CSS classes, so the things that are supported are related to behaviour or appearance (including the ability to set CSS classes on the UI artefacts). For instance, `source` is not supported: it indicates the source element for some particular Connection and therefore does not make sense inside a type specification: you cannot make a Connection Type that is fixed to a specific source element. Here's the full list of supported properties in Connection Type objects:
