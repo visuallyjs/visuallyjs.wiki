@@ -1,3 +1,8 @@
+- [Removing Nodes](#nodes)
+- [Removing Connections](#connections)
+- [Removing Endpoints](#endpoints)
+
+<a name="nodes"></a>
 ### Removing Nodes
 
 If you have configured a DOM element with jsPlumb in any way you should use jsPlumb to remove the element from the DOM (as opposed to using something like jQuery's `remove` function, for example).
@@ -42,7 +47,8 @@ You can also pass a selector or DOM element to the `empty` method.
 
 There are a number of different functions you can use to remove Connections and/or Endpoints.
 
-#### Connections
+<a name="connections"></a>
+### Connections
 
 ##### Detaching a single connection
 
@@ -93,7 +99,8 @@ To detach every Connection in jsPlumb:
 This leaves all Endpoints in place according to the deletion rules outlined in the description of `jsPlumb.detach` above.
 
 
-#### Endpoints
+<a name="endpoints"></a>
+### Endpoints
 
 ##### Deleting a single Endpoint
 To delete a single Endpoint:
