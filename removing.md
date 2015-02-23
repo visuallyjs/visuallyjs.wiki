@@ -1,3 +1,41 @@
+### Removing Nodes
+
+If you have configured a DOM element with jsPlumb in any way you should use jsPlumb to remove the element from the DOM (as opposed to using something like jQuery's `remove` function, for example).
+
+To help you with this, jsPlumb offers two methods:
+
+#### jsPlumb.remove
+
+This removes an element from the DOM and all Connections and Endpoints associate with that element:
+
+```
+var conn = jsPlumb.connect({source:"element1", target:"element2"});
+...
+jsPlumb.remove("element1");
+
+// conn is now detached and element1 is gone from the DOM
+```
+
+You can also pass a selector or DOM element to the `remove` method.
+
+#### jsPlumb.empty
+
+This removes all the child elements from some element, and all of the Connections and Endpoints associated with those child elements. Perhaps you have this markup:
+
+```xml
+<ul id="list">
+  <li id="one">One</li>
+</ul>
+```
+
+```
+var conn = jsPlumb.connect({source:"one", target:"someOtherElement"});
+...
+jsPlumb.empty("list");
+
+// conn is now detached and the UL is empty.
+```
+
 ### Removing Connections/Endpoints
 
 There are a number of different functions you can use to remove Connections and/or Endpoints.
