@@ -13,8 +13,11 @@ var conn = jsPlumb.connect({source:"element1", target:"element2"});
 ...
 jsPlumb.remove("element1");
 
-// conn is now detached and element1 is gone from the DOM
+
+
 ```
+
+`conn` is now detached and `element1` is gone from the DOM. 
 
 You can also pass a selector or DOM element to the `remove` method.
 
@@ -32,9 +35,11 @@ This removes all the child elements from some element, and all of the Connection
 var conn = jsPlumb.connect({source:"one", target:"someOtherElement"});
 ...
 jsPlumb.empty("list");
-
-// conn is now detached and the UL is empty.
 ```
+
+`conn` is now detached and the UL is empty.
+
+You can also pass a selector or DOM element to the `empty` method.
 
 ### Removing Connections/Endpoints
 
