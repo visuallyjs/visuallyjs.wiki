@@ -7,6 +7,7 @@ Predominantly a minor bugfix release, this version brings a degree of uniformity
 #### New Functionality
 
 - There is a new interceptor in this release: `beforeDrag`.  You can use it to abort dragging a connection as soon as it starts, and also to supply the initial data for a Connection that uses a parameterized type.
+- Added `jsPlumb.empty` function: remove child content from a node, including endpoints and connections, but not the element itself.
 
 
 #### Backwards Compatibility
@@ -16,12 +17,13 @@ Predominantly a minor bugfix release, this version brings a degree of uniformity
 #### Issues
 
   - **187** - jsPlumb.draggable() doesn't work with forms
-  - **281** - beforeDetach not triggered by jsPlumb.detachAllConnections
+  - **281** - beforeDetach not triggered by `jsPlumb.detachAllConnections`
   - **287** - Cannot drop source of connection on makeTarget element after 1.6.4
   - **289** - Cannot prevent drop of source edge using beforeDrop on nested makeTarget elements
   - **297** - Distinguish drag\click for Vanilla jsPlumb
   - **298** - Fix for using library inside shadowDom (e.g. Polymer etc.)
   - **307** - Setting Container multiple times fires events multiple times
+  - **326** - Connections not updating position - (detach, delete, readd, reconnect)
   
 
 ## 1.7.2
