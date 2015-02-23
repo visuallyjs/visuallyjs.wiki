@@ -8,7 +8,7 @@ To help you with this, jsPlumb offers two methods:
 
 This removes an element from the DOM and all Connections and Endpoints associate with that element:
 
-```
+```javascript
 var conn = jsPlumb.connect({source:"element1", target:"element2"});
 ...
 jsPlumb.remove("element1");
@@ -28,7 +28,7 @@ This removes all the child elements from some element, and all of the Connection
 </ul>
 ```
 
-```
+```javascript
 var conn = jsPlumb.connect({source:"one", target:"someOtherElement"});
 ...
 jsPlumb.empty("list");
