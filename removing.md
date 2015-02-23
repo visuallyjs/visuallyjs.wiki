@@ -12,9 +12,6 @@ This removes an element from the DOM and all Connections and Endpoints associate
 var conn = jsPlumb.connect({source:"element1", target:"element2"});
 ...
 jsPlumb.remove("element1");
-
-
-
 ```
 
 `conn` is now detached and `element1` is gone from the DOM. 
