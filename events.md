@@ -153,9 +153,9 @@ These are the Connection events to which you can bind a listener:
                                          
 - `contextmenu(connection, originalEvent)` - a right-click on the Connection.
                                             
-- `mouseenter(connection, originalEvent)` - notification the mouse entered the Connection's path.
+- `mouseover(connection, originalEvent)` - notification the mouse is over the Connection's path.
                                            
-- `mouseleave(connection, originalEvent)` - notification the mouse exited the Connection's path.
+- `mouseout(connection, originalEvent)` - notification the mouse has exited the Connection's path.
                                           
 - `mousedown(connection, originalEvent)` - notification the mouse button was pressed on the Connection's path.
                                          
@@ -178,9 +178,9 @@ These are the Endpoint events to which you can bind a listener:
                                       
 - `contextmenu(endpoint, originalEvent)` - a right-click on the Endpoint.
                                         
-- `mouseenter(endpoint, originalEvent)` - notification the mouse entered the Endpoint.
+- `mouseover(endpoint, originalEvent)` - notification the mouse is over the Endpoint.
                                       
-- `mouseleave(endpoint, originalEvent)` - notification the mouse exited the Endpoint.
+- `mouseout(endpoint, originalEvent)` - notification the mouse has exited the Endpoint.
                                       
 - `mousedown(endpoint, originalEvent)` - notification the mouse button was pressed on the Endpoint.
                                       
