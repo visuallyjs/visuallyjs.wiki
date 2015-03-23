@@ -1,3 +1,14 @@
+## 1.7.5
+
+### Changes between 1.7.4 and 1.7.5
+
+    A minor-ish release; no changes to the API. Some refactoring of JS and of CSS. But one notable thing is that
+    touch events on Windows touch laptops are working now (in Chrome and IE; FF seems to still have issues)
+
+    ISSUES
+
+    295 - draggable not working in chrome
+
 ## 1.7.4
 
 ### Changes between 1.7.3 and 1.7.4
