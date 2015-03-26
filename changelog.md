@@ -4,6 +4,10 @@
 
 A minor-ish release; no changes to the API. Some refactoring of JS and of CSS. But one notable thing is that touch events on Windows touch laptops are working now (in Chrome and IE; FF seems to still have issues)
 
+#### Backwards Compatibility
+
+- The jQuery flavour was removed from the `main` section in `bower.json`.
+
 #### Issues
 
 - **295** - draggable not working in chrome
