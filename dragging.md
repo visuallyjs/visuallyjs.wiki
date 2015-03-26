@@ -169,6 +169,8 @@ Vanilla jsPlumb, because it uses Katavorio as its drag library, supports draggin
 - **removeFromDragSelection: function (spec)** Remove the specified elements from the drag selection
 - **clearDragSelection** Clear the drag selection.
 
+As previously mentioned, these methods are all provided by [Katavorio](https://github.com/jsplumb/katavorio).
+
 <a name="selection"></a>
 #### Text Selection while dragging
 
