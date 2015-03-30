@@ -22,7 +22,7 @@ There are plenty of options you can set when doing this...it will be easier to s
 - Define an Endpoint with default appearance, that is both a source and target of new Connections:
 
 ```javascript
-      var endpointOptions = { isSource:true, isTarget:true }; 
+var endpointOptions = { isSource:true, isTarget:true }; 
 ```
 				
 - Register that Endpoint on `window3`, specifying that it should be located in the top center of the element:
@@ -36,8 +36,7 @@ Notice here the usage of the three-argument `addEndpoint`  - we can reuse `endpo
 - Register that Endpoint on window4, specifying that it should be located in the bottom center of the element:
 
 ```javascript
-var window4Endpoint = jsPlumb.addEndpoint('window4', {
-  anchor:"BottomCenter" }, endpointOptions );  
+var window4Endpoint = jsPlumb.addEndpoint('window4', { anchor:"BottomCenter" }, endpointOptions );  
 ```
 
 Now we have two Endpoints, both of which support drag and drop of new Connections.  We can use these to make a programmatic Connection, too, though:
@@ -46,10 +45,10 @@ Now we have two Endpoints, both of which support drag and drop of new Connection
 
 ```javascript
 jsPlumb.connect({ 
-	  source:window3Endpoint,
-	  target:window4Endpoint,
-	  connector: [ "Bezier", { curviness:175 } ],
-	  paintStyle:{ lineWidth:25, strokeStyle:'yellow' }
+  source:window3Endpoint,
+  target:window4Endpoint,
+  connector: [ "Bezier", { curviness:175 } ],
+  paintStyle:{ lineWidth:25, strokeStyle:'yellow' }
 });  
 ```
 
