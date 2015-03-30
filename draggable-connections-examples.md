@@ -10,6 +10,8 @@ There are two methods in jsPlumb that allow you to configure an element from whi
 
 There are two methods that allow you to configure an element as a Connection drop target - **addEndpoint** and **makeTarget**. Where the source methods support `dragOptions`, these methods (and yes, one of these methods is the same as a method you'd use to configure a Connection source), these methods support a `dropOptions` parameter. Again, check the appropriate documentation for details on supported values in this object.
 
+#### Examples
+
 This is a list of examples of how to use jsPlumb to create Connections using drag and drop.  The basic procedure is:
 
 1. Create Endpoints and register them on elements in your UI, or create a source Endpoint and then make some element a drop target
